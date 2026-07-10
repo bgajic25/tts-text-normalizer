@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "Acelera de 0-100 km/h en 2,6 segundos.",
+      "current": "Acelera de cero cien kilómetros por hora en dos coma seis segundos.",
+      "correct": "Acelera de cero a cien kilómetros por hora en dos coma seis segundos.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('cero cien' reads as 'zero one hundred', not 'from zero to one hundred'). Needs a range handler that reads 'N-M' as 'N a M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+    },
+    {
+      "id": "25-score",
+      "input": "El resultado del partido es 3:0.",
+      "current": "El resultado del partido es tres:cero.",
+      "correct": "El resultado del partido es tres a cero.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between them. Spanish scores are read with 'a' ('tres a cero')."
+    },
+    {
+      "id": "26-ratio",
+      "input": "La relación de compresión del motor es 10,5:1.",
+      "current": "La relación de compresión del motor es diez coma cinco:uno.",
+      "correct": "La relación de compresión del motor es diez coma cinco a uno.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; Spanish ratios are read 'a uno' ('diez coma cinco a uno')."
+    },
+    {
+      "id": "27-roman",
+      "input": "En el capítulo IV se describe la historia.",
+      "current": "En el capítulo IV se describe la historia.",
+      "correct": "En el capítulo cuatro se describe la historia.",
+      "note": "No RomanNumeralHandler exists (data/roman_numerals.json is orphaned). Adding one needs context gating (bare 'I' collides with less common Spanish words) — only convert after nouns like 'capítulo', 'siglo', 'parte', or for multi-letter numerals."
+    }
+  ]
+}

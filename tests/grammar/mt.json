@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Inxtara fit-12.05.2023 u ġie rreġistrat immedjatament.",
+      "expected": "Inxtara fit tnax ta Mejju elfejn u tlieta u għoxrin u ġie rreġistrat immedjatament."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Il-Ford ġiet imwaqqfa fis-16 ta' Ġunju 1903.",
+      "expected": "Il Ford ġiet imwaqqfa fis sittax ta Ġunju elf u disa mija u tlieta."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Tiswa €35.000.",
+      "expected": "Tiswa ħamsa u tletin elf ewro."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR huwa l-ammont fuq il-fattura.",
+      "expected": "elf u mitejn u erbgħa u tletin ewro u sitta u ħamsin ċenteżmi huwa l ammont fuq il fattura."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 huwa l-prezz tal-biljett.",
+      "expected": "wieħed u għoxrin ewro huwa l prezz tal biljett."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 huwa l-abbonament annwali.",
+      "expected": "mija u wieħed ewro huwa l abbonament annwali."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Il-biljett jiswa 11 EUR.",
+      "expected": "Il biljett jiswa ħdax ewro."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Il-magna tiżviluppa 250HP u taċċellera sa 100km/h f'4,2 sekondi.",
+      "expected": "Il magna tiżviluppa mitejn u ħamsin bhejjem tal qawwa u taċċellera sa mija kilometri fis siegħa f'erbgħa virgola tnejn sekondi."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Il-magna għandha qawwa ta' 670 kW.",
+      "expected": "Il magna għandha qawwa ta sitt mija u sebgħin kilowatts."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Id-distanza tal-brejkijiet hija 38m.",
+      "expected": "Id distanza tal brejkijiet hija tmienja u tletin metri."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Il-magna għandha ċilindrata ta' 2,0l.",
+      "expected": "Il magna għandha ċilindrata ta tnejn virgola żero litri."
+    },
+    {
+      "id": "12-temperature",
+      "input": "It-temperatura tal-magna hija 105°C.",
+      "expected": "It temperatura tal magna hija mija u ħamsa gradi Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "Il-prezz żdied b'12%.",
+      "expected": "Il prezz żdied b'tnax fil mija."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Il-valur huwa 3,05.",
+      "expected": "Il valur huwa tlieta virgola żero ħamsa."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi huwa madwar 3,14159.",
+      "expected": "Pi huwa madwar tlieta virgola wieħed erbgħa wieħed ħamsa disgħa."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "Ir-riżoluzzjoni tal-iskrin hija 2556×1179 pixel.",
+      "expected": "Ir riżoluzzjoni tal iskrin hija elfejn u ħames mija u sitta u ħamsin darba elf u mija u disgħa u sebgħin pixel."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "Il-massa hija 9*9 kilogrammi.",
+      "expected": "Il massa hija disgħa darba disgħa kilogrammi."
+    },
+    {
+      "id": "18-year-word",
+      "input": "L-elezzjonijiet se jsiru fl-2024.",
+      "expected": "L elezzjonijiet se jsiru fl elfejn u erbgħa u għoxrin."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Il-mudell tal-1999 huwa popolari.",
+      "expected": "Il mudell tal elf u disa mija u disgħa u disgħin huwa popolari."
+    },
+    {
+      "id": "20-big-number",
+      "input": "Il-kumpanija ġiet stmata għal 3.000.000 ewro.",
+      "expected": "Il kumpanija ġiet stmata għal tlitt miljuni ewro."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Il-BMW tiegħu huwa pparkjat quddiem id-dar.",
+      "expected": "Il bi em dablju tiegħu huwa pparkjat quddiem id dar."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Ara 🚀 **il-mudell ġdid** https://example.com/car?id=1 għax huwa \"tal-għaġeb\" illum.",
+      "expected": "Ara il mudell ġdid għax huwa tal għaġeb illum."
+    },
+    {
+      "id": "24-covid",
+      "input": "Il-pandemija tal-COVID-19 kienet fis-sena 2020.",
+      "expected": "Il pandemija tal COVID dsatax kienet fis sena elfejn u għoxrin."
+    }
+  ]
+}

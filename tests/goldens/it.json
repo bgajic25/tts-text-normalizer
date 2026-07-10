@@ -1,0 +1,74 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "venticinque dicembre duemilaventitre"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "primo marzo duemilaventiquattro"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "milleduecentotrentaquattro euro e cinquantasei centesimi"
+  },
+  {
+    "input": "$500",
+    "expected": "cinquecento dollari"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "cinquecento euro"
+  },
+  {
+    "input": "5 km",
+    "expected": "cinque chilometri"
+  },
+  {
+    "input": "10 kg",
+    "expected": "dieci chilogrammi"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "cento chilometri orari"
+  },
+  {
+    "input": "25°C",
+    "expected": "venticinque gradi Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "cinquanta per cento"
+  },
+  {
+    "input": "9x9",
+    "expected": "nove per nove"
+  },
+  {
+    "input": "42",
+    "expected": "quarantadue"
+  },
+  {
+    "input": "1000",
+    "expected": "mille"
+  },
+  {
+    "input": "2,5",
+    "expected": "due virgola cinque"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tre virgola cinque chilometri"
+  },
+  {
+    "input": "Costa 500 EUR.",
+    "expected": "Costa cinquecento euro."
+  },
+  {
+    "input": "3,05",
+    "expected": "tre virgola zero cinque"
+  },
+  {
+    "input": "Ciao 😀 **mondo** https://example.com 5 km",
+    "expected": "Ciao mondo cinque chilometri"
+  }
+]

@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "Ubrzava 0-100 km/h za 2,6 sekundi.",
+      "current": "Ubrzava nula sto kilometara na sat za dva zarez šest sekundi.",
+      "correct": "Ubrzava od nula do sto kilometara na sat za dva zarez šest sekundi.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('nula sto'). Needs a range handler that reads 'N-M' as 'N do M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+    },
+    {
+      "id": "25-score",
+      "input": "Rezultat utakmice je 3:0.",
+      "current": "Rezultat utakmice je tri:nula.",
+      "correct": "Rezultat utakmice je tri prema nula.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between the words. A score handler should read 'N:M' as 'N prema M'."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Kompresija motora je 10,5:1.",
+      "current": "Kompresija motora je deset zarez pet:jedan.",
+      "correct": "Kompresija motora je deset zarez pet prema jedan.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; should be read 'prema' ('deset zarez pet prema jedan')."
+    },
+    {
+      "id": "27-roman",
+      "input": "U poglavlju IV opisana je povijest.",
+      "current": "U poglavlju IV opisana je povijest.",
+      "correct": "U poglavlju četiri opisana je povijest.",
+      "note": "No RomanNumeralHandler exists (data/roman_numerals.json is orphaned). Context-gating is required before adding one: bare 'I' is the conjunction 'i' (and) in sr/hr, so only convert roman numerals after gating words like 'poglavlje', 'stoljeće', 'dio', or multi-letter numerals."
+    }
+  ]
+}

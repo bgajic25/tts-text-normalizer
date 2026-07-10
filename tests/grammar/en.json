@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "It was bought on 12.05.2023 and registered immediately.",
+      "expected": "It was bought on the twelfth of May two thousand and twenty three and registered immediately."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Ford was founded on 16 June 1903.",
+      "expected": "Ford was founded on the sixteenth of June one thousand, nine hundred and three."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "It costs €35,000.",
+      "expected": "It costs thirty five thousand euros."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1,234.56 EUR is the amount on the invoice.",
+      "expected": "one thousand, two hundred and thirty four euros and fifty six cents is the amount on the invoice."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 is the ticket price.",
+      "expected": "twenty one euros is the ticket price."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 is the annual subscription.",
+      "expected": "one hundred and one euros is the annual subscription."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "The ticket costs 11 EUR.",
+      "expected": "The ticket costs eleven euros."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "The engine develops 250HP and accelerates to 100km/h in 4.2 seconds.",
+      "expected": "The engine develops two hundred and fifty horsepower and accelerates to one hundred kilometers per hour in four point two seconds."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "The engine has a power of 670 kW.",
+      "expected": "The engine has a power of six hundred and seventy kilowatts."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "The braking distance is 38m.",
+      "expected": "The braking distance is thirty eight meters."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "The engine displacement is 2.0l.",
+      "expected": "The engine displacement is two point zero liters."
+    },
+    {
+      "id": "12-temperature",
+      "input": "The engine temperature is 105°C.",
+      "expected": "The engine temperature is one hundred and five degrees Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "The price increased by 12%.",
+      "expected": "The price increased by twelve percent."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "The value is 3.05.",
+      "expected": "The value is three point zero five."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi is approximately 3.14159.",
+      "expected": "Pi is approximately three point one four one five nine."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "The screen resolution is 2556×1179 pixels.",
+      "expected": "The screen resolution is two thousand, five hundred and fifty six times one thousand, one hundred and seventy nine pixels."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "The mass is 9*9 kilograms.",
+      "expected": "The mass is nine times nine kilograms."
+    },
+    {
+      "id": "18-year-word",
+      "input": "The elections will be held in 2024.",
+      "expected": "The elections will be held in two thousand and twenty four."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "The model from 1999 is popular.",
+      "expected": "The model from one thousand, nine hundred and ninety nine is popular."
+    },
+    {
+      "id": "20-big-number",
+      "input": "The company was valued at 3,000,000 dollars.",
+      "expected": "The company was valued at three million dollars."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "His BMW is parked in front of the house.",
+      "expected": "His bee em double u is parked in front of the house."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Check out 🚀 **the new model** https://example.com/car?id=1 because it is \"amazing\" today.",
+      "expected": "Check out the new model because it is amazing today."
+    },
+    {
+      "id": "24-covid",
+      "input": "COVID-19 marked the year 2020.",
+      "expected": "COVID nineteen marked the year two thousand and twenty."
+    }
+  ]
+}

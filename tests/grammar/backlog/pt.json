@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "Acelera de 0-100 km/h em 2,6 segundos.",
+      "current": "Acelera de zero cem quilómetros por hora em dois vírgula seis segundos.",
+      "correct": "Acelera de zero a cem quilómetros por hora em dois vírgula seis segundos.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('zero cem' reads as 'zero one hundred', not 'from zero to one hundred'). Needs a range handler that reads 'N-M' as 'N a M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+    },
+    {
+      "id": "25-score",
+      "input": "O resultado do jogo é 3:0.",
+      "current": "O resultado do jogo é três:zero.",
+      "correct": "O resultado do jogo é três a zero.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between them. Portuguese scores are read with 'a' ('três a zero')."
+    },
+    {
+      "id": "26-ratio",
+      "input": "A taxa de compressão do motor é 10,5:1.",
+      "current": "A taxa de compressão do motor é dez vírgula cinco:um.",
+      "correct": "A taxa de compressão do motor é dez vírgula cinco para um.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; Portuguese ratios are read 'para um' ('dez vírgula cinco para um')."
+    },
+    {
+      "id": "27-roman",
+      "input": "O capítulo IV descreve a história.",
+      "current": "O capítulo IV descreve a história.",
+      "correct": "O capítulo quatro descreve a história.",
+      "note": "No RomanNumeralHandler exists (data/roman_numerals.json is orphaned). Adding one needs context gating (bare 'I' collides with other short Portuguese words) — only convert after nouns like 'capítulo', 'século', 'parte', or for multi-letter numerals."
+    }
+  ]
+}

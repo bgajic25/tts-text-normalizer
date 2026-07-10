@@ -1,0 +1,86 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "huszonötödik december kétezer huszonhárom"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "első március kétezer huszonnégy"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "ezerkétszázharmincnégy euró és ötvenhat cent"
+  },
+  {
+    "input": "$500",
+    "expected": "ötszáz dollár"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "ötszáz euró"
+  },
+  {
+    "input": "5 km",
+    "expected": "öt kilométer"
+  },
+  {
+    "input": "10 kg",
+    "expected": "tíz kilogramm"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "száz kilométer per óra"
+  },
+  {
+    "input": "25°C",
+    "expected": "huszonöt Celsius fok"
+  },
+  {
+    "input": "50%",
+    "expected": "ötven százalék"
+  },
+  {
+    "input": "5×100",
+    "expected": "ötször száz"
+  },
+  {
+    "input": "9x9",
+    "expected": "kilencszer kilenc"
+  },
+  {
+    "input": "42",
+    "expected": "negyvenkettő"
+  },
+  {
+    "input": "1000",
+    "expected": "ezer"
+  },
+  {
+    "input": "2,5",
+    "expected": "kettő egész öt"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "három egész öt kilométer"
+  },
+  {
+    "input": "bmw",
+    "expected": "bé em vé"
+  },
+  {
+    "input": "100 Ft",
+    "expected": "száz forint"
+  },
+  {
+    "input": "3,05",
+    "expected": "három egész nulla öt"
+  },
+  {
+    "input": "Helló 😀 **világ** https://example.com és 5 km",
+    "expected": "Helló világ és öt kilométer"
+  },
+  {
+    "input": "2023-ban volt",
+    "expected": "kétezer huszonháromban volt"
+  }
+]

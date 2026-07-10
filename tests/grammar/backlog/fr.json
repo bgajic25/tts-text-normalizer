@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "25-score",
+      "input": "Le score du match est 3:0.",
+      "current": "Le score du match est trois:zéro.",
+      "correct": "Le score du match est trois à zéro.",
+      "note": "French scores are read with 'à' ('trois à zéro'). No handler treats '<n>:<n>' as a score; the colon survives between the two verbalized numbers."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Le taux de compression du moteur est 10,5:1.",
+      "current": "Le taux de compression du moteur est dix virgule cinq:un.",
+      "correct": "Le taux de compression du moteur est dix virgule cinq contre un.",
+      "note": "French ratios are read with 'contre' (or 'pour') un: 'dix virgule cinq contre un'. Same missing feature as 25-score: no ratio/score handler for ':'."
+    },
+    {
+      "id": "27-roman",
+      "input": "Le chapitre IV décrit l'histoire.",
+      "current": "Le chapitre IV décrit l'histoire.",
+      "correct": "Le chapitre quatre décrit l'histoire.",
+      "note": "No RomanNumeralHandler exists. Roman numerals after a noun are read as cardinals in French ('chapitre quatre'; only 'premier' would be ordinal)."
+    }
+  ]
+}

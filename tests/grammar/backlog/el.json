@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "Επιταχύνει 0-100 km/h σε 2,6 δευτερόλεπτα.",
+      "current": "Επιταχύνει μηδέν εκατό χιλιόμετρα την ώρα σε δύο κόμμα έξι δευτερόλεπτα.",
+      "correct": "Επιταχύνει από μηδέν έως εκατό χιλιόμετρα την ώρα σε δύο κόμμα έξι δευτερόλεπτα.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('μηδέν εκατό'). Needs a range handler that reads 'N-M' as 'N έως M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round (same gap documented in sr's backlog)."
+    },
+    {
+      "id": "25-score",
+      "input": "Το αποτέλεσμα του αγώνα ήταν 3:0.",
+      "current": "Το αποτέλεσμα του αγώνα ήταν τρία:μηδέν.",
+      "correct": "Το αποτέλεσμα του αγώνα ήταν τρία μηδέν.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between the words, which a TTS engine would try to read literally. A score handler should read 'N:M' as 'N M' (Greek match scores are read as two consecutive cardinals, no connecting word)."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Η συμπίεση του κινητήρα είναι 10,5:1.",
+      "current": "Η συμπίεση του κινητήρα είναι δέκα κόμμα πέντε:ένα.",
+      "correct": "Η συμπίεση του κινητήρα είναι δέκα κόμμα πέντε προς ένα.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; should be read 'προς' ('δέκα κόμμα πέντε προς ένα')."
+    },
+    {
+      "id": "27-roman",
+      "input": "Στο κεφάλαιο IV περιγράφεται η ιστορία.",
+      "current": "Στο κεφάλαιο IV περιγράφεται η ιστορία.",
+      "correct": "Στο κεφάλαιο τέσσερα περιγράφεται η ιστορία.",
+      "note": "No RomanNumeralHandler exists. Context-gating is required before adding one: bare Latin letters like 'I' collide with other tokens (e.g. abbreviations), so only convert roman numerals after gating words like 'κεφάλαιο', 'αιώνας', 'μέρος', or multi-letter numerals."
+    }
+  ]
+}

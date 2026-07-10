@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Acquistata il 12/05/2023 e immatricolata subito.",
+      "expected": "Acquistata il dodici maggio duemilaventitre e immatricolata subito."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Fondata il 16 giugno 1903.",
+      "expected": "Fondata il sedici giugno millenovecentotre."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Costa €35.000.",
+      "expected": "Costa trentacinquemila euro."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR è l'importo sul conto.",
+      "expected": "milleduecentotrentaquattro euro e cinquantasei centesimi è l'importo sul conto."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 è il prezzo del biglietto.",
+      "expected": "ventuno euro è il prezzo del biglietto."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 è l'abbonamento annuale.",
+      "expected": "centouno euro è l'abbonamento annuale."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Il biglietto costa 11 EUR.",
+      "expected": "Il biglietto costa undici euro."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Il motore sviluppa 250CV e accelera a 100km/h in 4,2 secondi.",
+      "expected": "Il motore sviluppa duecentocinquanta cavalli e accelera a cento chilometri orari in quattro virgola due secondi."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Il motore ha una potenza di 670 kW.",
+      "expected": "Il motore ha una potenza di seicentosettanta kilowatt."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Lo spazio di frenata è di 38m.",
+      "expected": "Lo spazio di frenata è di trentotto metri."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Il motore ha una cilindrata di 2,0l.",
+      "expected": "Il motore ha una cilindrata di due virgola zero litri."
+    },
+    {
+      "id": "12-temperature",
+      "input": "La temperatura del motore è di 105°C.",
+      "expected": "La temperatura del motore è di centocinque gradi Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "Il prezzo è aumentato del 12%.",
+      "expected": "Il prezzo è aumentato del dodici per cento."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Il valore è 3,05.",
+      "expected": "Il valore è tre virgola zero cinque."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi greco è circa 3,14159.",
+      "expected": "Pi greco è circa tre virgola uno quattro uno cinque nove."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "La risoluzione dello schermo è di 2556×1179 pixel.",
+      "expected": "La risoluzione dello schermo è di duemilacinquecentocinquantasei per millecentosettantanove pixel."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "La massa è di 9*9 chilogrammi.",
+      "expected": "La massa è di nove per nove chilogrammi."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Le elezioni si terranno nel 2024.",
+      "expected": "Le elezioni si terranno nel duemilaventiquattro."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Il modello del 1999 è popolare.",
+      "expected": "Il modello del millenovecentonovantanove è popolare."
+    },
+    {
+      "id": "20-big-number",
+      "input": "L'azienda è valutata 3.000.000 di euro.",
+      "expected": "L'azienda è valutata tre milioni di euro."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "La BMW è un'auto affidabile.",
+      "expected": "La bi emme vu è un'auto affidabile."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Guarda 😀 la **nuova auto** qui: https://example.com semplicemente \"fantastica\".",
+      "expected": "Guarda la nuova auto qui: semplicemente fantastica."
+    },
+    {
+      "id": "23-range-dash",
+      "input": "Accelera da 0-100 km/h in 2,6 secondi.",
+      "expected": "Accelera da zero cento chilometri orari in due virgola sei secondi."
+    },
+    {
+      "id": "24-covid",
+      "input": "La pandemia di COVID-19 ha segnato il 2020.",
+      "expected": "La pandemia di COVID diciannove ha segnato il duemilaventi."
+    }
+  ]
+}

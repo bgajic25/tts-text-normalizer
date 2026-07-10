@@ -1,0 +1,78 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "ħamsa u għoxrin ta Diċembru elfejn u tlieta u għoxrin"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "l ewwel ta Marzu elfejn u erbgħa u għoxrin"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "elf u mitejn u erbgħa u tletin ewro u sitta u ħamsin ċenteżmi"
+  },
+  {
+    "input": "$500",
+    "expected": "ħames mija dollari"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "ħames mija ewro"
+  },
+  {
+    "input": "5 km",
+    "expected": "ħamsa kilometri"
+  },
+  {
+    "input": "10 kg",
+    "expected": "għaxra kilogrammi"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "mija kilometri fis siegħa"
+  },
+  {
+    "input": "25°C",
+    "expected": "ħamsa u għoxrin gradi Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "ħamsin fil mija"
+  },
+  {
+    "input": "5×100",
+    "expected": "ħamsa darba mija"
+  },
+  {
+    "input": "9x9",
+    "expected": "disgħa darba disgħa"
+  },
+  {
+    "input": "42",
+    "expected": "tnejn u erbgħin"
+  },
+  {
+    "input": "1000",
+    "expected": "elf"
+  },
+  {
+    "input": "2,5",
+    "expected": "tnejn virgola ħamsa"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tlieta virgola ħamsa kilometri"
+  },
+  {
+    "input": "2.5",
+    "expected": "tnejn virgola ħamsa"
+  },
+  {
+    "input": "3,14159",
+    "expected": "tlieta virgola wieħed erbgħa wieħed ħamsa disgħa"
+  },
+  {
+    "input": "**Prezz:** €2.50 🚀 ara https://example.com",
+    "expected": "Prezz: tnejn ewro u ħamsin ċenteżmi ara"
+  }
+]

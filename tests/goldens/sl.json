@@ -1,0 +1,86 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "petindvajsetega decembra dva tisoč triindvajset"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "prvega marca dva tisoč štiriindvajset"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "tisoč dvesto štiriintrideset evrov in šestinpetdeset centov"
+  },
+  {
+    "input": "$500",
+    "expected": "petsto dolarjev"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "petsto evrov"
+  },
+  {
+    "input": "5 km",
+    "expected": "pet kilometrov"
+  },
+  {
+    "input": "10 kg",
+    "expected": "deset kilogramov"
+  },
+  {
+    "input": "25°C",
+    "expected": "petindvajset stopinj Celzija"
+  },
+  {
+    "input": "50%",
+    "expected": "petdeset odstotkov"
+  },
+  {
+    "input": "9x9",
+    "expected": "devet krat devet"
+  },
+  {
+    "input": "42",
+    "expected": "dvainštirideset"
+  },
+  {
+    "input": "1000",
+    "expected": "tisoč"
+  },
+  {
+    "input": "2,5",
+    "expected": "dve vejica pet"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tri vejica pet kilometrov"
+  },
+  {
+    "input": "leta 2023",
+    "expected": "leta dva tisoč triindvajset"
+  },
+  {
+    "input": "2023. leta",
+    "expected": "dvatisočtriindvajsetega leta"
+  },
+  {
+    "input": "1991. leta",
+    "expected": "tisočdevetstoenaindevetdesetega leta"
+  },
+  {
+    "input": "5×100",
+    "expected": "pet krat sto"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "sto kilometrov na uro"
+  },
+  {
+    "input": "3,05",
+    "expected": "tri vejica nič pet"
+  },
+  {
+    "input": "Cena je **500 EUR** 🚀 https://example.com/x?a=1 danes.",
+    "expected": "Cena je petsto evrov danes."
+  }
+]

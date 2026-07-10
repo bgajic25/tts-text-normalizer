@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Kupljen je 12.05.2023. i odmah registrovan.",
+      "expected": "Kupljen je dvanaestog maja dve hiljade dvadeset treće i odmah registrovan."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Osnovan je 16. juna 1903. godine.",
+      "expected": "Osnovan je šesnaestog juna hiljadu devetsto treće godine."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Košta €35.000.",
+      "expected": "Košta trideset pet hiljada evra."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR je iznos na računu.",
+      "expected": "hiljadu dvesta trideset četiri evra i pedeset šest centi je iznos na računu."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 je cena ulaznice.",
+      "expected": "dvadeset jedan evro je cena ulaznice."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 je godišnja pretplata.",
+      "expected": "sto jedan evro je godišnja pretplata."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Karta košta 11 EUR.",
+      "expected": "Karta košta jedanaest evra."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Motor razvija 250HP i ubrzava do 100km/h za 4,2 sekunde.",
+      "expected": "Motor razvija dvesta pedeset konjskih snaga i ubrzava do sto kilometara na sat za četiri zarez dva sekunde."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Motor ima snagu 670 kW.",
+      "expected": "Motor ima snagu šesto sedamdeset kilovata."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Kočioni put iznosi 38m.",
+      "expected": "Kočioni put iznosi trideset osam metara."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Motor je zapremine 2,0l.",
+      "expected": "Motor je zapremine dva zarez nula litara."
+    },
+    {
+      "id": "12-temperature",
+      "input": "Temperatura motora je 105°C.",
+      "expected": "Temperatura motora je sto pet stepeni Celzijusa."
+    },
+    {
+      "id": "13-percent",
+      "input": "Cena je porasla za 12%.",
+      "expected": "Cena je porasla za dvanaest posto."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Vrednost iznosi 3,05.",
+      "expected": "Vrednost iznosi tri zarez nula pet."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi je približno 3,14159.",
+      "expected": "Pi je približno tri zarez jedan četiri jedan pet devet."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "Rezolucija ekrana je 2556×1179 piksela.",
+      "expected": "Rezolucija ekrana je dve hiljade petsto pedeset šest puta hiljadu sto sedamdeset devet piksela."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "Masa je 9*9 kilograma.",
+      "expected": "Masa je devet puta devet kilograma."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Izbori će se održati 2024. godine.",
+      "expected": "Izbori će se održati dve hiljade dvadeset četvrte godine."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Model iz 1999. je popularan.",
+      "expected": "Model iz hiljadu devetsto devedeset devete je popularan."
+    },
+    {
+      "id": "20-big-number",
+      "input": "Firma je procenjena na 3.000.000 dinara.",
+      "expected": "Firma je procenjena na tri miliona dinara."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Njegov peugeot je parkiran ispred kuće.",
+      "expected": "Njegov pežo je parkiran ispred kuće."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Pogledaj 🚀 **novi model** https://example.com/auto?id=1 jer je \"sjajan\" danas.",
+      "expected": "Pogledaj novi model jer je sjajan danas."
+    },
+    {
+      "id": "24-covid",
+      "input": "COVID-19 pandemija je obeležila 2020. godinu.",
+      "expected": "COVID devetnaest pandemija je obeležila dve hiljade dvadesetu godinu."
+    }
+  ]
+}

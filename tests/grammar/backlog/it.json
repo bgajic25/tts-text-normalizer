@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "25-score",
+      "input": "Il risultato della partita è 3:0.",
+      "current": "Il risultato della partita è tre:zero.",
+      "correct": "Il risultato della partita è tre a zero.",
+      "note": "Italian scores are read with 'a' ('tre a zero'). No handler treats '<n>:<n>' as a score; the colon survives between the two verbalized numbers."
+    },
+    {
+      "id": "26-ratio",
+      "input": "La compressione del motore è 10,5:1.",
+      "current": "La compressione del motore è dieci virgola cinque:uno.",
+      "correct": "La compressione del motore è dieci virgola cinque a uno.",
+      "note": "Italian ratios are read with 'a' ('dieci virgola cinque a uno'). Same missing feature as 25-score: no ratio/score handler for ':'."
+    },
+    {
+      "id": "27-roman",
+      "input": "Nel capitolo IV è descritta la storia.",
+      "current": "Nel capitolo IV è descritta la storia.",
+      "correct": "Nel capitolo quattro è descritta la storia.",
+      "note": "No RomanNumeralHandler exists. Roman numerals after a noun are read as cardinals in Italian ('capitolo quattro'; the ordinal 'capitolo quarto' is also acceptable)."
+    }
+  ]
+}

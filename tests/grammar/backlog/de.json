@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "19-year-preposition",
+      "input": "Das Modell von 1999 ist beliebt.",
+      "current": "Das Modell von eintausendneunhundertneunundneunzig ist beliebt.",
+      "correct": "Das Modell von neunzehnhundertneunundneunzig ist beliebt.",
+      "note": "Bare years 1100-1999 must be read in hundreds ('neunzehnhundert...'). The German chain has no YearHandler (Group B), so a lone year outside a date context falls to the generic NumberHandler, which cannot know it is a year. Fixed inside GermanDateHandler for real dates; standalone-year detection is unsupported."
+    },
+    {
+      "id": "25-score",
+      "input": "Das Spielergebnis ist 3:0.",
+      "current": "Das Spielergebnis ist drei:null.",
+      "correct": "Das Spielergebnis ist drei zu null.",
+      "note": "German scores are read with 'zu' ('drei zu null'). No handler treats '<n>:<n>' as a score; the colon survives between the two verbalized numbers."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Die Verdichtung des Motors beträgt 10,5:1.",
+      "current": "Die Verdichtung des Motors beträgt zehn Komma fünf:eins.",
+      "correct": "Die Verdichtung des Motors beträgt zehn Komma fünf zu eins.",
+      "note": "Ratios are read with 'zu' ('zehn Komma fünf zu eins'). Same missing feature as 25-score: no ratio/score handler for ':'."
+    },
+    {
+      "id": "27-roman",
+      "input": "In Kapitel IV wird die Geschichte beschrieben.",
+      "current": "In Kapitel IV wird die Geschichte beschrieben.",
+      "correct": "In Kapitel vier wird die Geschichte beschrieben.",
+      "note": "No RomanNumeralHandler exists (the strategy docstring on main mentioned one and roman_numerals.json is orphaned). 'Kapitel IV' should be read as the cardinal 'vier'."
+    }
+  ]
+}

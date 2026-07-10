@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "यो 2,6 सेकेन्डमा 0-100 km/h गति लिन्छ।",
+      "current": "यो दुई दशमलव छ सेकेन्डमा शून्य एक सय किलोमिटर प्रति घण्टा गति लिन्छ।",
+      "correct": "यो दुई दशमलव छ सेकेन्डमा शून्यदेखि एक सय किलोमिटर प्रति घण्टासम्म गति लिन्छ।",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('शून्य एक सय' reads as two bare numbers, not a range). Needs a range handler that reads 'N-M' as 'N देखि M सम्म' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round (same gap documented in sr's backlog)."
+    },
+    {
+      "id": "25-score",
+      "input": "खेलको नतिजा 3:0 थियो।",
+      "current": "खेलको नतिजा तीन:शून्य थियो।",
+      "correct": "खेलको नतिजा तीन शून्य थियो।",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between the words, which a TTS engine would try to read literally. A score handler should read 'N:M' as 'N M' (Nepali match scores are read as two consecutive cardinals, no connecting word)."
+    },
+    {
+      "id": "26-ratio",
+      "input": "इन्जिनको कम्प्रेसन 10,5:1 छ।",
+      "current": "इन्जिनको कम्प्रेसन दश दशमलव पाँच:एक छ।",
+      "correct": "इन्जिनको कम्प्रेसन दश दशमलव पाँच अनुपात एक छ।",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; should be read 'अनुपात' (ratio) ('दश दशमलव पाँच अनुपात एक')."
+    },
+    {
+      "id": "27-roman",
+      "input": "अध्याय IV मा इतिहास वर्णन गरिएको छ।",
+      "current": "अध्याय IV मा इतिहास वर्णन गरिएको छ।",
+      "correct": "अध्याय चार मा इतिहास वर्णन गरिएको छ।",
+      "note": "No RomanNumeralHandler exists. Context-gating is required before adding one: bare Latin letters like 'I' collide with other tokens (Devanagari text mixed with Latin abbreviations), so only convert roman numerals after gating words like 'अध्याय' (chapter), 'शताब्दी' (century), or multi-letter numerals."
+    }
+  ]
+}

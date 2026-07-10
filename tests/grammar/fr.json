@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Achetée le 12/05/2023 et immatriculée immédiatement.",
+      "expected": "Achetée le douze mai deux mille vingt trois et immatriculée immédiatement."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Elle a été fondée le 16 juin 1903.",
+      "expected": "Elle a été fondée le seize juin mille neuf cent trois."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Ça coûte 35 000 €.",
+      "expected": "Ça coûte trente cinq mille euros."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1 234,56 EUR est le montant sur le compte.",
+      "expected": "mille deux cent trente quatre euros et cinquante six centimes est le montant sur le compte."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "21 € est le prix du billet.",
+      "expected": "vingt et un euros est le prix du billet."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "101 € est le prix de l'abonnement annuel.",
+      "expected": "cent un euros est le prix de l'abonnement annuel."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Le billet coûte 11 EUR.",
+      "expected": "Le billet coûte onze euros."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Le moteur développe 250HP et accélère à 100km/h en 4,2 secondes.",
+      "expected": "Le moteur développe deux cent cinquante chevaux vapeur et accélère à cent kilomètres par heure en quatre virgule deux secondes."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Le moteur a une puissance de 670 kW.",
+      "expected": "Le moteur a une puissance de six cent soixante dix kilowatts."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "La distance de freinage est de 38m.",
+      "expected": "La distance de freinage est de trente huit mètres."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Le moteur a une cylindrée de 2,0l.",
+      "expected": "Le moteur a une cylindrée de deux virgule zéro litres."
+    },
+    {
+      "id": "12-temperature",
+      "input": "La température du moteur est de 105°C.",
+      "expected": "La température du moteur est de cent cinq degrés Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "Le prix a augmenté de 12%.",
+      "expected": "Le prix a augmenté de douze pour cent."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "La valeur est de 3,05.",
+      "expected": "La valeur est de trois virgule zéro cinq."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi vaut environ 3,14159.",
+      "expected": "Pi vaut environ trois virgule un quatre un cinq neuf."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "La résolution de l'écran est de 2556×1179 pixels.",
+      "expected": "La résolution de l'écran est de deux mille cinq cent cinquante six fois mille cent soixante dix neuf pixels."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "La masse est de 9*9 kilogrammes.",
+      "expected": "La masse est de neuf fois neuf kilogrammes."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Les élections auront lieu en 2024.",
+      "expected": "Les élections auront lieu en deux mille vingt quatre."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Le modèle de 1999 est populaire.",
+      "expected": "Le modèle de mille neuf cent quatre vingt dix neuf est populaire."
+    },
+    {
+      "id": "20-big-number",
+      "input": "L'entreprise est valorisée à 3 000 000 €.",
+      "expected": "L'entreprise est valorisée à trois millions d'euros."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "La BMW est une voiture fiable.",
+      "expected": "La bé èm double vé est une voiture fiable."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Regarde 😀 la **nouvelle voiture** ici : https://example.com tout simplement \"fantastique\".",
+      "expected": "Regarde la nouvelle voiture ici : tout simplement fantastique."
+    },
+    {
+      "id": "23-range-dash",
+      "input": "Elle accélère de 0-100 km/h en 2,6 secondes.",
+      "expected": "Elle accélère de zéro cent kilomètres par heure en deux virgule six secondes."
+    },
+    {
+      "id": "24-covid",
+      "input": "La pandémie de COVID-19 a marqué l'année 2020.",
+      "expected": "La pandémie de COVID dix neuf a marqué l'année deux mille vingt."
+    }
+  ]
+}

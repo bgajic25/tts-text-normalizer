@@ -1,0 +1,78 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "vinte e cinco de dezembro de dois mil e vinte e três"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "primeiro de março de dois mil e vinte e quatro"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "mil duzentos e trinta e quatro euros e cinquenta e seis cêntimos"
+  },
+  {
+    "input": "$500",
+    "expected": "quinhentos dólares"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "quinhentos euros"
+  },
+  {
+    "input": "5 km",
+    "expected": "cinco quilómetros"
+  },
+  {
+    "input": "10 kg",
+    "expected": "dez quilogramas"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "cem quilómetros por hora"
+  },
+  {
+    "input": "25°C",
+    "expected": "vinte e cinco graus Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "cinquenta por cento"
+  },
+  {
+    "input": "5×100",
+    "expected": "cinco vezes cem"
+  },
+  {
+    "input": "9x9",
+    "expected": "nove vezes nove"
+  },
+  {
+    "input": "42",
+    "expected": "quarenta e dois"
+  },
+  {
+    "input": "1000",
+    "expected": "mil"
+  },
+  {
+    "input": "2,5",
+    "expected": "dois vírgula cinco"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "três vírgula cinco quilómetros"
+  },
+  {
+    "input": "3,05",
+    "expected": "três vírgula zero cinco"
+  },
+  {
+    "input": "3,50 km",
+    "expected": "três vírgula cinco zero quilómetros"
+  },
+  {
+    "input": "🚀 Vê o **catálogo** em https://loja.example.pt agora",
+    "expected": "Vê o catálogo em agora"
+  }
+]

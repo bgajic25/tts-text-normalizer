@@ -1,0 +1,264 @@
+{
+    "units": {
+        "%": {
+            "text": "fil-mija",
+            "singular": "fil-mija",
+            "gender": "m"
+        },
+        "°": {
+            "text": "gradi",
+            "singular": "grad",
+            "gender": "m"
+        },
+        "°C": {
+            "text": "gradi Celsius",
+            "singular": "grad Celsius",
+            "gender": "m"
+        },
+        "°F": {
+            "text": "gradi Fahrenheit",
+            "singular": "grad Fahrenheit",
+            "gender": "m"
+        },
+        "4K": {
+            "text": "4K",
+            "singular": "4K",
+            "gender": "m"
+        },
+        "kW": {
+            "text": "kilowatts",
+            "singular": "kilowatt",
+            "gender": "m"
+        },
+        "Hz": {
+            "text": "hertz",
+            "singular": "hertz",
+            "gender": "m"
+        },
+        "kHz": {
+            "text": "kilohertz",
+            "singular": "kilohertz",
+            "gender": "m"
+        },
+        "MHz": {
+            "text": "megahertz",
+            "singular": "megahertz",
+            "gender": "m"
+        },
+        "GHz": {
+            "text": "gigahertz",
+            "singular": "gigahertz",
+            "gender": "m"
+        },
+        "kWh": {
+            "text": "kilowatt siegħa",
+            "singular": "kilowatt siegħa",
+            "gender": "m"
+        },
+        "kg": {
+            "text": "kilogrammi",
+            "singular": "kilogramma",
+            "gender": "m"
+        },
+        "mg": {
+            "text": "milligrammi",
+            "singular": "milligramma",
+            "gender": "m"
+        },
+        "lb": {
+            "text": "libbri",
+            "singular": "libbra",
+            "gender": "f"
+        },
+        "cm": {
+            "text": "ċentimetri",
+            "singular": "ċentimetru",
+            "gender": "m"
+        },
+        "mm": {
+            "text": "millimetri",
+            "singular": "millimetru",
+            "gender": "m"
+        },
+        "km": {
+            "text": "kilometri",
+            "singular": "kilometru",
+            "gender": "m"
+        },
+        "m": {
+            "text": "metri",
+            "singular": "metru",
+            "gender": "m"
+        },
+        "l": {
+            "text": "litri",
+            "singular": "litru",
+            "gender": "m"
+        },
+        "ft": {
+            "text": "piedi",
+            "singular": "pied",
+            "gender": "m"
+        },
+        "inch": {
+            "text": "pulzieri",
+            "singular": "pulzier",
+            "gender": "m"
+        },
+        "m²": {
+            "text": "metri kwadri",
+            "singular": "metru kwadru",
+            "gender": "m"
+        },
+        "m³": {
+            "text": "metri kubi",
+            "singular": "metru kubu",
+            "gender": "m"
+        },
+        "m2": {
+            "text": "metri kwadri",
+            "singular": "metru kwadru",
+            "gender": "m"
+        },
+        "m3": {
+            "text": "metri kubi",
+            "singular": "metru kubu",
+            "gender": "m"
+        },
+        "ml": {
+            "text": "millilitri",
+            "singular": "millilitru",
+            "gender": "m"
+        },
+        "km/h": {
+            "text": "kilometri fis-siegħa",
+            "singular": "kilometru fis-siegħa",
+            "gender": "m"
+        },
+        "km/č": {
+            "text": "kilometri fis-siegħa",
+            "singular": "kilometru fis-siegħa",
+            "gender": "m"
+        },
+        "l/100km": {
+            "text": "litri għal kull mitt kilometru",
+            "singular": "litru għal kull mitt kilometru",
+            "gender": "m"
+        },
+        "L/100km": {
+            "text": "litri għal kull mitt kilometru",
+            "singular": "litru għal kull mitt kilometru",
+            "gender": "m"
+        },
+        "m/s": {
+            "text": "metri fis-sekonda",
+            "singular": "metru fis-sekonda",
+            "gender": "m"
+        },
+        "mph": {
+            "text": "mili fis-siegħa",
+            "singular": "mil fis-siegħa",
+            "gender": "m"
+        },
+        "bar": {
+            "text": "bars",
+            "singular": "bar",
+            "gender": "m"
+        },
+        "kPa": {
+            "text": "kilopascals",
+            "singular": "kilopascal",
+            "gender": "m"
+        },
+        "rpm": {
+            "text": "dawriet fil-minuta",
+            "singular": "dawra fil-minuta",
+            "gender": "f"
+        },
+        "RPM": {
+            "text": "dawriet fil-minuta",
+            "singular": "dawra fil-minuta",
+            "gender": "f"
+        },
+        "sec": {
+            "text": "sekondi",
+            "singular": "sekonda",
+            "gender": "f"
+        },
+        "min": {
+            "text": "minuti",
+            "singular": "minuta",
+            "gender": "f"
+        },
+        "HP": {
+            "text": "bhejjem tal-qawwa",
+            "singular": "bhima tal-qawwa",
+            "gender": "f"
+        },
+        "PS": {
+            "text": "bhejjem tal-qawwa",
+            "singular": "bhima tal-qawwa",
+            "gender": "f"
+        },
+        "cc": {
+            "text": "ċentimetri kubi",
+            "singular": "ċentimetru kubu",
+            "gender": "m"
+        },
+        "ccm": {
+            "text": "ċentimetri kubi",
+            "singular": "ċentimetru kubu",
+            "gender": "m"
+        },
+        "MB": {
+            "text": "megabytes",
+            "singular": "megabyte",
+            "gender": "m"
+        },
+        "GB": {
+            "text": "gigabytes",
+            "singular": "gigabyte",
+            "gender": "m"
+        },
+        "TB": {
+            "text": "terabytes",
+            "singular": "terabyte",
+            "gender": "m"
+        },
+        "KB": {
+            "text": "kilobytes",
+            "singular": "kilobyte",
+            "gender": "m"
+        },
+        "px": {
+            "text": "pixels",
+            "singular": "pixel",
+            "gender": "m"
+        },
+        "bit": {
+            "text": "bits",
+            "singular": "bit",
+            "gender": "m"
+        },
+        "Bit": {
+            "text": "bits",
+            "singular": "bit",
+            "gender": "m"
+        },
+        "CO2": {
+            "text": "diossidu tal-karbonju",
+            "singular": "diossidu tal-karbonju",
+            "gender": "m"
+        },
+        "Nm": {
+            "text": "newton metri",
+            "singular": "newton metru",
+            "gender": "m"
+        },
+        "ms": {
+            "text": "millisekondi",
+            "singular": "millisekonda",
+            "gender": "f"
+        }
+    }
+}

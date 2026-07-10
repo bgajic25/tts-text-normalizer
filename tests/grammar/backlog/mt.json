@@ -1,0 +1,32 @@
+{
+  "cases": [
+    {
+      "id": "23-range-dash",
+      "input": "Taċċellera 0-100 km/h f'2,6 sekondi.",
+      "current": "Taċċellera żero mija kilometri fis siegħa f'tnejn virgola sitta sekondi.",
+      "correct": "Taċċellera minn żero sa mija kilometri fis siegħa f'tnejn virgola sitta sekondi.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('żero mija'). Needs a range handler that reads 'N-M' as 'minn N sa M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round (same gap documented in sr's backlog)."
+    },
+    {
+      "id": "25-score",
+      "input": "Ir-riżultat tal-logħba kien 3:0.",
+      "current": "Ir riżultat tal logħba kien tlieta:żero.",
+      "correct": "Ir riżultat tal logħba kien tlieta zero.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between the words, which a TTS engine would try to read literally. A score handler should read 'N:M' as 'N M' (Maltese match scores are read as two consecutive cardinals)."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Il-kompressjoni tal-magna hija 10,5:1.",
+      "current": "Il kompressjoni tal magna hija għaxra virgola ħamsa:wieħed.",
+      "correct": "Il kompressjoni tal magna hija għaxra virgola ħamsa għal wieħed.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; should be read 'għal' ('għaxra virgola ħamsa għal wieħed')."
+    },
+    {
+      "id": "27-roman",
+      "input": "Fil-kapitlu IV tiġi deskritta l-istorja.",
+      "current": "Fil kapitlu IV tiġi deskritta l istorja.",
+      "correct": "Fil kapitlu erbgħa tiġi deskritta l istorja.",
+      "note": "No RomanNumeralHandler exists. Context-gating is required before adding one: bare Latin letters like 'I' collide with other tokens, so only convert roman numerals after gating words like 'kapitlu', 'seklu', 'parti', or multi-letter numerals."
+    }
+  ]
+}

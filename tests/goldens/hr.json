@@ -1,0 +1,90 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "dvadeset petog prosinca dvije tisuće dvadeset treće."
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "prvog ožujka dvije tisuće dvadeset četvrte."
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "tisuću dvjesto trideset četiri eura i pedeset šest centi"
+  },
+  {
+    "input": "$500",
+    "expected": "petsto dolara"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "petsto eura"
+  },
+  {
+    "input": "5 km",
+    "expected": "pet kilometara"
+  },
+  {
+    "input": "10 kg",
+    "expected": "deset kilograma"
+  },
+  {
+    "input": "25°C",
+    "expected": "dvadeset pet stupnjeva Celzijusa"
+  },
+  {
+    "input": "50%",
+    "expected": "pedeset posto"
+  },
+  {
+    "input": "9x9",
+    "expected": "devet puta devet"
+  },
+  {
+    "input": "42",
+    "expected": "četrdeset dva"
+  },
+  {
+    "input": "1000",
+    "expected": "tisuću"
+  },
+  {
+    "input": "2,5",
+    "expected": "dva zarez pet"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tri zarez pet kilometara"
+  },
+  {
+    "input": "2023. godine",
+    "expected": "dvije tisuće dvadeset treće godine"
+  },
+  {
+    "input": "1985. godine",
+    "expected": "tisuću devetsto osamdeset pete godine"
+  },
+  {
+    "input": "2021. godište",
+    "expected": "dvije tisuće dvadeset prvo godište"
+  },
+  {
+    "input": "Vozim bmw.",
+    "expected": "Vozim be em ve."
+  },
+  {
+    "input": "5×100",
+    "expected": "pet puta sto"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "sto kilometara na sat"
+  },
+  {
+    "input": "3,05",
+    "expected": "tri zarez nula pet"
+  },
+  {
+    "input": "Cijena je **500 EUR** 🚀 https://example.com/x?a=1 danas.",
+    "expected": "Cijena je petsto eura danas."
+  }
+]

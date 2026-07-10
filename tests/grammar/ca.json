@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Es va comprar el 12/05/2023 i es va matricular immediatament.",
+      "expected": "Es va comprar el dotze de maig de dos mil vint i tres i es va matricular immediatament."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Es va fundar el 16 de juny de 1903.",
+      "expected": "Es va fundar el setze de juny de mil nou cents tres."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Costa €35.000.",
+      "expected": "Costa trenta cinc mil euros."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR és l'import de la factura.",
+      "expected": "mil dos cents trenta quatre euros amb cinquanta sis cèntims és l'import de la factura."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 és el preu de l'entrada.",
+      "expected": "vint i un euros és el preu de l'entrada."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 és la subscripció anual.",
+      "expected": "cent un euros és la subscripció anual."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "L'entrada costa 11 EUR.",
+      "expected": "L'entrada costa onze euros."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "El motor desenvolupa 250HP i accelera fins a 100km/h en 4,2 segons.",
+      "expected": "El motor desenvolupa dos cents cinquanta cavalls de vapor i accelera fins a cent quilòmetres per hora en quatre coma dos segons."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "El motor té una potència de 670 kW.",
+      "expected": "El motor té una potència de sis cents setanta quilowatts."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "La distància de frenada és de 38m.",
+      "expected": "La distància de frenada és de trenta vuit metres."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "El motor té una cilindrada de 2,0l.",
+      "expected": "El motor té una cilindrada de dos coma zero litres."
+    },
+    {
+      "id": "12-temperature",
+      "input": "La temperatura del motor és de 105°C.",
+      "expected": "La temperatura del motor és de cent cinc graus Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "El preu ha pujat un 12%.",
+      "expected": "El preu ha pujat un dotze per cent."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "El valor és 3,05.",
+      "expected": "El valor és tres coma zero cinc."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi és aproximadament 3,14159.",
+      "expected": "Pi és aproximadament tres coma un quatre un cinc nou."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "La resolució de la pantalla és 2556×1179 píxels.",
+      "expected": "La resolució de la pantalla és dos mil cinc cents cinquanta sis per mil cent setanta nou píxels."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "La massa és de 9*9 quilograms.",
+      "expected": "La massa és de nou per nou quilograms."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Les eleccions se celebraran el 2024.",
+      "expected": "Les eleccions se celebraran el dos mil vint i quatre."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "El model de 1999 és popular.",
+      "expected": "El model de mil nou cents noranta nou és popular."
+    },
+    {
+      "id": "20-big-number",
+      "input": "L'empresa està valorada en 3.000.000 d'euros.",
+      "expected": "L'empresa està valorada en tres milions d'euros."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "El seu BMW està aparcat davant de la casa.",
+      "expected": "El seu be ema ve doble està aparcat davant de la casa."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Mira 🚀 **el nou model** https://example.com/auto?id=1 perquè és \"increïble\" avui.",
+      "expected": "Mira el nou model perquè és increïble avui."
+    },
+    {
+      "id": "24-covid",
+      "input": "La pandèmia de COVID-19 va marcar l'any 2020.",
+      "expected": "La pandèmia de COVID dinou va marcar l'any dos mil vint."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+    "EUR": [
+        "euró",
+        "euró",
+        "cent",
+        "cent"
+    ],
+    "USD": [
+        "dollár",
+        "dollár",
+        "cent",
+        "cent"
+    ],
+    "GBP": [
+        "font",
+        "font",
+        "penny",
+        "penny"
+    ],
+    "RSD": [
+        "dinár",
+        "dinár",
+        "para",
+        "para"
+    ],
+    "HRK": ["kuna", "kuna", "lipa", "lipa"],
+    "JPY": [
+        "jen",
+        "jen",
+        "szen",
+        "szen"
+    ],
+    "INR": [
+        "rúpia",
+        "rúpia",
+        "pajsza",
+        "pajsza"
+    ],
+    "CHF": [
+        "svájci frank",
+        "svájci frank",
+        "rappen",
+        "rappen"
+    ],
+    "BTC": [
+        "bitcoin",
+        "bitcoin",
+        "satoshi",
+        "satoshi"
+    ],
+    "HUF": [
+        "forint",
+        "forint",
+        "fillér",
+        "fillér"
+    ]
+}

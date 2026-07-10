@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "id": "02-date-text",
+      "input": "Ustanovljen je bil 16. junija 1903.",
+      "current": "Ustanovljen je bil šestnajst. junija tisoč devetsto tri.",
+      "correct": "Ustanovljen je bil šestnajstega junija tisoč devetsto tri.",
+      "note": "SlovenianDateHandler only knows the fully numeric DD.MM.YYYY form; there is no 'DD. monthname' rule (sr has pattern_text_month), so '16.' falls through to the number handler as a cardinal with a stray period. The year part WAS fixed this round: the new month rule in SlovenianYearHandler reads 'junija 1903.' as the cardinal 'tisoč devetsto tri' instead of the masculine ordinal 'tisočdevetstotretji'. Remaining fix (day ordinal genitive 'šestnajstega') belongs in the date handler."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 je letna naročnina.",
+      "current": "sto ena evro je letna naročnina.",
+      "correct": "sto en evro je letna naročnina.",
+      "note": "The counting form 'ena' is used regardless of the noun's gender; masculine 'evro' requires 'en' ('sto en evro'). Needs gender-aware handling of a final 1 in the sl currency handler. (Plain 21/31/... are fine: Slovenian compounds like 'enaindvajset' take the genitive plural 'evrov'.)"
+    },
+    {
+      "id": "23-range-dash",
+      "input": "Pospeši 0-100 km/h v 2,6 sekunde.",
+      "current": "Pospeši nič sto kilometrov na uro v dve vejica šest sekunde.",
+      "correct": "Pospeši od nič do sto kilometrov na uro v dve vejica šest sekunde.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('nič sto'). Needs a range handler that reads 'N-M' as 'N do M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+    },
+    {
+      "id": "25-score",
+      "input": "Rezultat tekme je 3:0.",
+      "current": "Rezultat tekme je tri:nič.",
+      "correct": "Rezultat tekme je tri proti nič.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between the words. A score handler should read 'N:M' as 'N proti M'."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Kompresija motorja je 10,5:1.",
+      "current": "Kompresija motorja je deset vejica pet:ena.",
+      "correct": "Kompresija motorja je deset vejica pet proti ena.",
+      "note": "Same gap as 25-score: ratio colon is left between the expanded numbers; should be read 'proti' ('deset vejica pet proti ena')."
+    },
+    {
+      "id": "27-roman",
+      "input": "V poglavju IV je opisana zgodovina.",
+      "current": "V poglavju IV je opisana zgodovina.",
+      "correct": "V poglavju štiri je opisana zgodovina.",
+      "note": "No RomanNumeralHandler exists (data/roman_numerals.json is orphaned). Needs context gating before adding one (single-letter numerals like 'C'/'D' collide with abbreviations; in sr/hr bare 'I' is the conjunction 'and'), e.g. only after words like 'poglavje', 'stoletje', 'del', or for multi-letter numerals."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+    "EUR": ["euro", "euros", "centime", "centimes", "m", "m"],
+    "USD": ["dollar", "dollars", "cent", "cents", "m", "m"],
+    "GBP": ["livre sterling", "livres sterling", "penny", "pence", "f", "m"],
+    "RSD": ["dinar serbe", "dinars serbes", "para", "paras", "m", "m"],
+    "HRK": ["kuna", "kunas", "lipa", "lipas", "f", "f"],
+    "HUF": ["forint", "forints", "fillér", "fillérs", "m", "m"],
+    "JPY": ["yen", "yens", "sen", "sen", "m", "m"],
+    "INR": ["roupie", "roupies", "paisa", "paisas", "f", "f"],
+    "CHF": ["franc suisse", "francs suisses", "centime", "centimes", "m", "m"],
+    "BTC": ["bitcoin", "bitcoins", "satoshi", "satoshis", "m", "m"]
+}

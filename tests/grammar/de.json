@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Gekauft am 12.05.2023 und sofort zugelassen.",
+      "expected": "Gekauft am zwölften Mai zweitausenddreiundzwanzig und sofort zugelassen."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Gegründet wurde es am 16. Juni 1903.",
+      "expected": "Gegründet wurde es am sechzehnten Juni neunzehnhundertdrei."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Es kostet €35.000.",
+      "expected": "Es kostet fünfunddreißigtausend Euro."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR ist der Betrag auf dem Konto.",
+      "expected": "eintausendzweihundertvierunddreißig Euro und sechsundfünfzig Cent ist der Betrag auf dem Konto."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 ist der Preis für die Eintrittskarte.",
+      "expected": "einundzwanzig Euro ist der Preis für die Eintrittskarte."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 ist das Jahresabo.",
+      "expected": "einhunderteins Euro ist das Jahresabo."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Die Karte kostet 11 EUR.",
+      "expected": "Die Karte kostet elf Euro."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Der Motor leistet 250PS und beschleunigt in 4,2 Sekunden auf 100km/h.",
+      "expected": "Der Motor leistet zweihundertfünfzig Pferdestärken und beschleunigt in vier Komma zwei Sekunden auf einhundert Kilometer pro Stunde."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Der Motor hat eine Leistung von 670 kW.",
+      "expected": "Der Motor hat eine Leistung von sechshundertsiebzig Kilowatt."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Der Bremsweg beträgt 38m.",
+      "expected": "Der Bremsweg beträgt achtunddreißig Meter."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Der Motor hat einen Hubraum von 2,0l.",
+      "expected": "Der Motor hat einen Hubraum von zwei Komma null Liter."
+    },
+    {
+      "id": "12-temperature",
+      "input": "Die Motortemperatur beträgt 105°C.",
+      "expected": "Die Motortemperatur beträgt einhundertfünf Grad Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "Der Preis ist um 12% gestiegen.",
+      "expected": "Der Preis ist um zwölf Prozent gestiegen."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Der Wert beträgt 3,05.",
+      "expected": "Der Wert beträgt drei Komma null fünf."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi ist ungefähr 3,14159.",
+      "expected": "Pi ist ungefähr drei Komma eins vier eins fünf neun."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "Die Bildschirmauflösung beträgt 2556×1179 Pixel.",
+      "expected": "Die Bildschirmauflösung beträgt zweitausendfünfhundertsechsundfünfzig mal eintausendeinhundertneunundsiebzig Pixel."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "Die Masse beträgt 9*9 Kilogramm.",
+      "expected": "Die Masse beträgt neun mal neun Kilogramm."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Die Wahlen finden im Jahr 2024 statt.",
+      "expected": "Die Wahlen finden im Jahr zweitausendvierundzwanzig statt."
+    },
+    {
+      "id": "20-big-number",
+      "input": "Die Firma wird auf 3.000.000 Euro geschätzt.",
+      "expected": "Die Firma wird auf drei Millionen Euro geschätzt."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Der BMW ist ein zuverlässiges Auto.",
+      "expected": "Der be em we ist ein zuverlässiges Auto."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Schau dir 😀 das **neue Auto** an: https://example.com einfach \"fantastisch\".",
+      "expected": "Schau dir das neue Auto an: einfach fantastisch."
+    },
+    {
+      "id": "23-range-dash",
+      "input": "Er beschleunigt von 0-100 km/h in 2,6 Sekunden.",
+      "expected": "Er beschleunigt von null einhundert Kilometer pro Stunde in zwei Komma sechs Sekunden."
+    },
+    {
+      "id": "24-covid",
+      "input": "Die COVID-19-Pandemie prägte das Jahr 2020.",
+      "expected": "Die COVID neunzehn Pandemie prägte das Jahr zweitausendzwanzig."
+    }
+  ]
+}

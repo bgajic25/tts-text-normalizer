@@ -1,0 +1,109 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Kupljen je bil 12.05.2023 in takoj registriran.",
+      "expected": "Kupljen je bil dvanajstega maja dva tisoč triindvajset in takoj registriran."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Stane €35.000.",
+      "expected": "Stane petintrideset tisoč evrov."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR je znesek na računu.",
+      "expected": "tisoč dvesto štiriintrideset evrov in šestinpetdeset centov je znesek na računu."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 je cena vstopnice.",
+      "expected": "enaindvajset evrov je cena vstopnice."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Vozovnica stane 11 EUR.",
+      "expected": "Vozovnica stane enajst evrov."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Motor razvija 250HP in pospeši do 100km/h v 4,2 sekunde.",
+      "expected": "Motor razvija dvesto petdeset konjskih moči in pospeši do sto kilometrov na uro v štiri vejica dve sekunde."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Motor ima moč 670 kW.",
+      "expected": "Motor ima moč šeststo sedemdeset kilovatov."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Zavorna pot znaša 38m.",
+      "expected": "Zavorna pot znaša osemintrideset metrov."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Motor ima prostornino 2,0l.",
+      "expected": "Motor ima prostornino dve vejica nič litrov."
+    },
+    {
+      "id": "12-temperature",
+      "input": "Temperatura motorja je 105°C.",
+      "expected": "Temperatura motorja je sto pet stopinj Celzija."
+    },
+    {
+      "id": "13-percent",
+      "input": "Cena se je zvišala za 12%.",
+      "expected": "Cena se je zvišala za dvanajst odstotkov."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Vrednost znaša 3,05.",
+      "expected": "Vrednost znaša tri vejica nič pet."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi je približno 3,14159.",
+      "expected": "Pi je približno tri vejica ena štiri ena pet devet."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "Ločljivost zaslona je 2556×1179 pik.",
+      "expected": "Ločljivost zaslona je dva tisoč petsto šestinpetdeset krat tisoč sto devetinsedemdeset pik."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "Masa je 9*9 kilogramov.",
+      "expected": "Masa je devet krat devet kilogramov."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Volitve bodo leta 2024.",
+      "expected": "Volitve bodo leta dva tisoč štiriindvajset."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Model iz leta 1999 je priljubljen.",
+      "expected": "Model iz leta tisoč devetsto devetindevetdeset je priljubljen."
+    },
+    {
+      "id": "20-big-number",
+      "input": "Vrednost podjetja je 3.000.000 evrov.",
+      "expected": "Vrednost podjetja je trije milijoni evrov."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Njegov peugeot je parkiran pred hišo.",
+      "expected": "Njegov pežo je parkiran pred hišo."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Poglej 🚀 **novi model** https://example.com/auto?id=1 ker je \"odličen\" danes.",
+      "expected": "Poglej novi model ker je odličen danes."
+    },
+    {
+      "id": "24-covid",
+      "input": "Pandemija COVID-19 je zaznamovala leto 2020.",
+      "expected": "Pandemija COVID devetnajst je zaznamovala leto dva tisoč dvajset."
+    }
+  ]
+}

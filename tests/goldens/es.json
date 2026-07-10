@@ -1,0 +1,82 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "veinticinco de diciembre de dos mil veintitrés"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "primero de marzo de dos mil veinticuatro"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "mil doscientos treinta y cuatro euros con cincuenta y seis céntimos"
+  },
+  {
+    "input": "$500",
+    "expected": "quinientos dólares"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "quinientos euros"
+  },
+  {
+    "input": "5 km",
+    "expected": "cinco kilómetros"
+  },
+  {
+    "input": "10 kg",
+    "expected": "diez kilogramos"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "cien kilómetros por hora"
+  },
+  {
+    "input": "25°C",
+    "expected": "veinticinco grados Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "cincuenta por ciento"
+  },
+  {
+    "input": "5×100",
+    "expected": "cinco por cien"
+  },
+  {
+    "input": "9x9",
+    "expected": "nueve por nueve"
+  },
+  {
+    "input": "42",
+    "expected": "cuarenta y dos"
+  },
+  {
+    "input": "1000",
+    "expected": "mil"
+  },
+  {
+    "input": "2,5",
+    "expected": "dos coma cinco"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tres coma cinco kilómetros"
+  },
+  {
+    "input": "Hace 25°C.",
+    "expected": "Hace veinticinco grados Celsius."
+  },
+  {
+    "input": "3,05",
+    "expected": "tres coma cero cinco"
+  },
+  {
+    "input": "3,14159",
+    "expected": "tres coma uno cuatro uno cinco nueve"
+  },
+  {
+    "input": "🚀 Mira los **precios** en https://tienda.example.com ahora",
+    "expected": "Mira los precios en ahora"
+  }
+]

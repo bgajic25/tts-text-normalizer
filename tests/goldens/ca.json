@@ -1,0 +1,74 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "vint i cinc de desembre de dos mil vint i tres"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "primer de març de dos mil vint i quatre"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "mil dos cents trenta quatre euros amb cinquanta sis cèntims"
+  },
+  {
+    "input": "$500",
+    "expected": "cinc cents dòlars"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "cinc cents euros"
+  },
+  {
+    "input": "5 km",
+    "expected": "cinc quilòmetres"
+  },
+  {
+    "input": "10 kg",
+    "expected": "deu quilograms"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "cent quilòmetres per hora"
+  },
+  {
+    "input": "25°C",
+    "expected": "vint i cinc graus Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "cinquanta per cent"
+  },
+  {
+    "input": "9x9",
+    "expected": "nou per nou"
+  },
+  {
+    "input": "42",
+    "expected": "quaranta dos"
+  },
+  {
+    "input": "1000",
+    "expected": "mil"
+  },
+  {
+    "input": "2,5",
+    "expected": "dos coma cinc"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tres coma cinc quilòmetres"
+  },
+  {
+    "input": "3,05",
+    "expected": "tres coma zero cinc"
+  },
+  {
+    "input": "3,14159",
+    "expected": "tres coma un quatre un cinc nou"
+  },
+  {
+    "input": "🚀 Mira el **catàleg** a https://botiga.example.cat ara",
+    "expected": "Mira el catàleg a ara"
+  }
+]

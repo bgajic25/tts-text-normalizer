@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Fue comprado el 12/05/2023 y matriculado de inmediato.",
+      "expected": "Fue comprado el doce de mayo de dos mil veintitrés y matriculado de inmediato."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Fue fundada el 16 de junio de 1903.",
+      "expected": "Fue fundada el dieciséis de junio de mil novecientos tres."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Cuesta €35.000.",
+      "expected": "Cuesta treinta y cinco mil euros."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR es el importe de la factura.",
+      "expected": "mil doscientos treinta y cuatro euros con cincuenta y seis céntimos es el importe de la factura."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 es el precio de la entrada.",
+      "expected": "veintiún euros es el precio de la entrada."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 es la suscripción anual.",
+      "expected": "ciento un euros es la suscripción anual."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "La entrada cuesta 11 EUR.",
+      "expected": "La entrada cuesta once euros."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "El motor desarrolla 250HP y acelera hasta 100km/h en 4,2 segundos.",
+      "expected": "El motor desarrolla doscientos cincuenta caballos de vapor y acelera hasta cien kilómetros por hora en cuatro coma dos segundos."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "El motor tiene una potencia de 670 kW.",
+      "expected": "El motor tiene una potencia de seiscientos setenta kilovatios."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "La distancia de frenado es de 38m.",
+      "expected": "La distancia de frenado es de treinta y ocho metros."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "El motor tiene una cilindrada de 2,0l.",
+      "expected": "El motor tiene una cilindrada de dos coma cero litros."
+    },
+    {
+      "id": "12-temperature",
+      "input": "La temperatura del motor es de 105°C.",
+      "expected": "La temperatura del motor es de ciento cinco grados Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "El precio subió un 12%.",
+      "expected": "El precio subió un doce por ciento."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "El valor es 3,05.",
+      "expected": "El valor es tres coma cero cinco."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi es aproximadamente 3,14159.",
+      "expected": "Pi es aproximadamente tres coma uno cuatro uno cinco nueve."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "La resolución de la pantalla es 2556×1179 píxeles.",
+      "expected": "La resolución de la pantalla es dos mil quinientos cincuenta y seis por mil ciento setenta y nueve píxeles."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "La masa es de 9*9 kilogramos.",
+      "expected": "La masa es de nueve por nueve kilogramos."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Las elecciones se celebrarán en 2024.",
+      "expected": "Las elecciones se celebrarán en dos mil veinticuatro."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "El modelo de 1999 es popular.",
+      "expected": "El modelo de mil novecientos noventa y nueve es popular."
+    },
+    {
+      "id": "20-big-number",
+      "input": "La empresa está valorada en 3.000.000 de euros.",
+      "expected": "La empresa está valorada en tres millones de euros."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Su BMW está aparcado frente a la casa.",
+      "expected": "Su be eme uve doble está aparcado frente a la casa."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Mira 🚀 **el nuevo modelo** https://example.com/auto?id=1 porque es \"increíble\" hoy.",
+      "expected": "Mira el nuevo modelo porque es increíble hoy."
+    },
+    {
+      "id": "24-covid",
+      "input": "La pandemia de COVID-19 marcó el año 2020.",
+      "expected": "La pandemia de COVID diecinueve marcó el año dos mil veinte."
+    }
+  ]
+}

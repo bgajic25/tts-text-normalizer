@@ -1,0 +1,86 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "fünfundzwanzigsten Dezember zweitausenddreiundzwanzig"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "ersten März zweitausendvierundzwanzig"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "eintausendzweihundertvierunddreißig Euro und sechsundfünfzig Cent"
+  },
+  {
+    "input": "$500",
+    "expected": "fünfhundert Dollar"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "fünfhundert Euro"
+  },
+  {
+    "input": "5 km",
+    "expected": "fünf Kilometer"
+  },
+  {
+    "input": "10 kg",
+    "expected": "zehn Kilogramm"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "einhundert Kilometer pro Stunde"
+  },
+  {
+    "input": "25°C",
+    "expected": "fünfundzwanzig Grad Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "fünfzig Prozent"
+  },
+  {
+    "input": "5×100",
+    "expected": "fünf mal einhundert"
+  },
+  {
+    "input": "9x9",
+    "expected": "neun mal neun"
+  },
+  {
+    "input": "42",
+    "expected": "zweiundvierzig"
+  },
+  {
+    "input": "1000",
+    "expected": "eintausend"
+  },
+  {
+    "input": "2,5",
+    "expected": "zwei Komma fünf"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "drei Komma fünf Kilometer"
+  },
+  {
+    "input": "bmw",
+    "expected": "be em we"
+  },
+  {
+    "input": "Der bmw kostet 42000 EUR.",
+    "expected": "Der be em we kostet zweiundvierzigtausend Euro."
+  },
+  {
+    "input": "3,05",
+    "expected": "drei Komma null fünf"
+  },
+  {
+    "input": "3,50 km",
+    "expected": "drei Komma fünf null Kilometer"
+  },
+  {
+    "input": "Hallo 😀 **Welt** https://example.com 5 km",
+    "expected": "Hallo Welt fünf Kilometer"
+  }
+]

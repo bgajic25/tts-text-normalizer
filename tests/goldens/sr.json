@@ -1,0 +1,130 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "dvadeset petog decembra dve hiljade dvadeset treće."
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "prvog marta dve hiljade dvadeset četvrte."
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "hiljadu dvesta trideset četiri evra i pedeset šest centi"
+  },
+  {
+    "input": "$500",
+    "expected": "petsto dolara"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "petsto evra"
+  },
+  {
+    "input": "5 km",
+    "expected": "pet kilometara"
+  },
+  {
+    "input": "10 kg",
+    "expected": "deset kilograma"
+  },
+  {
+    "input": "25°C",
+    "expected": "dvadeset pet stepeni Celzijusa"
+  },
+  {
+    "input": "50%",
+    "expected": "pedeset posto"
+  },
+  {
+    "input": "9x9",
+    "expected": "devet puta devet"
+  },
+  {
+    "input": "42",
+    "expected": "četrdeset dva"
+  },
+  {
+    "input": "1000",
+    "expected": "hiljadu"
+  },
+  {
+    "input": "2,5",
+    "expected": "dva zarez pet"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "tri zarez pet kilometara"
+  },
+  {
+    "input": "2023. godine",
+    "expected": "dve hiljade dvadeset treće godine"
+  },
+  {
+    "input": "1999. godine",
+    "expected": "hiljadu devetsto devedeset devete godine"
+  },
+  {
+    "input": "Vozim bmw i audi.",
+    "expected": "Vozim be em ve i audi."
+  },
+  {
+    "input": "Kupio je bentley 2019. godine.",
+    "expected": "Kupio je bentli dve hiljade devetnaeste godine."
+  },
+  {
+    "input": "Imam Wi-Fi kod kuće, a wi-fi ne radi.",
+    "expected": "Imam vaj faj kod kuće, a wi fi ne radi."
+  },
+  {
+    "input": "WI-FI i Wi-Fi i wi-fi.",
+    "expected": "WI FI i vaj faj i wi fi."
+  },
+  {
+    "input": "5×100",
+    "expected": "pet puta sto"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "sto kilometara na sat"
+  },
+  {
+    "input": "3,05",
+    "expected": "tri zarez nula pet"
+  },
+  {
+    "input": "Cena je **500 EUR** 🚀 https://example.com/x?a=1 danas.",
+    "expected": "Cena je petsto evra danas."
+  },
+  {
+    "input": "Motor je zapremine 2,0l i ima 200kW snage.",
+    "expected": "Motor je zapremine dva zarez nula litara i ima dvesta kilovata snage."
+  },
+  {
+    "input": "Kočioni put pri 100km/h iznosi 38m.",
+    "expected": "Kočioni put pri sto kilometara na sat iznosi trideset osam metara."
+  },
+  {
+    "input": "Avion leti na visini od 10.000m brzinom od 900km/h.",
+    "expected": "Avion leti na visini od deset hiljada metara brzinom od devetsto kilometara na sat."
+  },
+  {
+    "input": "COVID-19 pandemija je obeležila 2020. godinu.",
+    "expected": "COVID devetnaest pandemija je obeležila dve hiljade dvadesetu godinu."
+  },
+  {
+    "input": "Model iz 1999. još uvijek je popularan.",
+    "expected": "Model iz hiljadu devetsto devedeset devete još uvijek je popularan."
+  },
+  {
+    "input": "1. januara 2000. proslavili smo milenijum.",
+    "expected": "prvog januara dvehiljadite proslavili smo milenijum."
+  },
+  {
+    "input": "Krenuo je sa 5 s njim u grad.",
+    "expected": "Krenuo je sa pet s njim u grad."
+  },
+  {
+    "input": "Sijalica je 60W a bojler 2kW.",
+    "expected": "Sijalica je šezdeset vati a bojler dva kilovata."
+  }
+]

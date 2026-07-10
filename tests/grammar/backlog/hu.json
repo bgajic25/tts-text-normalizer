@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "id": "25-score",
+      "input": "A mérkőzés eredménye 3:0.",
+      "current": "A mérkőzés eredménye három:nulla.",
+      "correct": "A mérkőzés eredménye három nulla.",
+      "note": "Hungarian scores are read as plain juxtaposition ('három nulla'). No handler treats '<n>:<n>' as a score; the colon survives between the two verbalized numbers."
+    },
+    {
+      "id": "26-ratio",
+      "input": "A motor kompressziója 10,5:1.",
+      "current": "A motor kompressziója tíz egész öt:egy.",
+      "correct": "A motor kompressziója tíz egész öt az egyhez.",
+      "note": "Hungarian ratios are read with the '... az egyhez' construction ('tíz egész öt az egyhez'). Same missing feature as 25-score: no ratio/score handler for ':'."
+    },
+    {
+      "id": "27-roman",
+      "input": "A IV. fejezetben olvasható a történet.",
+      "current": "A IV. fejezetben olvasható a történet.",
+      "correct": "A negyedik fejezetben olvasható a történet.",
+      "note": "No RomanNumeralHandler exists. 'IV.' with the ordinal dot must be read as the ordinal 'negyedik' before the noun; note the article would then also change (a negyedik), so the fix needs Roman-numeral + article awareness."
+    }
+  ]
+}

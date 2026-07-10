@@ -1,0 +1,82 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "dwudziestego piątego grudnia dwa tysiące dwudziestego trzeciego roku"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "pierwszego marca dwa tysiące dwudziestego czwartego roku"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "tysiąc dwieście trzydzieści cztery euro i pięćdziesiąt sześć centów"
+  },
+  {
+    "input": "$500",
+    "expected": "pięćset dolarów"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "pięćset euro"
+  },
+  {
+    "input": "5 km",
+    "expected": "pięć kilometrów"
+  },
+  {
+    "input": "10 kg",
+    "expected": "dziesięć kilogramów"
+  },
+  {
+    "input": "25°C",
+    "expected": "dwadzieścia pięć stopni Celsjusza"
+  },
+  {
+    "input": "50%",
+    "expected": "pięćdziesiąt procent"
+  },
+  {
+    "input": "9x9",
+    "expected": "dziewięć razy dziewięć"
+  },
+  {
+    "input": "42",
+    "expected": "czterdzieści dwa"
+  },
+  {
+    "input": "1000",
+    "expected": "tysiąc"
+  },
+  {
+    "input": "2,5",
+    "expected": "dwa przecinek pięć"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "trzy przecinek pięć kilometrów"
+  },
+  {
+    "input": "w 2023 roku",
+    "expected": "w dwa tysiące dwudziestym trzecim roku"
+  },
+  {
+    "input": "2023 roku",
+    "expected": "dwa tysiące dwudziestego trzeciego roku"
+  },
+  {
+    "input": "1989 roku",
+    "expected": "tysiąc dziewięćset osiemdziesiątego dziewiątego roku"
+  },
+  {
+    "input": "3,05",
+    "expected": "trzy przecinek zero pięć"
+  },
+  {
+    "input": "50 km/h",
+    "expected": "pięćdziesiąt kilometrów na godzinę"
+  },
+  {
+    "input": "⚡ Zobacz **cennik** na https://sklep.example.pl teraz",
+    "expected": "Zobacz cennik na teraz"
+  }
+]

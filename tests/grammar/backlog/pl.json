@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "id": "02-date-text",
+      "input": "Została założona 16 czerwca 1903 roku.",
+      "current": "Została założona szesnaście czerwca tysiąc dziewięćset trzeciego roku.",
+      "correct": "Została założona szesnastego czerwca tysiąc dziewięćset trzeciego roku.",
+      "note": "PolishDateHandler only recognizes the numeric D.M.YYYY form ('12.05.2023'); a day number followed by a spelled-out month name ('16 czerwca ...') is not its pattern, so the day falls through to the generic bare-number path and comes out as the cardinal 'szesnaście' instead of the genitive ordinal 'szesnastego' that Polish dates require (compare the numeric-date golden case, which correctly produces 'dwunastego maja' via ordinals.json). Needs a second date pattern: '<day> <genitive month name> <year> roku' with the day looked up in ordinals.json, mirroring how the numeric handler already does it."
+    },
+    {
+      "id": "23-range-dash",
+      "input": "Przyspiesza 0-100 km/h w 2,6 sekundy.",
+      "current": "Przyspiesza zero sto kilometrów na godzinę w dwa przecinek sześć sekundy.",
+      "correct": "Przyspiesza od zera do stu kilometrów na godzinę w dwa przecinek sześć sekundy.",
+      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('zero sto' reads as 'zero one hundred', not 'from zero to one hundred'). Needs a range handler that reads 'N-M' as a genitive range ('od zera do stu') before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+    },
+    {
+      "id": "25-score",
+      "input": "Wynik meczu to 3:0.",
+      "current": "Wynik meczu to trzy:zero.",
+      "correct": "Wynik meczu to trzy do zera.",
+      "note": "No handler for the score colon: NumberHandler expands the digits and leaves ':' between them. Polish scores are read with 'do' governing the genitive ('trzy do zera')."
+    },
+    {
+      "id": "26-ratio",
+      "input": "Stopień sprężania silnika wynosi 10,5:1.",
+      "current": "Stopień sprężania silnika wynosi dziesięć przecinek pięć:jeden.",
+      "correct": "Stopień sprężania silnika wynosi dziesięć przecinek pięć do jednego.",
+      "note": "Same gap as 25-score, but ratios need 'do' + genitive for the second operand ('dziesięć przecinek pięć do jednego')."
+    },
+    {
+      "id": "27-roman",
+      "input": "W rozdziale IV opisano historię.",
+      "current": "W rozdziale IV opisano historię.",
+      "correct": "W rozdziale czwartym opisano historię.",
+      "note": "No RomanNumeralHandler exists (data/roman_numerals.json is orphaned). Needs context gating before adding one (single letters like 'I', 'V' collide with Polish words/abbreviations), e.g. only after words like 'rozdział', 'wiek', 'część', or for multi-letter numerals; 'w rozdziale' also governs the locative case ('czwartym'), not the cardinal."
+    }
+  ]
+}

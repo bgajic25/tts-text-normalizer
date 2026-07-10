@@ -1,0 +1,374 @@
+{
+    "units": {
+        "%": {
+            "text": "por cento",
+            "singular": "por cento",
+            "gender": "m"
+        },
+        "°": {
+            "text": "graus",
+            "singular": "grau",
+            "gender": "m"
+        },
+        "°C": {
+            "text": "graus Celsius",
+            "singular": "grau Celsius",
+            "gender": "m"
+        },
+        "°F": {
+            "text": "graus Fahrenheit",
+            "singular": "grau Fahrenheit",
+            "gender": "m"
+        },
+        "4K": {
+            "text": "4K",
+            "singular": "4K",
+            "gender": "m"
+        },
+        "kW": {
+            "text": "quilowatts",
+            "singular": "quilowatt",
+            "gender": "m"
+        },
+        "mW": {
+            "text": "miliwatts",
+            "singular": "miliwatt",
+            "gender": "m"
+        },
+        "mV": {
+            "text": "milivolts",
+            "singular": "milivolt",
+            "gender": "m"
+        },
+        "Hz": {
+            "text": "hertz",
+            "singular": "hertz",
+            "gender": "m"
+        },
+        "kHz": {
+            "text": "quilohertz",
+            "singular": "quilohertz",
+            "gender": "m"
+        },
+        "MHz": {
+            "text": "megahertz",
+            "singular": "megahertz",
+            "gender": "m"
+        },
+        "GHz": {
+            "text": "gigahertz",
+            "singular": "gigahertz",
+            "gender": "m"
+        },
+        "mA": {
+            "text": "miliamperes",
+            "singular": "miliampere",
+            "gender": "m"
+        },
+        "Ah": {
+            "text": "amperes-hora",
+            "singular": "ampere-hora",
+            "gender": "m"
+        },
+        "mAh": {
+            "text": "miliamperes-hora",
+            "singular": "miliampere-hora",
+            "gender": "m"
+        },
+        "Wh": {
+            "text": "watts-hora",
+            "singular": "watt-hora",
+            "gender": "m"
+        },
+        "kWh": {
+            "text": "quilowatts-hora",
+            "singular": "quilowatt-hora",
+            "gender": "m"
+        },
+        "kg": {
+            "text": "quilogramas",
+            "singular": "quilograma",
+            "gender": "m"
+        },
+        "mg": {
+            "text": "miligramas",
+            "singular": "miligrama",
+            "gender": "m"
+        },
+        "lb": {
+            "text": "libras",
+            "singular": "libra",
+            "gender": "f"
+        },
+        "cm": {
+            "text": "centímetros",
+            "singular": "centímetro",
+            "gender": "m"
+        },
+        "mm": {
+            "text": "milímetros",
+            "singular": "milímetro",
+            "gender": "m"
+        },
+        "km": {
+            "text": "quilómetros",
+            "singular": "quilómetro",
+            "gender": "m"
+        },
+        "m": {
+            "text": "metros",
+            "singular": "metro",
+            "gender": "m"
+        },
+        "ft": {
+            "text": "pés",
+            "singular": "pé",
+            "gender": "m"
+        },
+        "inch": {
+            "text": "polegadas",
+            "singular": "polegada",
+            "gender": "f"
+        },
+        "m²": {
+            "text": "metros quadrados",
+            "singular": "metro quadrado",
+            "gender": "m"
+        },
+        "cm²": {
+            "text": "centímetros quadrados",
+            "singular": "centímetro quadrado",
+            "gender": "m"
+        },
+        "mm²": {
+            "text": "milímetros quadrados",
+            "singular": "milímetro quadrado",
+            "gender": "m"
+        },
+        "m³": {
+            "text": "metros cúbicos",
+            "singular": "metro cúbico",
+            "gender": "m"
+        },
+        "cm³": {
+            "text": "centímetros cúbicos",
+            "singular": "centímetro cúbico",
+            "gender": "m"
+        },
+        "m2": {
+            "text": "metros quadrados",
+            "singular": "metro quadrado",
+            "gender": "m"
+        },
+        "cm2": {
+            "text": "centímetros quadrados",
+            "singular": "centímetro quadrado",
+            "gender": "m"
+        },
+        "mm2": {
+            "text": "milímetros quadrados",
+            "singular": "milímetro quadrado",
+            "gender": "m"
+        },
+        "m3": {
+            "text": "metros cúbicos",
+            "singular": "metro cúbico",
+            "gender": "m"
+        },
+        "cm3": {
+            "text": "centímetros cúbicos",
+            "singular": "centímetro cúbico",
+            "gender": "m"
+        },
+        "ml": {
+            "text": "mililitros",
+            "singular": "mililitro",
+            "gender": "m"
+        },
+        "l": {
+            "text": "litros",
+            "singular": "litro",
+            "gender": "m"
+        },
+        "km/h": {
+            "text": "quilómetros por hora",
+            "singular": "quilómetro por hora",
+            "gender": "m"
+        },
+        "km/č": {
+            "text": "quilómetros por hora",
+            "singular": "quilómetro por hora",
+            "gender": "m"
+        },
+        "l/100km": {
+            "text": "litros aos cem quilómetros",
+            "singular": "litro aos cem quilómetros",
+            "gender": "m"
+        },
+        "L/100km": {
+            "text": "litros aos cem quilómetros",
+            "singular": "litro aos cem quilómetros",
+            "gender": "m"
+        },
+        "m/s": {
+            "text": "metros por segundo",
+            "singular": "metro por segundo",
+            "gender": "m"
+        },
+        "mph": {
+            "text": "milhas por hora",
+            "singular": "milha por hora",
+            "gender": "f"
+        },
+        "bar": {
+            "text": "bars",
+            "singular": "bar",
+            "gender": "m"
+        },
+        "kPa": {
+            "text": "quilopascais",
+            "singular": "quilopascal",
+            "gender": "m"
+        },
+        "MPa": {
+            "text": "megapascais",
+            "singular": "megapascal",
+            "gender": "m"
+        },
+        "kJ": {
+            "text": "quilojoules",
+            "singular": "quilojoule",
+            "gender": "m"
+        },
+        "kV": {
+            "text": "quilovolts",
+            "singular": "quilovolt",
+            "gender": "m"
+        },
+        "rpm": {
+            "text": "rotações por minuto",
+            "singular": "rotação por minuto",
+            "gender": "f"
+        },
+        "RPM": {
+            "text": "rotações por minuto",
+            "singular": "rotação por minuto",
+            "gender": "f"
+        },
+        "sec": {
+            "text": "segundos",
+            "singular": "segundo",
+            "gender": "m"
+        },
+        "min": {
+            "text": "minutos",
+            "singular": "minuto",
+            "gender": "m"
+        },
+        "HP": {
+            "text": "cavalos-vapor",
+            "singular": "cavalo-vapor",
+            "gender": "m"
+        },
+        "PS": {
+            "text": "cavalos-vapor",
+            "singular": "cavalo-vapor",
+            "gender": "m"
+        },
+        "LE": {
+            "text": "cavalos-vapor",
+            "singular": "cavalo-vapor",
+            "gender": "m"
+        },
+        "CV": {
+            "text": "cavalos-vapor",
+            "singular": "cavalo-vapor",
+            "gender": "m"
+        },
+        "cc": {
+            "text": "centímetros cúbicos",
+            "singular": "centímetro cúbico",
+            "gender": "m"
+        },
+        "ccm": {
+            "text": "centímetros cúbicos",
+            "singular": "centímetro cúbico",
+            "gender": "m"
+        },
+        "g/cm³": {
+            "text": "gramas por centímetro cúbico",
+            "singular": "grama por centímetro cúbico",
+            "gender": "m"
+        },
+        "g/km": {
+            "text": "gramas por quilómetro",
+            "singular": "grama por quilómetro",
+            "gender": "m"
+        },
+        "kg/m³": {
+            "text": "quilogramas por metro cúbico",
+            "singular": "quilograma por metro cúbico",
+            "gender": "m"
+        },
+        "MB/s": {
+            "text": "megabytes por segundo",
+            "singular": "megabyte por segundo",
+            "gender": "m"
+        },
+        "MB": {
+            "text": "megabytes",
+            "singular": "megabyte",
+            "gender": "m"
+        },
+        "GB": {
+            "text": "gigabytes",
+            "singular": "gigabyte",
+            "gender": "m"
+        },
+        "TB": {
+            "text": "terabytes",
+            "singular": "terabyte",
+            "gender": "m"
+        },
+        "KB": {
+            "text": "quilobytes",
+            "singular": "quilobyte",
+            "gender": "m"
+        },
+        "px": {
+            "text": "píxeis",
+            "singular": "píxel",
+            "gender": "m"
+        },
+        "dpi": {
+            "text": "pontos por polegada",
+            "singular": "ponto por polegada",
+            "gender": "m"
+        },
+        "bit": {
+            "text": "bits",
+            "singular": "bit",
+            "gender": "m"
+        },
+        "Bit": {
+            "text": "bits",
+            "singular": "bit",
+            "gender": "m"
+        },
+        "CO2": {
+            "text": "dióxido de carbono",
+            "singular": "dióxido de carbono",
+            "gender": "m"
+        },
+        "ms": {
+            "text": "milissegundos",
+            "singular": "milissegundo",
+            "gender": "m"
+        },
+        "Nm": {
+            "text": "newtons-metro",
+            "singular": "newton-metro",
+            "gender": "m"
+        }
+    }
+}

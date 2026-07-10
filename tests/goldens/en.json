@@ -1,0 +1,70 @@
+[
+  {
+    "input": "€1,234.56",
+    "expected": "one thousand, two hundred and thirty four euros and fifty six cents"
+  },
+  {
+    "input": "$500",
+    "expected": "five hundred dollars"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "five hundred euros"
+  },
+  {
+    "input": "It costs $500 today.",
+    "expected": "It costs five hundred dollars today."
+  },
+  {
+    "input": "5 km",
+    "expected": "five kilometers"
+  },
+  {
+    "input": "10 kg",
+    "expected": "ten kilograms"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "one hundred kilometers per hour"
+  },
+  {
+    "input": "25°C",
+    "expected": "twenty five degrees Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "fifty percent"
+  },
+  {
+    "input": "3.5 km",
+    "expected": "three point five kilometers"
+  },
+  {
+    "input": "5×100",
+    "expected": "five times one hundred"
+  },
+  {
+    "input": "9x9",
+    "expected": "nine times nine"
+  },
+  {
+    "input": "42",
+    "expected": "forty two"
+  },
+  {
+    "input": "1000",
+    "expected": "one thousand"
+  },
+  {
+    "input": "2.5",
+    "expected": "two point five"
+  },
+  {
+    "input": "25 December 2023",
+    "expected": "the twenty fifth of December two thousand and twenty three"
+  },
+  {
+    "input": "The box weighs 10 kg.",
+    "expected": "The box weighs ten kilograms."
+  }
+]

@@ -1,0 +1,119 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Foi comprado a 12/05/2023 e matriculado de imediato.",
+      "expected": "Foi comprado a doze de maio de dois mil e vinte e três e matriculado de imediato."
+    },
+    {
+      "id": "02-date-text",
+      "input": "Foi fundada a 16 de junho de 1903.",
+      "expected": "Foi fundada a dezasseis de junho de mil novecentos e três."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Custa €35.000.",
+      "expected": "Custa trinta e cinco mil euros."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR é o valor da fatura.",
+      "expected": "mil duzentos e trinta e quatro euros e cinquenta e seis cêntimos é o valor da fatura."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 é o preço do bilhete.",
+      "expected": "vinte e um euros é o preço do bilhete."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 é a assinatura anual.",
+      "expected": "cento e um euros é a assinatura anual."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "O bilhete custa 11 EUR.",
+      "expected": "O bilhete custa onze euros."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "O motor desenvolve 250HP e acelera até 100km/h em 4,2 segundos.",
+      "expected": "O motor desenvolve duzentos e cinquenta cavalos vapor e acelera até cem quilómetros por hora em quatro vírgula dois segundos."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "O motor tem uma potência de 670 kW.",
+      "expected": "O motor tem uma potência de seiscentos e setenta quilowatts."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "A distância de travagem é de 38m.",
+      "expected": "A distância de travagem é de trinta e oito metros."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "O motor tem uma cilindrada de 2,0l.",
+      "expected": "O motor tem uma cilindrada de dois vírgula zero litros."
+    },
+    {
+      "id": "12-temperature",
+      "input": "A temperatura do motor é de 105°C.",
+      "expected": "A temperatura do motor é de cento e cinco graus Celsius."
+    },
+    {
+      "id": "13-percent",
+      "input": "O preço subiu 12%.",
+      "expected": "O preço subiu doze por cento."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "O valor é 3,05.",
+      "expected": "O valor é três vírgula zero cinco."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi é aproximadamente 3,14159.",
+      "expected": "Pi é aproximadamente três vírgula um quatro um cinco nove."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "A resolução do ecrã é 2556×1179 pixels.",
+      "expected": "A resolução do ecrã é dois mil quinhentos e cinquenta e seis vezes mil cento e setenta e nove pixels."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "A massa é de 9*9 quilogramas.",
+      "expected": "A massa é de nove vezes nove quilogramas."
+    },
+    {
+      "id": "18-year-word",
+      "input": "As eleições vão ocorrer em 2024.",
+      "expected": "As eleições vão ocorrer em dois mil e vinte e quatro."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "O modelo de 1999 é popular.",
+      "expected": "O modelo de mil novecentos e noventa e nove é popular."
+    },
+    {
+      "id": "20-big-number",
+      "input": "A empresa está avaliada em 3.000.000 de euros.",
+      "expected": "A empresa está avaliada em três milhões de euros."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "O seu BMW está estacionado em frente à casa.",
+      "expected": "O seu bê eme dáblio está estacionado em frente à casa."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Olha 🚀 **o novo modelo** https://example.com/auto?id=1 porque está \"incrível\" hoje.",
+      "expected": "Olha o novo modelo porque está incrível hoje."
+    },
+    {
+      "id": "24-covid",
+      "input": "A pandemia de COVID-19 marcou o ano de 2020.",
+      "expected": "A pandemia de COVID dezanove marcou o ano de dois mil e vinte."
+    }
+  ]
+}

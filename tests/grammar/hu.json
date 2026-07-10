@@ -1,0 +1,124 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "2023.05.12-én vásárolták, és azonnal forgalomba helyezték.",
+      "expected": "kétezer huszonhárom május tizenkettedikén vásárolták, és azonnal forgalomba helyezték."
+    },
+    {
+      "id": "02-date-text",
+      "input": "1903. június 16-án alapították.",
+      "expected": "ezerkilencszázhárom június tizenhatodikán alapították."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Az autó 35.000 Ft-ba kerül.",
+      "expected": "Az autó harmincötezer forintba kerül."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1.234,56 EUR az összeg a számlán.",
+      "expected": "ezerkétszázharmincnégy euró és ötvenhat cent az összeg a számlán."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 a jegy ára.",
+      "expected": "huszonegy euró a jegy ára."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 az éves előfizetés díja.",
+      "expected": "százegy euró az éves előfizetés díja."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "A jegy 11 EUR-ba kerül.",
+      "expected": "A jegy tizenegy euróba kerül."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "A motor 250LE teljesítményű, és 4,2 másodperc alatt gyorsul 100km/h-ra.",
+      "expected": "A motor kétszázötven lóerő teljesítményű, és négy egész kettő másodperc alatt gyorsul száz kilométer per órára."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "A motor teljesítménye 670 kW.",
+      "expected": "A motor teljesítménye hatszázhetven kilowatt."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "A féktávolság 38m.",
+      "expected": "A féktávolság harmincnyolc méter."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "A motor hengerűrtartalma 2,0l.",
+      "expected": "A motor hengerűrtartalma kettő egész nulla liter."
+    },
+    {
+      "id": "12-temperature",
+      "input": "A motor hőmérséklete 105°C.",
+      "expected": "A motor hőmérséklete százöt Celsius fok."
+    },
+    {
+      "id": "13-percent",
+      "input": "Az ár 12%-kal nőtt.",
+      "expected": "Az ár tizenkét százalékkal nőtt."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Az érték 3,05.",
+      "expected": "Az érték három egész nulla öt."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "A pi értéke körülbelül 3,14159.",
+      "expected": "A pi értéke körülbelül három egész egy négy egy öt kilenc."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "A képernyő felbontása 2556×1179 pixel.",
+      "expected": "A képernyő felbontása kétezer ötszázötvenhatszor ezerszázhetvenkilenc pixel."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "A tömeg 9*9 kilogramm.",
+      "expected": "A tömeg kilencszer kilenc kilogramm."
+    },
+    {
+      "id": "18-year-word",
+      "input": "A választásokat 2024-ben tartják.",
+      "expected": "A választásokat kétezer huszonnégyben tartják."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Az 1999-ből származó modell népszerű.",
+      "expected": "Az ezerkilencszázkilencvenkilencből származó modell népszerű."
+    },
+    {
+      "id": "20-big-number",
+      "input": "A céget 3.000.000 euróra értékelik.",
+      "expected": "A céget hárommillió euróra értékelik."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "A bmw megbízható autó.",
+      "expected": "A bé em vé megbízható autó."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Nézd meg 😀 az **új autót** itt: https://example.com egyszerűen \"fantasztikus\".",
+      "expected": "Nézd meg az új autót itt: egyszerűen fantasztikus."
+    },
+    {
+      "id": "23-range-dash",
+      "input": "0-100 km/h-ra 2,6 másodperc alatt gyorsul.",
+      "expected": "nulla száz kilométer per órára kettő egész hat másodperc alatt gyorsul."
+    },
+    {
+      "id": "24-covid",
+      "input": "A COVID-19-járvány 2020-ban söpört végig a világon.",
+      "expected": "A COVID tizenkilenc járvány kétezer húszban söpört végig a világon."
+    }
+  ]
+}

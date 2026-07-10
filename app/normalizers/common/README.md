@@ -1,0 +1,156 @@
+# Shared normalization core (`app/normalizers/common/`)
+
+Single implementation of all handler logic that is not genuinely
+language-specific, shared by all 16 language packages. English
+(`app/normalizers/en/`) is the reference implementation — copy its structure.
+
+## Non-blocking philosophy (hard requirement)
+
+A handler must NEVER crash the pipeline:
+
+- Every `_replace` is decorated with `@safe_replacement`: on any exception it
+  logs a warning and returns the original matched string.
+- `_load_json_data` returns `{}` and logs on any error.
+- `_parse_amount` returns `(0, "")` and logs instead of raising.
+
+Preserve this in every override you write.
+
+## How to add a language
+
+### 1. Language base handler (`<lang>/rules/base_handler.py`)
+
+```python
+from pathlib import Path
+from app.normalizers.common.base_handler import LanguageBaseHandler, safe_replacement
+
+__all__ = ["XxxBaseHandler", "safe_replacement"]  # keep re-exporting safe_replacement!
+
+class XxxBaseHandler(LanguageBaseHandler):
+    _lang = "xx"                                        # num2words language code
+    _data_path = Path(__file__).parent.parent / "data"  # the language's data dir
+    decimal_word = "point"                              # spoken decimal separator
+```
+
+CRITICAL: `_lang`, `_data_path` and `decimal_word` must be **class
+attributes**, not set in `__init__`. Many concrete handlers override
+`__init__` without calling `super().__init__()`, so instance-attribute
+initialization would silently be skipped.
+
+Languages with custom number converters override `_to_cardinal` here
+(Greek `_greek_cardinal`, Nepali `Num2Devanagari`, Croatian's
+Serbian-num2words + `_serbian_to_croatian` post-processing, Maltese
+`_maltese_cardinal`). All shared helpers (`_spell_digits`,
+`_format_decimal`, number/measurement handlers) route every conversion
+through `self._to_cardinal`, so one override covers everything.
+
+### 2. Concrete handlers — thin subclasses
+
+Multiple inheritance, **language base FIRST** so its `_lang`/`_data_path`/
+`_to_cardinal` win in the MRO:
+
+```python
+class XxxNumberHandler(XxxBaseHandler, BaseNumberHandler):
+    pass                                   # decimal_word comes from XxxBaseHandler
+
+class XxxMultiplicationHandler(XxxBaseHandler, BaseMultiplicationHandler):
+    times_word = "mal"
+
+class XxxCurrencyHandler(XxxBaseHandler, BaseCurrencyHandler):
+    conjunction = "und"
+
+class XxxDictionaryHandler(XxxBaseHandler, BaseDictionaryHandler):
+    pass
+
+class XxxMeasurementHandler(XxxBaseHandler, BaseMeasurementHandler):
+    pass
+```
+
+Keep the original public class names and constructor signatures of the
+language package (e.g. `DictionaryHandler(json_filename="dictionary.json")`)
+so strategy imports keep working.
+
+### 3. What each base provides / hooks to override
+
+**`LanguageBaseHandler`**
+- `_parse_amount(str) -> (whole: int, decimal_digits: str)` — the decimal
+  part is a STRING (`"3.05"` -> `(3, "05")`). Full rules in its docstring.
+  Rightmost-separator logic handles both `1.234,56` and `1,234.56`; a single
+  separator with 1-2 or >3 digits after it is a decimal, exactly 3 digits is
+  grouping (`1.234` -> 1234).
+- `_to_cardinal(n)` — num2words with `_lang`; override for custom converters.
+- `_format_decimal(whole, decimal_digits)` — "three point zero five" style,
+  decimals read digit-by-digit using `decimal_word`.
+- `handle()` applies `self.pattern.sub(self._replace, text)` then passes on.
+  The default `pattern` never matches (no-op handler).
+
+**`BaseNumberHandler`** — set `decimal_word` (usually on the language base).
+
+**`BaseMultiplicationHandler`** — set `times_word`.
+
+**`BaseCurrencyHandler`** — set `conjunction`; override `pattern` /
+`symbol_map` for extra symbols (sr/ru add HRK, HUF, Ft, space-grouped
+amounts). `currencies.json` arrays are
+`[major_sing, major_pl, minor_sing, minor_pl]`. Cents come from the first
+two decimal digits right-padded with zero (`€1.5` -> 50 cents). Grammar
+hooks: `_select_major_name` / `_select_minor_name` (e.g. Serbian
+`value % 10 == 1 and value % 100 != 11`; Russian 6-form arrays with
+`_ru_numeral_form`), `_format_major` / `_format_minor`, `_format_zero`
+(Russian zero uses the genitive plural — override it). If the grammar
+cannot fit these hooks, keep the language's custom `_replace` and subclass
+only the language base handler.
+
+**`BaseDictionaryHandler`** — matching convention: all-lowercase JSON keys
+match case-insensitively ("bmw" matches BMW/Bmw/bmw); keys containing ANY
+uppercase letter match exactly ("Wi-Fi" matches only "Wi-Fi", never "wi-fi" or
+"WI-FI"). Implemented with two compiled patterns (one `IGNORECASE`, one
+flagless) because scoped inline flags `(?i:...)` need Python 3.11 and this
+project runs on 3.10. Longest key wins; `\b`-bounded.
+
+**`BaseMeasurementHandler`** — accepts unit values as plain strings
+(`"km": "kilometers"`) or dicts
+(`"km": {"text": "kilomètres", "singular": "kilomètre", "gender": "m"}`).
+Hooks: `_format_number(whole, decimal_digits, unit_info)` (French overrides
+to apply `_adjust_gender`), `_select_unit_form(unit_info, whole,
+decimal_digits)`, `_singularize(text)` (English overrides with -s stripping
+heuristics). Decimals are read digit-by-digit like the number handler.
+
+**Date handlers stay language-local** (formats and phrasing are language
+specific). Subclass the language base handler and load
+`months.json`/`ordinals.json` via `_load_json_data`. See
+`en/rules/date_handler.py`; note its documented DAY-FIRST interpretation of
+`D.M.YYYY` / `D/M/YYYY`.
+
+### 4. Chain wiring (`<lang>/strategy.py`)
+
+Order is part of the contract:
+
+```
+TextPreCleanHandler        <- FIRST, language independent
+  -> DateHandler           (before numbers destroy dates)
+  -> CurrencyHandler
+  -> MultiplicationHandler (before generic numbers)
+  -> MeasurementHandler
+  -> NumberHandler         (last value handler)
+  -> DictionaryHandler
+  -> TTSCleanupHandler     <- LAST, language independent
+```
+
+`TextPreCleanHandler` strips emojis/pictographs, raw `http(s)://` URLs and
+`<url>...` placeholders. `TTSCleanupHandler` (fixed order): collapse `...`,
+replace all dashes with spaces (this intentionally splits num2words hyphens:
+"forty-two" -> "forty two"), strip markdown `*`/`**`/`__`, remove
+line-start bullets, remove quote characters, remove apostrophes NOT between
+two word characters (intra-word elision like "l'heure"/"it's" survives — a
+documented deviation from the Serbian-only n8n source), collapse whitespace,
+trim.
+
+Because of the dash rule, golden expectations must not contain hyphens
+coming from num2words output.
+
+### 5. Verify
+
+- `poetry run python -m pytest tests/ -v` — your language's goldens
+  (`tests/goldens/<lang>.json`) must pass; update expectations ONLY for the
+  documented changes (hyphen splitting, digit-by-digit decimals, cents fix,
+  date phrasing) and list every change.
+- Quick smoke: `poetry run python -c "from app.main import app"`.

@@ -1,0 +1,114 @@
+{
+  "cases": [
+    {
+      "id": "01-date-numeric",
+      "input": "Został kupiony 12.05.2023 i od razu zarejestrowany.",
+      "expected": "Został kupiony dwunastego maja dwa tysiące dwudziestego trzeciego roku i od razu zarejestrowany."
+    },
+    {
+      "id": "03-currency-prefix-thousands",
+      "input": "Kosztuje €35 000.",
+      "expected": "Kosztuje trzydzieści pięć tysięcy euro."
+    },
+    {
+      "id": "04-currency-decimals",
+      "input": "1 234,56 EUR to kwota na rachunku.",
+      "expected": "tysiąc dwieście trzydzieści cztery euro i pięćdziesiąt sześć centów to kwota na rachunku."
+    },
+    {
+      "id": "05-currency-one",
+      "input": "€21 to cena biletu.",
+      "expected": "dwadzieścia jeden euro to cena biletu."
+    },
+    {
+      "id": "06-currency-hundred-one",
+      "input": "€101 to roczna prenumerata.",
+      "expected": "sto jeden euro to roczna prenumerata."
+    },
+    {
+      "id": "07-currency-teen",
+      "input": "Bilet kosztuje 11 EUR.",
+      "expected": "Bilet kosztuje jedenaście euro."
+    },
+    {
+      "id": "08-unit-attached",
+      "input": "Silnik osiąga moc 250HP i przyspiesza do 100km/h w 4,2 sekundy.",
+      "expected": "Silnik osiąga moc dwieście pięćdziesiąt koni mechanicznych i przyspiesza do sto kilometrów na godzinę w cztery przecinek dwa sekundy."
+    },
+    {
+      "id": "09-unit-spaced",
+      "input": "Silnik ma moc 670 kW.",
+      "expected": "Silnik ma moc sześćset siedemdziesiąt kilowatów."
+    },
+    {
+      "id": "10-unit-single-attached",
+      "input": "Droga hamowania wynosi 38m.",
+      "expected": "Droga hamowania wynosi trzydzieści osiem metrów."
+    },
+    {
+      "id": "11-unit-decimal-attached",
+      "input": "Silnik ma pojemność 2,0l.",
+      "expected": "Silnik ma pojemność dwa przecinek zero litry."
+    },
+    {
+      "id": "12-temperature",
+      "input": "Temperatura silnika wynosi 105°C.",
+      "expected": "Temperatura silnika wynosi sto pięć stopni Celsjusza."
+    },
+    {
+      "id": "13-percent",
+      "input": "Cena wzrosła o 12%.",
+      "expected": "Cena wzrosła o dwanaście procent."
+    },
+    {
+      "id": "14-decimal-leading-zero",
+      "input": "Wartość wynosi 3,05.",
+      "expected": "Wartość wynosi trzy przecinek zero pięć."
+    },
+    {
+      "id": "15-decimal-long",
+      "input": "Pi wynosi w przybliżeniu 3,14159.",
+      "expected": "Pi wynosi w przybliżeniu trzy przecinek jeden cztery jeden pięć dziewięć."
+    },
+    {
+      "id": "16-multiply-sign",
+      "input": "Rozdzielczość ekranu to 2556×1179 pikseli.",
+      "expected": "Rozdzielczość ekranu to dwa tysiące pięćset pięćdziesiąt sześć razy tysiąc sto siedemdziesiąt dziewięć pikseli."
+    },
+    {
+      "id": "17-multiply-star",
+      "input": "Masa wynosi 9*9 kilogramów.",
+      "expected": "Masa wynosi dziewięć razy dziewięć kilogramów."
+    },
+    {
+      "id": "18-year-word",
+      "input": "Wybory odbędą się w 2024 roku.",
+      "expected": "Wybory odbędą się w dwa tysiące dwudziestym czwartym roku."
+    },
+    {
+      "id": "19-year-preposition",
+      "input": "Model z 1999 roku jest popularny.",
+      "expected": "Model z tysiąc dziewięćset dziewięćdziesiątego dziewiątego roku jest popularny."
+    },
+    {
+      "id": "20-big-number",
+      "input": "Firma jest wyceniana na 3.000.000 złotych.",
+      "expected": "Firma jest wyceniana na trzy miliony złotych."
+    },
+    {
+      "id": "21-brand-dictionary",
+      "input": "Jego BMW stoi zaparkowane przed domem.",
+      "expected": "Jego be em wu stoi zaparkowane przed domem."
+    },
+    {
+      "id": "22-messy-tts",
+      "input": "Zobacz 🚀 **nowy model** https://example.com/auto?id=1 bo jest \"świetny\" dzisiaj.",
+      "expected": "Zobacz nowy model bo jest świetny dzisiaj."
+    },
+    {
+      "id": "24-covid",
+      "input": "Pandemia COVID-19 miała miejsce w 2020 roku.",
+      "expected": "Pandemia COVID dziewiętnaście miała miejsce w dwa tysiące dwudziestym roku."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "input": "25.12.2023",
+    "expected": "vingt cinq décembre deux mille vingt trois"
+  },
+  {
+    "input": "01.03.2024",
+    "expected": "premier mars deux mille vingt quatre"
+  },
+  {
+    "input": "€1.234,56",
+    "expected": "mille deux cent trente quatre euros et cinquante six centimes"
+  },
+  {
+    "input": "$500",
+    "expected": "cinq cents dollars"
+  },
+  {
+    "input": "500 EUR",
+    "expected": "cinq cents euros"
+  },
+  {
+    "input": "5 km",
+    "expected": "cinq kilomètres"
+  },
+  {
+    "input": "10 kg",
+    "expected": "dix kilogrammes"
+  },
+  {
+    "input": "100 km/h",
+    "expected": "cent kilomètres par heure"
+  },
+  {
+    "input": "25°C",
+    "expected": "vingt cinq degrés Celsius"
+  },
+  {
+    "input": "50%",
+    "expected": "cinquante pour cent"
+  },
+  {
+    "input": "5×100",
+    "expected": "cinq fois cent"
+  },
+  {
+    "input": "9x9",
+    "expected": "neuf fois neuf"
+  },
+  {
+    "input": "42",
+    "expected": "quarante deux"
+  },
+  {
+    "input": "1000",
+    "expected": "mille"
+  },
+  {
+    "input": "2,5",
+    "expected": "deux virgule cinq"
+  },
+  {
+    "input": "3,5 km",
+    "expected": "trois virgule cinq kilomètres"
+  },
+  {
+    "input": "Il fait 25°C.",
+    "expected": "Il fait vingt cinq degrés Celsius."
+  },
+  {
+    "input": "3,05",
+    "expected": "trois virgule zéro cinq"
+  },
+  {
+    "input": "90",
+    "expected": "quatre vingt dix"
+  },
+  {
+    "input": "Salut 😀 **le monde** https://example.com 5 km",
+    "expected": "Salut le monde cinq kilomètres"
+  }
+]
