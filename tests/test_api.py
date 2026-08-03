@@ -7,16 +7,26 @@ Contract:
   Language codes are case-insensitive.
 - Only truly malformed requests (missing "text" field, text longer than
   MAX_TEXT_LENGTH) get a 422; oversized bodies get a 413 before parsing.
-- GET /api/v1/languages lists all 16 supported codes.
+- GET /api/v1/languages lists every supported code.
 - GET /health is a liveness endpoint.
 """
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from app.main import app
 
+#: Derived from the language packages on disk rather than hardcoded, so
+#: adding a language does not mean editing this file (one more place to
+#: forget). It still catches BOTH failure directions: a package that was
+#: never registered with the factory, and a registration with no package.
+_NORMALIZERS_DIR = Path(__file__).parent.parent / "app" / "normalizers"
 ALL_LANGUAGES = {
-    "en", "de", "sr", "hr", "ne", "fr", "it", "es",
-    "pt", "ca", "sl", "pl", "ru", "hu", "el", "mt",
+    path.name
+    for path in _NORMALIZERS_DIR.iterdir()
+    if path.is_dir()
+    and len(path.name) == 2
+    and (path / "strategy.py").exists()
 }
 
 
@@ -107,7 +117,7 @@ def test_missing_text_field_is_rejected():
     assert response.status_code == 422
 
 
-def test_languages_endpoint_lists_all_16_codes():
+def test_languages_endpoint_lists_every_language_package():
     with TestClient(app) as client:
         response = client.get("/api/v1/languages")
     assert response.status_code == 200

@@ -145,6 +145,20 @@ specific). Subclass the language base handler and load
   chains, prefix currency symbols — see `BaseRangeHandler`).
 - A subclass that sets nothing is a no-op.
 
+**`BaseSignHandler`** (`sign_handler.py`)
+- Reads a leading minus aloud before the dash cleanup deletes it
+  ("-5 °C" -> "minus five degrees Celsius"). Without it a negative value
+  is spoken as its POSITIVE counterpart — a meaning inversion in exactly
+  the domains TTS serves (weather, finance).
+- Hook: `minus_word`. A subclass that sets nothing is a no-op, so a
+  language that omits this handler silently inverts negatives — every
+  language must wire one in.
+- The guards are shared and deliberately narrow: a sign is only a sign
+  where a number may START (text start, whitespace, opening
+  bracket/quote/markdown marker). Scores ("3-1"), subtraction ("5 - 3"),
+  ISO dates, phone numbers and ordinal date ranges ("5.-7.") are not
+  signs. Do not hand-roll these guards per language.
+
 **`BaseCurrencyHandler.scale_words`**
 - When set ("million", "Millionen", ...), "$1.5 million" is read as
   "one point five million dollars" instead of the cents reading.
@@ -160,6 +174,7 @@ of the contract:
 ```
 TextPreCleanHandler        <- FIRST, language independent
   -> RangeHandler          ("0-100" -> "from 0 to 100", before dash cleanup)
+  -> SignHandler           ("-5" -> "minus 5", before dash cleanup)
   -> DateHandler           (before numbers destroy dates)
   -> CurrencyHandler       (scale_words: "$1.5 million" support)
   -> MultiplicationHandler (before generic numbers)

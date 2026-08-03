@@ -30,11 +30,12 @@ Follow the step-by-step guide in the [README](README.md#how-to-add-a-new-languag
 
 1. Copy the structure of an existing language — `app/normalizers/en/` is the simplest reference; pick a grammatically closer one if your language has case inflection (`pl`), gender agreement (`es`), or needs a custom number converter (`el`, `mt`, `ne`).
 2. Add the JSON data files (`months.json`, `currencies.json`, `measurements.json`, `dictionary.json`).
-3. Implement the handlers as thin subclasses and declare the chain in `strategy.py`: subclass `ChainNormalizerStrategy` and list the handler classes in the `handlers` tuple (`TextPreCleanHandler` first, `TTSCleanupHandler` last) — no wiring code needed.
+3. Implement the handlers as thin subclasses — including `range_handler.py` and `sign_handler.py`, whose `minus_word`/`from_word`/`to_word` hooks are required (a language that omits the sign handler silently speaks negative values as positive) — and declare the chain in `strategy.py`: subclass `ChainNormalizerStrategy` and list the handler classes in the `handlers` tuple (`TextPreCleanHandler` first, `TTSCleanupHandler` last) — no wiring code needed.
 4. Register the strategy in **three** places — missing any one of them breaks the test suite at collection:
    - `app/normalizers/__init__.py` (the runtime factory),
    - `STRATEGIES` in `tests/test_goldens.py`,
    - `STRATEGIES` in `tests/test_grammar_corpus.py`.
+   (`tests/test_api.py` needs no edit — it derives the list from the packages on disk.)
 5. **Add tests** — this is required for a language PR to be merged:
    - `tests/goldens/<lang>.json` — representative input/expected pairs locking end-to-end behavior, including at least one messy input (emoji/URL/markdown) and one decimal case.
    - `tests/grammar/<lang>.json` — the shared grammar corpus (same case IDs as every other language; see `CANONICAL_IDS` in `tests/test_grammar_corpus.py` for the list). Cases your normalizer does not yet handle correctly go to `tests/grammar/backlog/<lang>.json` with a `current`/`correct`/`note` entry instead — known limitations are documented, not hidden.

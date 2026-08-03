@@ -21,7 +21,11 @@ WORKDIR /app
 
 RUN groupadd -r appuser && useradd -r -g appuser appuser
 
-ENV PYTHONUNBUFFERED=1
+# The venv must be on PATH: without it only the absolute-path CMD
+# below works, and any override naming a venv entry point (the
+# documented hot-reload dev command) fails with exit 127.
+ENV PYTHONUNBUFFERED=1 \
+    PATH="/app/.venv/bin:$PATH"
 
 COPY --from=builder /app/.venv ./.venv
 

@@ -34,7 +34,7 @@
 ## Key Features
 
 -   **Multi-Language by Design**: The architecture is built on a Strategy pattern, allowing new languages to be added as self-contained modules without modifying the core service. A language's pipeline is a declarative tuple of handler classes (`ChainNormalizerStrategy`).
--   **Range and scale reading**: ascending numeric ranges are spoken as ranges ("0-100 km/h" → *"from zero to one hundred kilometers per hour"*, "od nula do sto", "nullától százig") instead of losing their meaning to dash cleanup, and scaled currency amounts are read correctly ("$1.5 million" → *"one point five million dollars"*, not "one dollar and fifty cents million").
+-   **Range and scale reading**: ascending numeric ranges are spoken as ranges ("0-100 km/h" → *"from zero to one hundred kilometers per hour"*, "od nula do sto", "nullától száz kilométer per óráig") instead of losing their meaning to dash cleanup, and scaled currency amounts are read correctly ("$1.5 million" → *"one point five million dollars"*, not "one dollar and fifty cents million").
 -   **Extensible Rule Engine**: Each language's normalization logic is implemented using a Chain of Responsibility pattern, making it easy to add, remove, or reorder normalization rules.
 -   **Clean & Modern Stack**: Built with FastAPI, Pydantic, and Poetry for a modern, type-safe, and dependency-managed Python environment.
 -   **Production-Ready**: Comes with a multi-stage `Dockerfile` for building small, secure, and efficient container images.
@@ -72,12 +72,12 @@ Every chain starts with `TextPreCleanHandler` and ends with `TTSCleanupHandler`.
 
 **Group A** (languages with year case inflection — HR, SR, SL, RU, PL):
 ```
-PreClean → Range → Date → Currency → Dictionary → Multiplication → Measurement → Year → Number → TTSCleanup
+PreClean → Range → Sign → Date → Currency → Dictionary → Multiplication → Measurement → Year → Number → TTSCleanup
 ```
 
 **Group B** (all other languages — DE, HU, IT, EN, ES, FR, PT, CA, EL, MT, NE):
 ```
-PreClean → Range → Date → Currency → Multiplication → Measurement → Number → Dictionary → TTSCleanup
+PreClean → Range → Sign → Date → Currency → Multiplication → Measurement → Number → Dictionary → TTSCleanup
 ```
 
 Hungarian additionally inserts its `HungarianSuffixHandler` between Dictionary and TTSCleanup (vowel-harmony adjustment of suffixes once numbers are spelled out).
@@ -291,6 +291,7 @@ New languages are added by **subclassing the shared bases** in `app/normalizers/
     │   ├── base_handler.py           (language base: _lang, _data_path, decimal_word)
     │   ├── date_handler.py            (mostly language-specific)
     │   ├── range_handler.py           (thin subclass of BaseRangeHandler)
+    │   ├── sign_handler.py            (thin subclass of BaseSignHandler)
     │   ├── currency_handler.py        (thin subclass of BaseCurrencyHandler)
     │   ├── measurement_handler.py     (thin subclass of BaseMeasurementHandler)
     │   ├── multiplication_handler.py  (thin subclass of BaseMultiplicationHandler)
@@ -319,6 +320,8 @@ New languages are added by **subclassing the shared bases** in `app/normalizers/
     -   `app/normalizers/__init__.py` — the runtime factory (registration happens at import time; no application startup hook is required),
     -   `STRATEGIES` in `tests/test_goldens.py`,
     -   `STRATEGIES` in `tests/test_grammar_corpus.py`.
+
+    (`tests/test_api.py` needs no edit — it derives the language list from the packages on disk.)
 
 7.  **Add the Test Files:**
     -   `tests/goldens/xx.json` — representative input/expected-output pairs locking end-to-end behavior (`tests/test_goldens.py`).
