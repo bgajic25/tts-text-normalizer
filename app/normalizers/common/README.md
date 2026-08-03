@@ -11,7 +11,9 @@ A handler must NEVER crash the pipeline:
 - Every `_replace` is decorated with `@safe_replacement`: on any exception it
   logs a warning and returns the original matched string.
 - `_load_json_data` returns `{}` and logs on any error.
-- `_parse_amount` returns `(0, "")` and logs instead of raising.
+- `_parse_amount` raises `ValueError` on unparseable input — always call
+  it from inside a `@safe_replacement`-decorated `_replace`, so the
+  original token is preserved verbatim (never rendered as "zero").
 
 Preserve this in every override you write.
 
@@ -76,11 +78,14 @@ so strategy imports keep working.
   part is a STRING (`"3.05"` -> `(3, "05")`). Full rules in its docstring.
   Rightmost-separator logic handles both `1.234,56` and `1,234.56`; a single
   separator with 1-2 or >3 digits after it is a decimal, exactly 3 digits is
-  grouping (`1.234` -> 1234).
+  grouping (`1.234` -> 1234). Raises `ValueError` on unparseable input
+  (callers are inside `@safe_replacement`, which keeps the original token).
 - `_to_cardinal(n)` — num2words with `_lang`; override for custom converters.
 - `_format_decimal(whole, decimal_digits)` — "three point zero five" style,
   decimals read digit-by-digit using `decimal_word`.
-- `handle()` applies `self.pattern.sub(self._replace, text)` then passes on.
+- `_apply()` runs `self.pattern.sub(self._replace, text)`; forwarding to
+  the next handler is done by the base `handle()` — never override it,
+  implement `_apply` instead.
   The default `pattern` never matches (no-op handler).
 
 **`BaseNumberHandler`** — set `decimal_word` (usually on the language base).
@@ -120,20 +125,53 @@ specific). Subclass the language base handler and load
 `en/rules/date_handler.py`; note its documented DAY-FIRST interpretation of
 `D.M.YYYY` / `D/M/YYYY`.
 
-### 4. Chain wiring (`<lang>/strategy.py`)
+**`BaseRangeHandler`** (`range_handler.py`)
+- Reads ascending "N-M" as a spoken range before the dash cleanup destroys
+  it ("0-100 km/h" -> "from 0 to 100 km/h"; numbers stay digits for the
+  later handlers). Non-ascending pairs ("3-1") are treated as scores and
+  left alone.
+- Hooks: `from_word` / `to_word` / `from_word_alternatives` (an existing
+  from-word is not duplicated: "von 0-100" -> "von 0 bis 100").
+- Word insertion is enough for most languages. If the range grammar
+  attaches to the endpoints (Hungarian case suffixes, Nepali
+  postpositions), the suffix must close the FULL measure phrase
+  ("száz kilométer per óráig", not "százig kilométer per óra"), so those
+  languages build their own pattern — `LEAD_GUARD + CORE + TRAIL_GUARD`
+  plus a trailing unit/currency group — and override `_replace` (not just
+  `_format_range`) so the captured unit travels with the second bound.
+  See `hu/rules/range_handler.py` and `ne/rules/range_handler.py`.
+  **Never hand-roll the guards**: they encode a long list of shapes that
+  must not be read as ranges (times, phone numbers, grouped thousands,
+  chains, prefix currency symbols — see `BaseRangeHandler`).
+- A subclass that sets nothing is a no-op.
 
-Order is part of the contract:
+**`BaseCurrencyHandler.scale_words`**
+- When set ("million", "Millionen", ...), "$1.5 million" is read as
+  "one point five million dollars" instead of the cents reading.
+  Override `_replace_scale` if the shared "number scale major-plural"
+  shape is ungrammatical for the language.
+
+### 4. Chain declaration (`<lang>/strategy.py`)
+
+Subclass `ChainNormalizerStrategy` and list handler classes in the
+`handlers` tuple — instantiation and linking are automatic. Order is part
+of the contract:
 
 ```
 TextPreCleanHandler        <- FIRST, language independent
+  -> RangeHandler          ("0-100" -> "from 0 to 100", before dash cleanup)
   -> DateHandler           (before numbers destroy dates)
-  -> CurrencyHandler
+  -> CurrencyHandler       (scale_words: "$1.5 million" support)
   -> MultiplicationHandler (before generic numbers)
   -> MeasurementHandler
   -> NumberHandler         (last value handler)
   -> DictionaryHandler
   -> TTSCleanupHandler     <- LAST, language independent
 ```
+
+Year-inflecting languages (hr/sr/sl/ru/pl) instead run Dictionary directly
+after Currency and insert their YearHandler between Measurement and Number
+("100 km/h" and "5×100" must not be read as years).
 
 `TextPreCleanHandler` strips emojis/pictographs, raw `http(s)://` URLs and
 `<url>...` placeholders. `TTSCleanupHandler` (fixed order): collapse `...`,

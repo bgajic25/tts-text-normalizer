@@ -20,13 +20,19 @@ class GreekCurrencyHandler(GreekBaseHandler, BaseCurrencyHandler):
 
     conjunction = "και"
 
+    #: "€1,5 εκατομμύρια" -> "ένα κόμμα πέντε εκατομμύρια ευρώ": the shared
+    #: "number scale major-plural" shape is grammatical Greek as-is (both
+    #: scale nouns are neuter, matching the default numeral gender), so
+    #: ``_replace_scale`` needs no override.
+    scale_words = ("εκατομμύριο", "εκατομμύρια", "δισεκατομμύριο", "δισεκατομμύρια")
+
     # Superset of the common pattern: also accepts HRK, HUF, INR and Ft
     # suffix codes (kept from the pre-migration Greek handler).
     pattern = re.compile(
         r"(?P<prefix_symbol>€|\$|£|¥|₹|₿)[\u00A0\s]*"
         r"(?P<prefix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\b"
         r"|"
-        r"(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
+        r"(?<!\d)(?<!\d[.,])(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
         r"[\u00A0\s]*"
         r"(?P<suffix_code>RSD\b|HRK\b|HUF\b|INR\b|USD\b|EUR\b|GBP\b|JPY\b|CHF\b"
         r"|BTC\b|Ft\b|[€$£¥₹₿])"

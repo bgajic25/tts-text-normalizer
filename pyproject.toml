@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "tts-text-normalizer"
-version = "1.0.0"
+version = "1.2.0"
 description = "Multilingual text normalization for TTS pipelines: converts numbers, dates, currencies and units into their spoken-word form in 16 languages."
 authors = ["Biljana Gajic <im.biljanag@gmail.com>"]
 license = "MIT"

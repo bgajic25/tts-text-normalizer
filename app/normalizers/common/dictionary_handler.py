@@ -59,11 +59,11 @@ class BaseDictionaryHandler(LanguageBaseHandler):
             self.pattern_exact = re.compile(rf"\b({pattern_str})\b")
         # else: keep the never-matching default patterns (no-op handler).
 
-    def handle(self, text: str) -> str:
-        # Exact-case keys first, then super().handle applies the
-        # case-insensitive pattern (self.pattern) and passes the text on.
+    def _apply(self, text: str) -> str:
+        # Exact-case keys first, then super()._apply runs the
+        # case-insensitive pattern (self.pattern).
         text = self.pattern_exact.sub(self._replace_exact, text)
-        return super().handle(text)
+        return super()._apply(text)
 
     @safe_replacement
     def _replace_exact(self, matched_phrase: str) -> str:

@@ -7,6 +7,8 @@
     "HUF": ["florim", "florins", "fillér", "fillérs", "m", "m"],
     "JPY": ["iene", "ienes", "sen", "sen", "m", "m"],
     "INR": ["rupia", "rupias", "paisa", "paisas", "f", "f"],
+    "CAD": ["dólar canadiano", "dólares canadianos", "centavo", "centavos", "m", "m"],
+    "AUD": ["dólar australiano", "dólares australianos", "centavo", "centavos", "m", "m"],
     "CHF": ["franco suíço", "francos suíços", "cêntimo", "cêntimos", "m", "m"],
     "BTC": ["bitcoin", "bitcoins", "satoshi", "satoshis", "m", "m"]
 }

@@ -108,12 +108,17 @@
     {
       "id": "23-range-dash",
       "input": "Er beschleunigt von 0-100 km/h in 2,6 Sekunden.",
-      "expected": "Er beschleunigt von null einhundert Kilometer pro Stunde in zwei Komma sechs Sekunden."
+      "expected": "Er beschleunigt von null bis einhundert Kilometer pro Stunde in zwei Komma sechs Sekunden."
     },
     {
       "id": "24-covid",
       "input": "Die COVID-19-Pandemie prägte das Jahr 2020.",
       "expected": "Die COVID neunzehn Pandemie prägte das Jahr zweitausendzwanzig."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Das Unternehmen wurde für 2,5 Millionen € verkauft.",
+      "expected": "Das Unternehmen wurde für zwei Komma fünf Millionen Euro verkauft."
     }
   ]
 }

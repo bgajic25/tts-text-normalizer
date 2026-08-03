@@ -38,7 +38,7 @@
     {
       "id": "08-unit-attached",
       "input": "Il-magna tiżviluppa 250HP u taċċellera sa 100km/h f'4,2 sekondi.",
-      "expected": "Il magna tiżviluppa mitejn u ħamsin bhejjem tal qawwa u taċċellera sa mija kilometri fis siegħa f'erbgħa virgola tnejn sekondi."
+      "expected": "Il magna tiżviluppa mitejn u ħamsin bhejjem tal qawwa u taċċellera sa mitt kilometru fis siegħa f'erbgħa virgola tnejn sekondi."
     },
     {
       "id": "09-unit-spaced",
@@ -98,7 +98,7 @@
     {
       "id": "20-big-number",
       "input": "Il-kumpanija ġiet stmata għal 3.000.000 ewro.",
-      "expected": "Il kumpanija ġiet stmata għal tlitt miljuni ewro."
+      "expected": "Il kumpanija ġiet stmata għal tliet miljuni ewro."
     },
     {
       "id": "21-brand-dictionary",
@@ -111,9 +111,19 @@
       "expected": "Ara il mudell ġdid għax huwa tal għaġeb illum."
     },
     {
+      "id": "23-range-dash",
+      "input": "Taċċellera 0-100 km/h f'2,6 sekondi.",
+      "expected": "Taċċellera minn żero sa mitt kilometru fis siegħa f'tnejn virgola sitta sekondi."
+    },
+    {
       "id": "24-covid",
       "input": "Il-pandemija tal-COVID-19 kienet fis-sena 2020.",
       "expected": "Il pandemija tal COVID dsatax kienet fis sena elfejn u għoxrin."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Il-kumpanija kisbet €1,5 miljun f'investiment.",
+      "expected": "Il kumpanija kisbet wieħed virgola ħamsa miljun ewro f'investiment."
     }
   ]
 }

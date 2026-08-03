@@ -4,7 +4,6 @@
         "°": "gradi",
         "°C": "gradi Celsius",
         "°F": "gradi Fahrenheit",
-        "4K": "4K",
         "kW": "kilowatt",
         "mW": "milliwatt",
         "mV": "millivolt",
@@ -30,7 +29,10 @@
         "lb": "libbre",
         "cm": "centimetri",
         "mm": "millimetri",
-        "km": "chilometri",
+        "km": {
+            "text": "chilometri",
+            "singular": "chilometro"
+        },
         "ft": "piedi",
         "inch": "pollici",
         "m²": "metri quadrati",
@@ -45,7 +47,6 @@
         "cm3": "centimetri cubi",
         "ml": "millilitri",
         "km/h": "chilometri orari",
-        "km/č": "chilometri orari",
         "l/100km": "litri per cento chilometri",
         "L/100km": "litri per cento chilometri",
         "m/s": "metri al secondo",

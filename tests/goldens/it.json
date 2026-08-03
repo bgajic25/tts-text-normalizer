@@ -24,6 +24,18 @@
     "expected": "cinque chilometri"
   },
   {
+    "input": "1 km",
+    "expected": "un chilometro"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "da zero a cento chilometri orari"
+  },
+  {
+    "input": "€1,5 milioni",
+    "expected": "uno virgola cinque milioni di euro"
+  },
+  {
     "input": "10 kg",
     "expected": "dieci chilogrammi"
   },
@@ -70,5 +82,53 @@
   {
     "input": "Ciao 😀 **mondo** https://example.com 5 km",
     "expected": "Ciao mondo cinque chilometri"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "meno cinque gradi Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "meno due virgola cinque chilometri"
+  },
+  {
+    "input": "Il saldo è di -250,50 EUR.",
+    "expected": "Il saldo è di meno duecentocinquanta euro e cinquanta centesimi."
+  },
+  {
+    "input": "La partita è finita 3-1.",
+    "expected": "La partita è finita tre uno."
+  },
+  {
+    "input": "Il calcolo 5 - 3 fa 2.",
+    "expected": "Il calcolo cinque tre fa due."
+  },
+  {
+    "input": "La temperatura oscilla tra 10-20 gradi.",
+    "expected": "La temperatura oscilla tra dieci e venti gradi."
+  },
+  {
+    "input": "Tra 10-20%",
+    "expected": "Tra dieci e venti per cento"
+  },
+  {
+    "input": "Consegna fra 2-3 settimane.",
+    "expected": "Consegna fra due e tre settimane."
+  },
+  {
+    "input": "Ha tra 30-40 anni.",
+    "expected": "Ha tra trenta e quaranta anni."
+  },
+  {
+    "input": "da 0-100 km/h",
+    "expected": "da zero a cento chilometri orari"
+  },
+  {
+    "input": "Un extra 10-20 di margine.",
+    "expected": "Un extra da dieci a venti di margine."
+  },
+  {
+    "input": "Il treno parte tra 10 minuti.",
+    "expected": "Il treno parte tra dieci minuti."
   }
 ]

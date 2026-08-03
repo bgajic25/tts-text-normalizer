@@ -38,10 +38,33 @@ class TextPreCleanHandler(NormalizationHandler):
     )
 
     _url_pattern = re.compile(r"https?://\S+", re.IGNORECASE)
-    _url_tag_pattern = re.compile(r"<url>\S*", re.IGNORECASE)
+    #: Only the placeholder itself — an unanchored \S* also ate whatever was
+    #: glued to it ("<url>-5 °C" lost the value and stranded "°C", and
+    #: "<url>." lost the sentence break).
+    _url_tag_pattern = re.compile(r"<url>", re.IGNORECASE)
 
-    def handle(self, text: str) -> str:
+    #: Markdown UNDERLINE is stripped HERE rather than in
+    #: TTSCleanupHandler, because "_" is a word character: "__5 km__" is a
+    #: single \w token, so every \b-anchored value handler skipped it and
+    #: the raw digits and unit reached the TTS engine. Removing it first
+    #: lets the normal handlers see the number.
+    #: "*" stays for TTSCleanupHandler: it is NOT a word character (so it
+    #: never hid a number), and it doubles as the multiplication sign,
+    #: which the multiplication handler still needs ("5*3").
+    _md_underline = re.compile(r"__")
+
+    #: Punctuation that, when it trails a URL, belongs to the sentence, not
+    #: the URL: "see https://x.co." must keep its sentence-final period and
+    #: "(https://x.co)" its closing parenthesis.
+    _TRAILING_PUNCTUATION = ".,;:!?)]\"'"
+
+    def _apply(self, text: str) -> str:
         text = self._emoji_pattern.sub("", text)
-        text = self._url_pattern.sub("", text)
+        text = self._url_pattern.sub(self._drop_url_keep_punctuation, text)
         text = self._url_tag_pattern.sub("", text)
-        return super().handle(text)
+        return self._md_underline.sub("", text)
+
+    @classmethod
+    def _drop_url_keep_punctuation(cls, match: "re.Match[str]") -> str:
+        url = match.group(0)
+        return url[len(url.rstrip(cls._TRAILING_PUNCTUATION)):]

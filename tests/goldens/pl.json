@@ -24,6 +24,10 @@
     "expected": "pięć kilometrów"
   },
   {
+    "input": "1 km",
+    "expected": "jeden kilometr"
+  },
+  {
     "input": "10 kg",
     "expected": "dziesięć kilogramów"
   },
@@ -76,7 +80,51 @@
     "expected": "pięćdziesiąt kilometrów na godzinę"
   },
   {
+    "input": "0-100 km/h",
+    "expected": "od zero do sto kilometrów na godzinę"
+  },
+  {
+    "input": "między 10-20%",
+    "expected": "między dziesięć a dwadzieścia procent"
+  },
+  {
+    "input": "pomiędzy 5-10 osób",
+    "expected": "pomiędzy pięć a dziesięć osób"
+  },
+  {
+    "input": "tel. 500 123 456",
+    "expected": "tel. pięćset sto dwadzieścia trzy czterysta pięćdziesiąt sześć"
+  },
+  {
+    "input": "+48 500 123 456",
+    "expected": "plus czterdzieści osiem pięćset sto dwadzieścia trzy czterysta pięćdziesiąt sześć"
+  },
+  {
+    "input": "1 234 567",
+    "expected": "milion dwieście trzydzieści cztery tysiące pięćset sześćdziesiąt siedem"
+  },
+  {
+    "input": "2 miliony USD",
+    "expected": "dwa miliony dolarów"
+  },
+  {
     "input": "⚡ Zobacz **cennik** na https://sklep.example.pl teraz",
     "expected": "Zobacz cennik na teraz"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus pięć stopni Celsjusza"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus dwa przecinek pięć kilometrów"
+  },
+  {
+    "input": "35 000",
+    "expected": "trzydzieści pięć tysięcy"
+  },
+  {
+    "input": "Wynik 3-1 dla gospodarzy.",
+    "expected": "Wynik trzy jeden dla gospodarzy."
   }
 ]

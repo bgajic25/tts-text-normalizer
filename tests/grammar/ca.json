@@ -111,9 +111,19 @@
       "expected": "Mira el nou model perquè és increïble avui."
     },
     {
+      "id": "23-range-dash",
+      "input": "Accelera de 0-100 km/h en 2,6 segons.",
+      "expected": "Accelera de zero a cent quilòmetres per hora en dos coma sis segons."
+    },
+    {
       "id": "24-covid",
       "input": "La pandèmia de COVID-19 va marcar l'any 2020.",
       "expected": "La pandèmia de COVID dinou va marcar l'any dos mil vint."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "El projecte va costar €1,5 milions.",
+      "expected": "El projecte va costar un coma cinc milions d'euros."
     }
   ]
 }

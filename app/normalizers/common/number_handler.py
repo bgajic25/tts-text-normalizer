@@ -18,7 +18,10 @@ class BaseNumberHandler(LanguageBaseHandler):
     and, if needed, override ``_to_cardinal``.
     """
 
-    pattern = re.compile(r"\b(\d+(?:[.,]\d+)*)\b")
+    def __init__(self) -> None:
+        # Built per instance: the token shape depends on the language's
+        # space_grouped_thousands flag.
+        self.pattern = re.compile(rf"\b({self._number_token()})\b")
 
     @safe_replacement
     def _replace(self, num_str: str) -> str:

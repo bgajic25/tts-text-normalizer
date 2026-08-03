@@ -24,6 +24,10 @@
     "expected": "pet kilometrov"
   },
   {
+    "input": "1 km",
+    "expected": "en kilometer"
+  },
+  {
     "input": "10 kg",
     "expected": "deset kilogramov"
   },
@@ -76,11 +80,119 @@
     "expected": "sto kilometrov na uro"
   },
   {
+    "input": "0-100 km/h",
+    "expected": "od nič do sto kilometrov na uro"
+  },
+  {
+    "input": "1,5 milijona €",
+    "expected": "ena vejica pet milijona evrov"
+  },
+  {
     "input": "3,05",
     "expected": "tri vejica nič pet"
   },
   {
     "input": "Cena je **500 EUR** 🚀 https://example.com/x?a=1 danes.",
     "expected": "Cena je petsto evrov danes."
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus pet stopinj Celzija"
+  },
+  {
+    "input": "Temperatura je -5 °C danes.",
+    "expected": "Temperatura je minus pet stopinj Celzija danes."
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus dve vejica pet kilometrov"
+  },
+  {
+    "input": "Saldo je -250 EUR na računu.",
+    "expected": "Saldo je minus dvesto petdeset evrov na računu."
+  },
+  {
+    "input": "Rezultat je 3-1.",
+    "expected": "Rezultat je tri ena."
+  },
+  {
+    "input": "5 - 3",
+    "expected": "pet tri"
+  },
+  {
+    "input": "35 000",
+    "expected": "petintrideset tisoč"
+  },
+  {
+    "input": "35\u00a0000",
+    "expected": "petintrideset tisoč"
+  },
+  {
+    "input": "1 000 km",
+    "expected": "tisoč kilometrov"
+  },
+  {
+    "input": "1\u00a0000 km",
+    "expected": "tisoč kilometrov"
+  },
+  {
+    "input": "1 000 000",
+    "expected": "milijon"
+  },
+  {
+    "input": "Ljubljana ima 285 604 prebivalcev.",
+    "expected": "Ljubljana ima dvesto petinosemdeset tisoč šeststo štiri prebivalcev."
+  },
+  {
+    "input": "35 000 EUR",
+    "expected": "petintrideset tisoč evrov"
+  },
+  {
+    "input": "35\u00a0000 EUR",
+    "expected": "petintrideset tisoč evrov"
+  },
+  {
+    "input": "35 000 evrov",
+    "expected": "petintrideset tisoč evrov"
+  },
+  {
+    "input": "1 000 000 $",
+    "expected": "milijon dolarjev"
+  },
+  {
+    "input": "1\u00a0000\u00a0000 $",
+    "expected": "milijon dolarjev"
+  },
+  {
+    "input": "1 000,50 EUR",
+    "expected": "tisoč evrov in petdeset centov"
+  },
+  {
+    "input": "1\u00a0000,50 EUR",
+    "expected": "tisoč evrov in petdeset centov"
+  },
+  {
+    "input": "€35 000",
+    "expected": "petintrideset tisoč evrov"
+  },
+  {
+    "input": "Stane 2 500 EUR danes.",
+    "expected": "Stane dva tisoč petsto evrov danes."
+  },
+  {
+    "input": "Med 10-20 %",
+    "expected": "Med deset in dvajset odstotkov"
+  },
+  {
+    "input": "Temperatura bo med 15-20 °C.",
+    "expected": "Temperatura bo med petnajst in dvajset stopinj Celzija."
+  },
+  {
+    "input": "med 1941-1945",
+    "expected": "med tisoč devetsto enainštirideset in tisoč devetsto petinštirideset"
+  },
+  {
+    "input": "medtem 10-20",
+    "expected": "medtem od deset do dvajset"
   }
 ]

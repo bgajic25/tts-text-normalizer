@@ -1,8 +1,11 @@
 """Shared currency handler (€1,234.56 / 1.234,56€ / 500 USD)."""
+import logging
 import re
 from collections.abc import Sequence
 
 from .base_handler import LanguageBaseHandler, safe_replacement
+
+logger = logging.getLogger(__name__)
 
 
 class BaseCurrencyHandler(LanguageBaseHandler):
@@ -37,11 +40,22 @@ class BaseCurrencyHandler(LanguageBaseHandler):
     conjunction: str = "and"
     currencies_file: str = "currencies.json"
 
+    #: Scale words ("million", "Milliarden", "milijardi", ...) recognized
+    #: between an amount and its currency marker. When set, "$1.5 million"
+    #: is read as "one point five million dollars" instead of the cents
+    #: reading "one dollar and fifty cents million". Empty tuple = off.
+    scale_words: tuple[str, ...] = ()
+
+    # The (?<!\d)(?<!\d[.,]) guard before the suffix amount keeps the scan linear:
+    # without it, every digit inside a long run is a fresh match attempt
+    # whose \d+ backtracks to the end of the run (quadratic — measured ~8s
+    # on 9,000 digits). It also stops an amount from starting mid-number.
+    # The same guard exists in every language override of this pattern.
     pattern = re.compile(
         r"(?P<prefix_symbol>€|\$|£|¥|₹|₿)[\u00A0\s]*"
         r"(?P<prefix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\b"
         r"|"
-        r"(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)[\u00A0\s]*"
+        r"(?<!\d)(?<!\d[.,])(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)[\u00A0\s]*"
         r"(?P<suffix_code>RSD\b|USD\b|EUR\b|GBP\b|JPY\b|CHF\b|BTC\b|[€$£¥₹₿])"
     )
 
@@ -57,6 +71,49 @@ class BaseCurrencyHandler(LanguageBaseHandler):
             self.currencies_file
         )
         self._symbol_map: dict[str, str] = dict(self.symbol_map)
+
+        self._scale_pattern: re.Pattern[str] | None = None
+        if self.scale_words:
+            markers = sorted(self._symbol_map, key=len, reverse=True)
+            marker_alt = "|".join(re.escape(m) for m in markers)
+            scale_alt = "|".join(re.escape(w) for w in self.scale_words)
+            space = r"[ \u00A0]"
+            # Same token as the plain amount, so a space-grouped amount is
+            # not misread here ("35 000 milijuna \u20AC" -> "trideset pet NULA
+            # milijuna eura"): this pattern runs BEFORE the main one, so a
+            # narrower token would reintroduce the very bug the grouping
+            # work fixed, in every space-grouping language.
+            amount = self._number_token()
+            self._scale_pattern = re.compile(
+                rf"(?P<sym>{marker_alt}){space}*(?P<amt>{amount})"
+                rf"{space}+(?P<scale>{scale_alt})\b"
+                rf"|"
+                rf"(?<!\d)(?<!\d[.,])(?<!\d{space})(?P<amt2>{amount})"
+                rf"{space}+(?P<scale2>{scale_alt})"
+                rf"{space}+(?P<sym2>{marker_alt})(?![\w])",
+            )
+
+    def _apply(self, text: str) -> str:
+        if self._scale_pattern is not None:
+            text = self._scale_pattern.sub(self._replace_scale, text)
+        return super()._apply(text)
+
+    def _replace_scale(self, match: re.Match[str]) -> str:
+        """"$1.5 million" -> "one point five million dollars"."""
+        try:
+            symbol = match.group("sym") or match.group("sym2")
+            amount_str = match.group("amt") or match.group("amt2")
+            scale = match.group("scale") or match.group("scale2")
+            names = self._currency_names[self._symbol_map[symbol]]
+            number_text = self._format_decimal(*self._parse_amount(amount_str))
+            # A scaled amount is always plural ("1.5 million dollars").
+            return f"{number_text} {scale} {names[1]}"
+        except Exception as e:  # non-blocking contract: never crash
+            logger.warning(
+                f"Failed to normalize scaled currency '{match.group(0)}' "
+                f"using {self.__class__.__name__}. Error: {e}."
+            )
+            return match.group(0)
 
     @safe_replacement
     def _replace(

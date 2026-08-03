@@ -8,13 +8,6 @@
       "note": "The multiplication preposition 'на' governs the accusative, so the feminine 'одна тысяча ...' in the second operand must become 'тысячу ...' (natural speech also drops the bare 'одна'). Masculine operands are unaffected ('девять на девять' is fine). Needs case awareness in the ru MultiplicationHandler for thousand-range second operands."
     },
     {
-      "id": "23-range-dash",
-      "input": "Разгоняется 0-100 km/h за 2,6 секунды.",
-      "current": "Разгоняется ноль сто километров в час за две запятая шесть секунды.",
-      "correct": "Разгоняется с нуля до ста километров в час за две запятая шесть секунды.",
-      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('ноль сто'). Needs a range handler that reads 'N-M' as a range (with the genitive after 'с'/'до') before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
-    },
-    {
       "id": "25-score",
       "input": "Счёт матча 3:0.",
       "current": "Счёт матча три:ноль.",

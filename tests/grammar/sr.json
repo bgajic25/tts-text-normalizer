@@ -111,9 +111,19 @@
       "expected": "Pogledaj novi model jer je sjajan danas."
     },
     {
+      "id": "23-range-dash",
+      "input": "Ubrzava 0-100 km/h za 2,6 sekundi.",
+      "expected": "Ubrzava od nula do sto kilometara na sat za dva zarez šest sekundi."
+    },
+    {
       "id": "24-covid",
       "input": "COVID-19 pandemija je obeležila 2020. godinu.",
       "expected": "COVID devetnaest pandemija je obeležila dve hiljade dvadesetu godinu."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Kompanija je prodata za 2,5 miliona €.",
+      "expected": "Kompanija je prodata za dva zarez pet miliona evra."
     }
   ]
 }

@@ -1,6 +1,6 @@
-"""Multilingual grammar corpus: 27 canonical phenomena per language.
+"""Multilingual grammar corpus: 28 canonical phenomena per language.
 
-Every language implements the SAME 27 case IDs, split across two files:
+Every language implements the SAME 28 case IDs, split across two files:
 
 - ``tests/grammar/<lang>.json``          — cases whose current normalizer
   output is grammatically CORRECT for that language (golden, asserted here).
@@ -8,7 +8,7 @@ Every language implements the SAME 27 case IDs, split across two files:
   whose feature is unsupported (documented with current/correct/note; NOT
   asserted here).
 
-``test_corpus_complete`` guarantees that each language covers all 27 IDs
+``test_corpus_complete`` guarantees that each language covers all 28 IDs
 with no duplicates. Languages whose grammar file does not exist yet are
 skipped (the corpus is being built per-language, in parallel).
 """
@@ -83,6 +83,7 @@ CANONICAL_IDS = [
     "25-score",
     "26-ratio",
     "27-roman",
+    "28-currency-scale",
 ]
 
 GRAMMAR_DIR = Path(__file__).parent / "grammar"

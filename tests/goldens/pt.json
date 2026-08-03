@@ -72,7 +72,103 @@
     "expected": "três vírgula cinco zero quilómetros"
   },
   {
+    "input": "0-100 km/h",
+    "expected": "de zero a cem quilómetros por hora"
+  },
+  {
+    "input": "€1,5 milhões",
+    "expected": "um vírgula cinco milhões de euros"
+  },
+  {
+    "input": "1,5 milhões €",
+    "expected": "um vírgula cinco milhões de euros"
+  },
+  {
+    "input": "2 mil milhões €",
+    "expected": "dois mil milhões de euros"
+  },
+  {
+    "input": "3 biliões €",
+    "expected": "três biliões de euros"
+  },
+  {
+    "input": "1 bilião €",
+    "expected": "um bilião de euros"
+  },
+  {
+    "input": "3 triliões €",
+    "expected": "três triliões de euros"
+  },
+  {
+    "input": "1,5 milhão €",
+    "expected": "um vírgula cinco milhão de euros"
+  },
+  {
+    "input": "3 bilhões €",
+    "expected": "três bilhões de euros"
+  },
+  {
+    "input": "€3 bilhões",
+    "expected": "três bilhões de euros"
+  },
+  {
+    "input": "2,5 bilhões $",
+    "expected": "dois vírgula cinco bilhões de dólares"
+  },
+  {
+    "input": "1 trilhão $",
+    "expected": "um trilhão de dólares"
+  },
+  {
+    "input": "3 bilhões de €",
+    "expected": "três bilhões de euros"
+  },
+  {
+    "input": "o preço em € é alto",
+    "expected": "o preço em euros é alto"
+  },
+  {
+    "input": "1 km",
+    "expected": "um quilómetro"
+  },
+  {
     "input": "🚀 Vê o **catálogo** em https://loja.example.pt agora",
     "expected": "Vê o catálogo em agora"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "menos cinco graus Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "menos dois vírgula cinco quilómetros"
+  },
+  {
+    "input": "O saldo é -1.234,56 €",
+    "expected": "O saldo é menos mil duzentos e trinta e quatro euros e cinquenta e seis cêntimos"
+  },
+  {
+    "input": "O jogo terminou 3-1.",
+    "expected": "O jogo terminou três um."
+  },
+  {
+    "input": "Calcula 5 - 3 agora.",
+    "expected": "Calcula cinco três agora."
+  },
+  {
+    "input": "Entre 10-20%",
+    "expected": "Entre dez e vinte por cento"
+  },
+  {
+    "input": "A temperatura varia entre 15-25 graus.",
+    "expected": "A temperatura varia entre quinze e vinte e cinco graus."
+  },
+  {
+    "input": "Uma criança entre os 6-12 anos paga metade.",
+    "expected": "Uma criança entre os seis e doze anos paga metade."
+  },
+  {
+    "input": "O prazo é de 3-5 dias úteis.",
+    "expected": "O prazo é de três a cinco dias úteis."
   }
 ]

@@ -14,7 +14,7 @@ _MONTH_NAMES_RU = {
 }
 
 
-class DateHandler(RussianBaseHandler):
+class RussianDateHandler(RussianBaseHandler):
     """Normalizes dates in DD.MM.YYYY and DD. Month formats."""
     pattern = re.compile(r"\b(\d{1,2})\.(\d{1,2})\.(\d{4})(\.?)(?=\s|$|[^\d])")
     pattern_text_month = re.compile(
@@ -26,11 +26,9 @@ class DateHandler(RussianBaseHandler):
         self._months_gen = self._load_json_data("months.json")
         self._ordinals_gen = self._load_json_data("ordinals.json")
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         text = self.pattern.sub(self._replace, text)
-        text = self.pattern_text_month.sub(self._replace_text_month, text)
-        from app.normalizers.base import NormalizationHandler
-        return NormalizationHandler.handle(self, text)
+        return self.pattern_text_month.sub(self._replace_text_month, text)
 
     @safe_replacement
     def _replace(

@@ -22,6 +22,13 @@ class RussianBaseHandler(LanguageBaseHandler):
     _data_path = Path(__file__).parent.parent / "data"
     decimal_word = "запятая"
 
+    #: Russian groups thousands with a space/NBSP ("35 000", "1 000,50") —
+    #: the orthographic standard (ГОСТ), so the number/measurement patterns
+    #: must read the whole group as ONE number instead of "тридцать пять
+    #: ноль". Accepted cost: two space-separated 3-digit numbers
+    #: ("Комнаты 101 202") now read as one grouped number.
+    space_grouped_thousands = True
+
     @staticmethod
     def _ru_numeral_form(n: int) -> int:
         """Russian numeral agreement form: 1, 2 or 3.

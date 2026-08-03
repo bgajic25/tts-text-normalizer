@@ -68,8 +68,17 @@ class BaseMeasurementHandler(LanguageBaseHandler):
                 attached_pattern = "|".join(re.escape(u) for u in attached_only)
                 alternatives.append(rf"(?P<unit_attached>{attached_pattern})")
 
+            # The number is matched ATOMICALLY (lookahead capture + immediate
+            # backreference): once captured it can never be re-split by
+            # backtracking. This prevents two real bugs:
+            # - quadratic-backtracking DoS on long digit/separator runs
+            #   ("5,5,5,...") — every failed unit match used to retry the
+            #   number at each separator split;
+            # - digit-leading units stealing digits — "24K" used to match as
+            #   number "2" + unit "4K" ("24K gold" -> "two 4K gold").
             self.pattern = re.compile(
-                rf"\b(?P<number>\d+(?:[.,]\d+)*)"
+                rf"{self._number_guards()}"
+                rf"\b(?=(?P<number>{self._number_token()}))(?P=number)"
                 rf"(?:{'|'.join(alternatives)})(?=\s|$|[^\w])"
             )
         # else: keep the never-matching default pattern (no-op handler).

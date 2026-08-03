@@ -78,5 +78,45 @@
   {
     "input": "🚀 Mira los **precios** en https://tienda.example.com ahora",
     "expected": "Mira los precios en ahora"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "de cero a cien kilómetros por hora"
+  },
+  {
+    "input": "€1,5 millones",
+    "expected": "uno coma cinco millones de euros"
+  },
+  {
+    "input": "1 km",
+    "expected": "un kilómetro"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "menos cinco grados Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "menos dos coma cinco kilómetros"
+  },
+  {
+    "input": "El resultado fue 3-1 y 5 - 3 = 2.",
+    "expected": "El resultado fue tres uno y cinco tres = dos."
+  },
+  {
+    "input": "Entre 10-20%",
+    "expected": "Entre diez y veinte por ciento"
+  },
+  {
+    "input": "La temperatura estará entre 15-20 grados.",
+    "expected": "La temperatura estará entre quince y veinte grados."
+  },
+  {
+    "input": "de 0-100 km/h",
+    "expected": "de cero a cien kilómetros por hora"
+  },
+  {
+    "input": "desde 0-100 km/h",
+    "expected": "desde cero a cien kilómetros por hora"
   }
 ]

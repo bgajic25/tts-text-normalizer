@@ -3,7 +3,7 @@ from app.normalizers.common.dictionary_handler import BaseDictionaryHandler
 from .base_handler import CroatianBaseHandler
 
 
-class DictionaryHandler(CroatianBaseHandler, BaseDictionaryHandler):
+class CroatianDictionaryHandler(CroatianBaseHandler, BaseDictionaryHandler):
     """
     Replaces words/phrases using dictionary.json.
 

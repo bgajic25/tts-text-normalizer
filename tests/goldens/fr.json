@@ -78,5 +78,73 @@
   {
     "input": "Salut 😀 **le monde** https://example.com 5 km",
     "expected": "Salut le monde cinq kilomètres"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "de zéro à cent kilomètres par heure"
+  },
+  {
+    "input": "1,5 million €",
+    "expected": "un virgule cinq million d'euros"
+  },
+  {
+    "input": "1 km",
+    "expected": "un kilomètre"
+  },
+  {
+    "input": "8-11",
+    "expected": "de huit à onze"
+  },
+  {
+    "input": "Entre 10-20%",
+    "expected": "Entre dix et vingt pour cent"
+  },
+  {
+    "input": "La température varie entre 5-25 °C.",
+    "expected": "La température varie entre cinq et vingt cinq degrés Celsius."
+  },
+  {
+    "input": "entre 5-10 €",
+    "expected": "entre cinq et dix euros"
+  },
+  {
+    "input": "une pause de 11 minutes",
+    "expected": "une pause de onze minutes"
+  },
+  {
+    "input": "¥3 000 000",
+    "expected": "trois millions de yens"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "moins cinq degrés Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "moins deux virgule cinq kilomètres"
+  },
+  {
+    "input": "Le solde est de -50 €.",
+    "expected": "Le solde est de moins cinquante euros."
+  },
+  {
+    "input": "35 000",
+    "expected": "trente cinq mille"
+  },
+  {
+    "input": "1\u00a0000\u00a0000",
+    "expected": "un million"
+  },
+  {
+    "input": "1 000 km",
+    "expected": "mille kilomètres"
+  },
+  {
+    "input": "Le score est 3-1.",
+    "expected": "Le score est trois un."
+  },
+  {
+    "input": "5 - 3",
+    "expected": "cinq trois"
   }
 ]

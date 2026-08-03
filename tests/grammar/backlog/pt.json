@@ -1,13 +1,6 @@
 {
   "cases": [
     {
-      "id": "23-range-dash",
-      "input": "Acelera de 0-100 km/h em 2,6 segundos.",
-      "current": "Acelera de zero cem quilómetros por hora em dois vírgula seis segundos.",
-      "correct": "Acelera de zero a cem quilómetros por hora em dois vírgula seis segundos.",
-      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('zero cem' reads as 'zero one hundred', not 'from zero to one hundred'). Needs a range handler that reads 'N-M' as 'N a M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
-    },
-    {
       "id": "25-score",
       "input": "O resultado do jogo é 3:0.",
       "current": "O resultado do jogo é três:zero.",

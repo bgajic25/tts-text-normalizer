@@ -1,3 +1,5 @@
+import re
+
 from app.normalizers.common.measurement_handler import BaseMeasurementHandler
 
 from .base_handler import SlovenianBaseHandler
@@ -27,7 +29,9 @@ class SlovenianMeasurementHandler(SlovenianBaseHandler, BaseMeasurementHandler):
 
     Adds singular/dual/plural agreement for the units in ``_SL_UNIT_FORMS``
     (whole quantities only — decimal quantities keep the default plural
-    form, exactly like the pre-migration handler).
+    form, exactly like the pre-migration handler), plus gender agreement
+    of a final "ena"/"dve" with masculine units ("en kilometer",
+    "dva kilometra").
     """
 
     def __init__(self) -> None:
@@ -36,6 +40,23 @@ class SlovenianMeasurementHandler(SlovenianBaseHandler, BaseMeasurementHandler):
             info = self._units_map.get(key)
             if info is not None:
                 info["forms"] = forms
+
+    def _format_number(
+        self, whole: int, decimal_digits: str, unit_info: dict
+    ) -> str:
+        number_text = self._format_decimal(whole, decimal_digits)
+        forms: list[str] | None = unit_info.get("forms")
+        if forms and not decimal_digits and not forms[0].endswith("a"):
+            # Masculine unit: num2words' counting forms "ena"/"dve" must
+            # agree with the noun ("en kilometer", "dva kilometra").
+            # Feminine units (minuta, sekunda — singular ends in "a")
+            # already match and stay untouched.
+            last_two = whole % 100
+            if last_two == 1:
+                number_text = re.sub(r"\bena$", "en", number_text)
+            elif last_two == 2:
+                number_text = re.sub(r"\bdve$", "dva", number_text)
+        return number_text
 
     def _select_unit_form(
         self, unit_info: dict, whole: int, decimal_digits: str

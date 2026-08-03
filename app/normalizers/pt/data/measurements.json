@@ -20,11 +20,6 @@
             "singular": "grau Fahrenheit",
             "gender": "m"
         },
-        "4K": {
-            "text": "4K",
-            "singular": "4K",
-            "gender": "m"
-        },
         "kW": {
             "text": "quilowatts",
             "singular": "quilowatt",
@@ -191,11 +186,6 @@
             "gender": "m"
         },
         "km/h": {
-            "text": "quilómetros por hora",
-            "singular": "quilómetro por hora",
-            "gender": "m"
-        },
-        "km/č": {
             "text": "quilómetros por hora",
             "singular": "quilómetro por hora",
             "gender": "m"

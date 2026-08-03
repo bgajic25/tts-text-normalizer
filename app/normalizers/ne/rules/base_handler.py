@@ -15,6 +15,15 @@ from app.normalizers.common.base_handler import LanguageBaseHandler, safe_replac
 
 __all__ = ["NepaliBaseHandler", "safe_replacement", "_nepali_cardinal"]
 
+#: Devanagari digits ०-९ -> ASCII 0-9. Every regex in the pipeline already
+#: matches them (``\d``/``\w`` cover the Unicode Nd class) and ``int()``
+#: accepts them, so Devanagari numerals verbalize correctly on their own —
+#: with ONE exception: ``_parse_amount`` decides "0,234" is a decimal and
+#: not grouped thousands by comparing the whole part against the ASCII
+#: literal "0", which "०" never equals. Mapping the digits before parsing
+#: closes that gap without touching the shared code.
+_DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
 _NEPALI_0_99 = [
     "शून्य", "एक", "दुई", "तीन", "चार", "पाँच", "छ", "सात", "आठ", "नौ",
     "दश", "एघार", "बाह्र", "तेह्र", "चौध",
@@ -95,3 +104,16 @@ class NepaliBaseHandler(LanguageBaseHandler):
     def _to_cardinal(self, n: int) -> str:
         """Nepali cardinal (custom converter — no num2words support)."""
         return _nepali_cardinal(n)
+
+    def _parse_amount(self, amount_str: str) -> tuple[int, str]:
+        """Shared parsing, with Devanagari numerals folded to ASCII first.
+
+        Nepali text mixes ०-९ and 0-9 freely. The shared parser is
+        digit-script agnostic everywhere except its "a whole part of '0'
+        cannot be grouped" exception, which is an ASCII literal — so
+        "०,२३४" used to parse as grouped thousands (234) instead of the
+        decimal (0, "234"). Folding first makes both scripts behave
+        identically; the returned decimal digits stay ASCII, which
+        ``_spell_digits`` reads through ``_to_cardinal`` exactly as before.
+        """
+        return super()._parse_amount((amount_str or "").translate(_DEVANAGARI_DIGITS))

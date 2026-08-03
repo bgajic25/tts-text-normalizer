@@ -101,9 +101,19 @@
       "expected": "Poglej novi model ker je odličen danes."
     },
     {
+      "id": "23-range-dash",
+      "input": "Pospeši 0-100 km/h v 2,6 sekunde.",
+      "expected": "Pospeši od nič do sto kilometrov na uro v dve vejica šest sekunde."
+    },
+    {
       "id": "24-covid",
       "input": "Pandemija COVID-19 je zaznamovala leto 2020.",
       "expected": "Pandemija COVID devetnajst je zaznamovala leto dva tisoč dvajset."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Podjetje je bilo prodano za 1,5 milijona €.",
+      "expected": "Podjetje je bilo prodano za ena vejica pet milijona evrov."
     }
   ]
 }

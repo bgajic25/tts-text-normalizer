@@ -29,9 +29,12 @@
 | Maltese | `mt` | Full normalization with custom Semitic number system |
 | Nepali | `ne` | Full normalization with custom converter (Devanagari, South Asian grouping) |
 
+> **What does "year case inflection" mean?** In several Slavic languages a word changes its *ending* depending on the grammatical case the sentence requires — that change is called **inflection**. A year is written the same way everywhere (`2023.`), but must be *spoken* with different endings: Serbian `u 2023. godini` → *"u dve hiljade dvadeset **trećoj** godini"* (locative), but `2023. godine` → *"dve hiljade dvadeset **treće** godine"* (genitive). Languages marked with year case inflection pick the correct ending from the surrounding words instead of always emitting one fixed form.
+
 ## Key Features
 
--   **Multi-Language by Design**: The architecture is built on a Strategy pattern, allowing new languages to be added as self-contained modules without modifying the core service.
+-   **Multi-Language by Design**: The architecture is built on a Strategy pattern, allowing new languages to be added as self-contained modules without modifying the core service. A language's pipeline is a declarative tuple of handler classes (`ChainNormalizerStrategy`).
+-   **Range and scale reading**: ascending numeric ranges are spoken as ranges ("0-100 km/h" → *"from zero to one hundred kilometers per hour"*, "od nula do sto", "nullától százig") instead of losing their meaning to dash cleanup, and scaled currency amounts are read correctly ("$1.5 million" → *"one point five million dollars"*, not "one dollar and fifty cents million").
 -   **Extensible Rule Engine**: Each language's normalization logic is implemented using a Chain of Responsibility pattern, making it easy to add, remove, or reorder normalization rules.
 -   **Clean & Modern Stack**: Built with FastAPI, Pydantic, and Poetry for a modern, type-safe, and dependency-managed Python environment.
 -   **Production-Ready**: Comes with a multi-stage `Dockerfile` for building small, secure, and efficient container images.
@@ -67,19 +70,14 @@ See [`app/normalizers/common/README.md`](app/normalizers/common/README.md) for t
 
 Every chain starts with `TextPreCleanHandler` and ends with `TTSCleanupHandler`. In between, the languages use one of these configurations:
 
-**Group A** (languages with year case inflection — HR, SR, SL, RU):
+**Group A** (languages with year case inflection — HR, SR, SL, RU, PL):
 ```
-PreClean → Date → Currency → Dictionary → Multiplication → Measurement → Year → Number → TTSCleanup
-```
-
-**Polish** (also has a year handler, but with its own order):
-```
-PreClean → Date → Currency → Dictionary → Year → Measurement → Multiplication → Number → TTSCleanup
+PreClean → Range → Date → Currency → Dictionary → Multiplication → Measurement → Year → Number → TTSCleanup
 ```
 
 **Group B** (all other languages — DE, HU, IT, EN, ES, FR, PT, CA, EL, MT, NE):
 ```
-PreClean → Date → Currency → Multiplication → Measurement → Number → Dictionary → TTSCleanup
+PreClean → Range → Date → Currency → Multiplication → Measurement → Number → Dictionary → TTSCleanup
 ```
 
 Hungarian additionally inserts its `HungarianSuffixHandler` between Dictionary and TTSCleanup (vowel-harmony adjustment of suffixes once numbers are spelled out).
@@ -100,7 +98,9 @@ The `/normalize` endpoint **never returns an error for runtime conditions**. It 
 -   **Empty text**: allowed — HTTP `200`, echoed back unchanged.
 -   Language codes are **case-insensitive** (`sr`, `SR`, and `Sr` are equivalent).
 
-The only error a client can receive is HTTP `422 Unprocessable Entity` for a malformed request — i.e. a body that is missing the required `"text"` field.
+Degraded responses are **marked, not silent**: whenever the original text is echoed back without normalization, the response carries `"applied": false` and a human-readable `"detail"`, so callers can monitor for silent degradation (e.g. a language-code typo shipping unnormalized text to the TTS engine).
+
+The only errors a client can receive are for malformed requests: HTTP `422 Unprocessable Entity` for a body missing the required `"text"` field or with `text` longer than **10,000 characters**, and HTTP `413` for request bodies over 1 MB (rejected before parsing). The length limits exist because normalization is CPU-bound — they keep one oversized request from stalling the worker for every other caller.
 
 ### Endpoint: `POST /api/v1/{lang}/normalize`
 
@@ -130,15 +130,19 @@ curl -X 'POST' \
 **Example Success Response (200 OK):**
 ```json
 {
-  "normalized_text": "Sastanak je dvadeset petog decembra dve hiljade dvadeset treće godine. Cena je hiljadu petsto dinara."
+  "normalized_text": "Sastanak je dvadeset petog decembra dve hiljade dvadeset treće godine. Cena je hiljadu petsto dinara.",
+  "applied": true,
+  "detail": null
 }
 ```
 
 **Behavior for an unsupported language (e.g., `zh`):**
-The request still succeeds. The original text is returned unchanged (HTTP 200) and a warning is logged server-side — see [Non-Blocking Contract](#non-blocking-contract):
+The request still succeeds. The original text is returned unchanged (HTTP 200) with `applied: false`, and a warning is logged server-side — see [Non-Blocking Contract](#non-blocking-contract):
 ```json
 {
-  "normalized_text": "Sastanak je 25.12.2023. godine. Cena je 1.500 RSD."
+  "normalized_text": "Sastanak je 25.12.2023. godine. Cena je 1.500 RSD.",
+  "applied": false,
+  "detail": "Language 'zh' is not supported; text returned unchanged."
 }
 ```
 
@@ -242,7 +246,7 @@ This service is designed to be run as a container. The `Dockerfile` is a multi-s
 Build a production-ready Docker image using the provided multi-stage `Dockerfile`.
 
 ```bash
-docker build -t tts-text-normalizer:1.0.0 .
+docker build -t tts-text-normalizer:1.2.0 .
 ```
 
 ### Running the Container
@@ -250,7 +254,7 @@ docker build -t tts-text-normalizer:1.0.0 .
 -   **Run in Production Mode:**
     This runs the container in detached mode from the lean, production-ready image.
     ```bash
-    docker run -d --name tts-normalizer-api -p 8000:8000 tts-text-normalizer:1.0.0
+    docker run -d --name tts-normalizer-api -p 8000:8000 tts-text-normalizer:1.2.0
     ```
 
 -   **Run in Development Mode (with Hot-Reload):**
@@ -259,7 +263,7 @@ docker build -t tts-text-normalizer:1.0.0 .
     docker run -d --name tts-normalizer-dev \
       -p 8000:8000 \
       -v "$(pwd)/app:/app/app" \
-      tts-text-normalizer:1.0.0 \
+      tts-text-normalizer:1.2.0 \
       uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
     ```
 
@@ -286,13 +290,14 @@ New languages are added by **subclassing the shared bases** in `app/normalizers/
     │   ├── __init__.py
     │   ├── base_handler.py           (language base: _lang, _data_path, decimal_word)
     │   ├── date_handler.py            (mostly language-specific)
+    │   ├── range_handler.py           (thin subclass of BaseRangeHandler)
     │   ├── currency_handler.py        (thin subclass of BaseCurrencyHandler)
     │   ├── measurement_handler.py     (thin subclass of BaseMeasurementHandler)
     │   ├── multiplication_handler.py  (thin subclass of BaseMultiplicationHandler)
     │   ├── number_handler.py          (thin subclass of BaseNumberHandler)
     │   ├── dictionary_handler.py      (thin subclass of BaseDictionaryHandler)
     │   └── year_handler.py            (only for languages with year case inflection)
-    └── strategy.py
+    └── strategy.py                    (ChainNormalizerStrategy: a `handlers` tuple)
     ```
 
 2.  **Add Data Files:**
@@ -306,21 +311,25 @@ New languages are added by **subclassing the shared bases** in `app/normalizers/
 4.  **Implement Rule Handlers as Thin Subclasses:**
     Each concrete handler inherits from the language base **first**, then the common base, e.g. `class XxNumberHandler(XxBaseHandler, BaseNumberHandler)`. Most need only class attributes (`times_word`, `conjunction`) or nothing at all; override the documented hooks for grammar-specific behavior.
 
-5.  **Create the Language Strategy:**
-    In `strategy.py`, create the strategy class that builds the chain: `TextPreCleanHandler` **must be first** and `TTSCleanupHandler` **must be last** (see [Handler Chain](#handler-chain) for the order in between).
+5.  **Declare the Language Strategy:**
+    In `strategy.py`, subclass `ChainNormalizerStrategy` and list the handler classes in a `handlers` tuple — instantiation and linking are automatic. `TextPreCleanHandler` **must be first** and `TTSCleanupHandler` **must be last** (see [Handler Chain](#handler-chain) for the order in between).
 
-6.  **Register the New Strategy:**
-    Open `app/normalizers/__init__.py` and register your strategy with the shared `normalizer_factory`. Strategies are registered at import time — no application startup hook is required.
+6.  **Register the New Strategy — in three places:**
+    Missing any one of these breaks the test suite at collection:
+    -   `app/normalizers/__init__.py` — the runtime factory (registration happens at import time; no application startup hook is required),
+    -   `STRATEGIES` in `tests/test_goldens.py`,
+    -   `STRATEGIES` in `tests/test_grammar_corpus.py`.
 
-7.  **Add a Golden File:**
-    Create `tests/goldens/xx.json` with representative input/expected-output pairs so the language's end-to-end behavior is locked by `tests/test_goldens.py`.
+7.  **Add the Test Files:**
+    -   `tests/goldens/xx.json` — representative input/expected-output pairs locking end-to-end behavior (`tests/test_goldens.py`).
+    -   `tests/grammar/xx.json` and `tests/grammar/backlog/xx.json` — the shared corpus. Every one of the canonical case IDs (`CANONICAL_IDS` in `tests/test_grammar_corpus.py`) must appear in exactly one of the two files: correct outputs in the first, known-wrong ones in the backlog with `current`/`correct`/`note`. `tests/test_corpus_complete` enforces the coverage and `tests/test_backlog_accuracy.py` keeps the backlog honest.
 
 ## Code Quality
 
 This project uses `Ruff` for linting/formatting and `Mypy` for static type checking.
 
 -   **Run Ruff:** `poetry run ruff check .`
--   **Run Mypy:** `poetry run mypy .`
+-   **Run Mypy:** `poetry run mypy app`
 
 ## Contributing
 

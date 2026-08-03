@@ -1,11 +1,19 @@
 [
   {
     "input": "25.12.2023",
-    "expected": "dvadeset petog decembra dve hiljade dvadeset treće."
+    "expected": "dvadeset petog decembra dve hiljade dvadeset treće"
   },
   {
     "input": "01.03.2024",
-    "expected": "prvog marta dve hiljade dvadeset četvrte."
+    "expected": "prvog marta dve hiljade dvadeset četvrte"
+  },
+  {
+    "input": "12.05.2000.",
+    "expected": "dvanaestog maja dvehiljadite."
+  },
+  {
+    "input": "Rodjen 15.03.2023 u Beogradu.",
+    "expected": "Rodjen petnaestog marta dve hiljade dvadeset treće u Beogradu."
   },
   {
     "input": "€1.234,56",
@@ -126,5 +134,257 @@
   {
     "input": "Sijalica je 60W a bojler 2kW.",
     "expected": "Sijalica je šezdeset vati a bojler dva kilovata."
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "od nula do sto kilometara na sat"
+  },
+  {
+    "input": "2,5 miliona €",
+    "expected": "dva zarez pet miliona evra"
+  },
+  {
+    "input": "1 km",
+    "expected": "jedan kilometar"
+  },
+  {
+    "input": "2 km",
+    "expected": "dva kilometra"
+  },
+  {
+    "input": "2000. godine",
+    "expected": "dvehiljadite godine"
+  },
+  {
+    "input": "1905. godine",
+    "expected": "hiljadu devetsto pete godine"
+  },
+  {
+    "input": "905. godine",
+    "expected": "devetsto pete godine"
+  },
+  {
+    "input": "iz 905.",
+    "expected": "iz devetsto pete"
+  },
+  {
+    "input": "pre 800.",
+    "expected": "pre osamstote"
+  },
+  {
+    "input": "do 1945.",
+    "expected": "do hiljadu devetsto četrdeset pete"
+  },
+  {
+    "input": "3000. godine",
+    "expected": "trohiljadite godine"
+  },
+  {
+    "input": "4000. godine",
+    "expected": "četvorohiljadite godine"
+  },
+  {
+    "input": "5000. godine",
+    "expected": "pethiljadite godine"
+  },
+  {
+    "input": "9000. godine",
+    "expected": "devethiljadite godine"
+  },
+  {
+    "input": "9999. godine",
+    "expected": "devet hiljada devetsto devedeset devete godine"
+  },
+  {
+    "input": "2005. godine",
+    "expected": "dve hiljade pete godine"
+  },
+  {
+    "input": "2010. godine",
+    "expected": "dve hiljade desete godine"
+  },
+  {
+    "input": "2100. godine",
+    "expected": "dve hiljade stote godine"
+  },
+  {
+    "input": "2500. godine",
+    "expected": "dve hiljade petstote godine"
+  },
+  {
+    "input": "2999. godine",
+    "expected": "dve hiljade devetsto devedeset devete godine"
+  },
+  {
+    "input": "U 2100. godini.",
+    "expected": "U dve hiljade stotoj godini."
+  },
+  {
+    "input": "U 3000. godini.",
+    "expected": "U trohiljaditoj godini."
+  },
+  {
+    "input": "U 5000. godini.",
+    "expected": "U pethiljaditoj godini."
+  },
+  {
+    "input": "Za 2500. godinu.",
+    "expected": "Za dve hiljade petstotu godinu."
+  },
+  {
+    "input": "Za 3000. godinu.",
+    "expected": "Za trohiljaditu godinu."
+  },
+  {
+    "input": "Za 5000. godinu.",
+    "expected": "Za pethiljaditu godinu."
+  },
+  {
+    "input": "2100. godište",
+    "expected": "dve hiljade stoto godište"
+  },
+  {
+    "input": "5000. godište",
+    "expected": "pethiljadito godište"
+  },
+  {
+    "input": "Model iz 2100.",
+    "expected": "Model iz dve hiljade stote"
+  },
+  {
+    "input": "Model iz 3000.",
+    "expected": "Model iz trohiljadite"
+  },
+  {
+    "input": "1. januara 5000.",
+    "expected": "prvog januara pethiljadite"
+  },
+  {
+    "input": "15.03.2100.",
+    "expected": "petnaestog marta dve hiljade stote."
+  },
+  {
+    "input": "15.03.3000.",
+    "expected": "petnaestog marta trohiljadite."
+  },
+  {
+    "input": "15.03.5000.",
+    "expected": "petnaestog marta pethiljadite."
+  },
+  {
+    "input": "Bilo je to 2100.",
+    "expected": "Bilo je to dve hiljade stota."
+  },
+  {
+    "input": "Bilo je to 2999.",
+    "expected": "Bilo je to dve hiljade devetsto devedeset deveta."
+  },
+  {
+    "input": "Cena je 5000.",
+    "expected": "Cena je pet hiljada."
+  },
+  {
+    "input": "Cena je 5000 dinara.",
+    "expected": "Cena je pet hiljada dinara."
+  },
+  {
+    "input": "Cena je 2000.",
+    "expected": "Cena je dve hiljade."
+  },
+  {
+    "input": "Kupili smo 5000. Bilo je skupo.",
+    "expected": "Kupili smo pet hiljada. Bilo je skupo."
+  },
+  {
+    "input": "Temperatura je -5 °C danas.",
+    "expected": "Temperatura je minus pet stepeni Celzijusa danas."
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus dva zarez pet kilometara"
+  },
+  {
+    "input": "Saldo je -250 € na računu.",
+    "expected": "Saldo je minus dvesta pedeset evra na računu."
+  },
+  {
+    "input": "Rezultat je 3-1.",
+    "expected": "Rezultat je tri jedan."
+  },
+  {
+    "input": "5 - 3 = 2",
+    "expected": "pet tri = dva"
+  },
+  {
+    "input": "Ima 250 000 stanovnika.",
+    "expected": "Ima dvesta pedeset hiljada stanovnika."
+  },
+  {
+    "input": "1 000 000",
+    "expected": "jedan milion"
+  },
+  {
+    "input": "Košta 1 000 €.",
+    "expected": "Košta hiljadu evra."
+  },
+  {
+    "input": "Između 10-20% korisnika je zadovoljno.",
+    "expected": "Između deset i dvadeset posto korisnika je zadovoljno."
+  },
+  {
+    "input": "između 5-10 EUR",
+    "expected": "između pet i deset evra"
+  },
+  {
+    "input": "izmedju 5-10 EUR",
+    "expected": "izmedju pet i deset evra"
+  },
+  {
+    "input": "Cena je između 100-200 dinara.",
+    "expected": "Cena je između sto i dvesta dinara."
+  },
+  {
+    "input": "od 0-100 km/h",
+    "expected": "od nula do sto kilometara na sat"
+  },
+  {
+    "input": "Radno vreme 9-17.",
+    "expected": "Radno vreme od devet do sedamnaest."
+  },
+  {
+    "input": "Broj telefona je 064 123 456.",
+    "expected": "Broj telefona je nula šest četiri sto dvadeset tri četristo pedeset šest."
+  },
+  {
+    "input": "Tel. 064 123 456",
+    "expected": "Tel. nula šest četiri sto dvadeset tri četristo pedeset šest"
+  },
+  {
+    "input": "Mob. 011 234 567",
+    "expected": "Mob. nula jedan jedan dvesta trideset četiri petsto šezdeset sedam"
+  },
+  {
+    "input": "0800 100 200",
+    "expected": "nula osam nula nula sto dvesta"
+  },
+  {
+    "input": "+381 64 123 456",
+    "expected": "plus trista osamdeset jedan šezdeset četiri sto dvadeset tri četristo pedeset šest"
+  },
+  {
+    "input": "Duguje 2 011 234 dinara.",
+    "expected": "Duguje dva miliona jedanaest hiljada dvesta trideset četiri dinara."
+  },
+  {
+    "input": "Prihod je 12 000 000 evra.",
+    "expected": "Prihod je dvanaest miliona evra."
+  },
+  {
+    "input": "Између 10-20% корисника је задовољно.",
+    "expected": "Између deset i dvadeset posto корисника је задовољно."
+  },
+  {
+    "input": "од 0-100 km/h",
+    "expected": "од nula do sto kilometara na sat"
   }
 ]

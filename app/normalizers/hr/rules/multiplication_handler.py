@@ -3,7 +3,7 @@ from app.normalizers.common.multiplication_handler import BaseMultiplicationHand
 from .base_handler import CroatianBaseHandler
 
 
-class MultiplicationHandler(CroatianBaseHandler, BaseMultiplicationHandler):
+class CroatianMultiplicationHandler(CroatianBaseHandler, BaseMultiplicationHandler):
     """
     Normalizes multiplication expressions like 9x9, 5×100, or 9*9
     into "... puta ...".

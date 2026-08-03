@@ -111,9 +111,19 @@
       "expected": "Mira el nuevo modelo porque es increíble hoy."
     },
     {
+      "id": "23-range-dash",
+      "input": "Acelera de 0-100 km/h en 2,6 segundos.",
+      "expected": "Acelera de cero a cien kilómetros por hora en dos coma seis segundos."
+    },
+    {
       "id": "24-covid",
       "input": "La pandemia de COVID-19 marcó el año 2020.",
       "expected": "La pandemia de COVID diecinueve marcó el año dos mil veinte."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "El proyecto costó €1,5 millones.",
+      "expected": "El proyecto costó uno coma cinco millones de euros."
     }
   ]
 }

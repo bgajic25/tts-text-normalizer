@@ -22,6 +22,13 @@ class HungarianBaseHandler(LanguageBaseHandler):
     _data_path = Path(__file__).parent.parent / "data"
     decimal_word = "egész"
 
+    #: Hungarian groups thousands with a space/NBSP from five digits up
+    #: ("35 000", "1 000 000") — the academy (AkH.) orthography, so the
+    #: number/measurement patterns must read the group as ONE number
+    #: instead of "harmincöt nulla". Accepted cost: two space-separated
+    #: 3-digit numbers ("Szobák 101 202") now read as one grouped number.
+    space_grouped_thousands = True
+
     @staticmethod
     def _attributive(num_text: str) -> str:
         """Attributive form of a Hungarian numeral directly before a noun:

@@ -113,12 +113,17 @@
     {
       "id": "23-range-dash",
       "input": "Accelera da 0-100 km/h in 2,6 secondi.",
-      "expected": "Accelera da zero cento chilometri orari in due virgola sei secondi."
+      "expected": "Accelera da zero a cento chilometri orari in due virgola sei secondi."
     },
     {
       "id": "24-covid",
       "input": "La pandemia di COVID-19 ha segnato il 2020.",
       "expected": "La pandemia di COVID diciannove ha segnato il duemilaventi."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Il fatturato è di €2,5 milioni.",
+      "expected": "Il fatturato è di due virgola cinque milioni di euro."
     }
   ]
 }

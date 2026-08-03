@@ -30,17 +30,20 @@ Follow the step-by-step guide in the [README](README.md#how-to-add-a-new-languag
 
 1. Copy the structure of an existing language — `app/normalizers/en/` is the simplest reference; pick a grammatically closer one if your language has case inflection (`pl`), gender agreement (`es`), or needs a custom number converter (`el`, `mt`, `ne`).
 2. Add the JSON data files (`months.json`, `currencies.json`, `measurements.json`, `dictionary.json`).
-3. Implement the handlers as thin subclasses and wire the chain in `strategy.py` (`TextPreCleanHandler` first, `TTSCleanupHandler` last).
-4. Register the strategy in `app/normalizers/__init__.py`.
+3. Implement the handlers as thin subclasses and declare the chain in `strategy.py`: subclass `ChainNormalizerStrategy` and list the handler classes in the `handlers` tuple (`TextPreCleanHandler` first, `TTSCleanupHandler` last) — no wiring code needed.
+4. Register the strategy in **three** places — missing any one of them breaks the test suite at collection:
+   - `app/normalizers/__init__.py` (the runtime factory),
+   - `STRATEGIES` in `tests/test_goldens.py`,
+   - `STRATEGIES` in `tests/test_grammar_corpus.py`.
 5. **Add tests** — this is required for a language PR to be merged:
    - `tests/goldens/<lang>.json` — representative input/expected pairs locking end-to-end behavior, including at least one messy input (emoji/URL/markdown) and one decimal case.
-   - `tests/grammar/<lang>.json` — the shared 27-case grammar corpus (same case IDs as every other language; see `tests/test_grammar_corpus.py` for the list). Cases your normalizer does not yet handle correctly go to `tests/grammar/backlog/<lang>.json` with a `current`/`correct`/`note` entry instead — known limitations are documented, not hidden.
+   - `tests/grammar/<lang>.json` — the shared grammar corpus (same case IDs as every other language; see `CANONICAL_IDS` in `tests/test_grammar_corpus.py` for the list). Cases your normalizer does not yet handle correctly go to `tests/grammar/backlog/<lang>.json` with a `current`/`correct`/`note` entry instead — known limitations are documented, not hidden.
 
 A native or fluent speaker should verify the expected outputs. If you are not one, say so in the PR so we can look for a reviewer.
 
 ## Fixing grammar in an existing language
 
-`tests/grammar/backlog/<lang>.json` is the list of known-wrong outputs — each entry documents the current output, the correct one, and a note about the cause. Fixing a backlog case means: implement the fix, move the case from the backlog file into `tests/grammar/<lang>.json`, and update any affected goldens.
+`tests/grammar/backlog/<lang>.json` is the list of known-wrong outputs — each entry documents the current output, the correct one, and a note about the cause. Fixing a backlog case means: implement the fix, move the case from the backlog file into `tests/grammar/<lang>.json`, and update any affected goldens. This is enforced: `tests/test_backlog_accuracy.py` fails when a backlog `current` no longer matches real output (stale) or when it equals `correct` (fixed but not moved).
 
 ## Golden-file policy
 

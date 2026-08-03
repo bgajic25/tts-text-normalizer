@@ -43,11 +43,11 @@ class EnglishDateHandler(EnglishBaseHandler):
         self._months = self._load_json_data("months.json")
         self._ordinals = self._load_json_data("ordinals.json")
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         text = self.pattern_text.sub(self._replace_text, text)
         text = self.pattern_text_us.sub(self._replace_text_us, text)
-        # super().handle applies the numeric `pattern` and passes the text on.
-        return super().handle(text)
+        # super()._apply runs the numeric `pattern`.
+        return super()._apply(text)
 
     def _spoken_date(
         self, day: int, month_num: int | None, year_str: str | None

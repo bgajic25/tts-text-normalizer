@@ -82,5 +82,49 @@
   {
     "input": "Hallo 😀 **Welt** https://example.com 5 km",
     "expected": "Hallo Welt fünf Kilometer"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "von null bis einhundert Kilometer pro Stunde"
+  },
+  {
+    "input": "von 0-100 km/h",
+    "expected": "von null bis einhundert Kilometer pro Stunde"
+  },
+  {
+    "input": "Zwischen 10-20% der Nutzer.",
+    "expected": "Zwischen zehn und zwanzig Prozent der Nutzer."
+  },
+  {
+    "input": "Die Sitzung dauert zwischen 20-30 Minuten.",
+    "expected": "Die Sitzung dauert zwischen zwanzig und dreißig Minuten."
+  },
+  {
+    "input": "€1,5 Millionen",
+    "expected": "eins Komma fünf Millionen Euro"
+  },
+  {
+    "input": "1 km",
+    "expected": "ein Kilometer"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus fünf Grad Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus zwei Komma fünf Kilometer"
+  },
+  {
+    "input": "-50 EUR",
+    "expected": "minus fünfzig Euro"
+  },
+  {
+    "input": "Das Spiel endete 3-1.",
+    "expected": "Das Spiel endete drei eins."
+  },
+  {
+    "input": "Rechne 5 - 3 aus.",
+    "expected": "Rechne fünf drei aus."
   }
 ]

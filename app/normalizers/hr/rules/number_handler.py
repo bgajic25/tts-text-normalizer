@@ -3,7 +3,7 @@ from app.normalizers.common.number_handler import BaseNumberHandler
 from .base_handler import CroatianBaseHandler
 
 
-class NumberHandler(CroatianBaseHandler, BaseNumberHandler):
+class CroatianNumberHandler(CroatianBaseHandler, BaseNumberHandler):
     """
     Normalizes generic numbers, including integers and decimals.
     This should be the LAST value handler in the chain.

@@ -27,6 +27,13 @@ class PolishBaseHandler(LanguageBaseHandler):
     _data_path = Path(__file__).parent.parent / "data"
     decimal_word = "przecinek"
 
+    #: Polish groups thousands with a space/NBSP ("35 000", "1 000,50") —
+    #: the standard orthography (PWN), so the number/measurement patterns
+    #: must read the group as ONE number instead of "trzydzieści pięć zero".
+    #: Accepted cost: two space-separated 3-digit numbers ("Pokoje 101 202")
+    #: now read as one grouped number.
+    space_grouped_thousands = True
+
     @staticmethod
     def _pl_numeral_form(n: int) -> int:
         """Returns 1 (nom sg), 2 (nom pl 2-4), or 3 (gen pl 5+)."""

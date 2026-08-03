@@ -22,6 +22,13 @@ class SerbianBaseHandler(LanguageBaseHandler):
     _data_path = Path(__file__).parent.parent / "data"
     decimal_word = "zarez"
 
+    #: Serbian groups thousands with a space/NBSP ("35 000", "1 000,50") —
+    #: the standard orthography, so the number/measurement patterns must
+    #: read the group as ONE number instead of "trideset pet nula".
+    #: Accepted cost: two space-separated 3-digit numbers ("Sobe 101 202")
+    #: now read as one grouped number.
+    space_grouped_thousands = True
+
     def _to_cardinal(self, n: int) -> str:
         """Serbian cardinal with the "hiljadu" fix.
 

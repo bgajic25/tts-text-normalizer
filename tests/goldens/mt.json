@@ -29,7 +29,11 @@
   },
   {
     "input": "100 km/h",
-    "expected": "mija kilometri fis siegħa"
+    "expected": "mitt kilometru fis siegħa"
+  },
+  {
+    "input": "100 km",
+    "expected": "mitt kilometru"
   },
   {
     "input": "25°C",
@@ -74,5 +78,157 @@
   {
     "input": "**Prezz:** €2.50 🚀 ara https://example.com",
     "expected": "Prezz: tnejn ewro u ħamsin ċenteżmi ara"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "minn żero sa mitt kilometru fis siegħa"
+  },
+  {
+    "input": "minn 0-100 km/h",
+    "expected": "minn żero sa mitt kilometru fis siegħa"
+  },
+  {
+    "input": "Bejn 10-20% tal-istudenti.",
+    "expected": "Bejn għaxra u għoxrin fil mija tal istudenti."
+  },
+  {
+    "input": "Il-prezz huwa bejn 20-50 ewro.",
+    "expected": "Il prezz huwa bejn għoxrin u ħamsin ewro."
+  },
+  {
+    "input": "It-temperatura kienet bejn 15-25 grad.",
+    "expected": "It temperatura kienet bejn ħmistax u ħamsa u għoxrin grad."
+  },
+  {
+    "input": "bejn 3-1",
+    "expected": "bejn tlieta wieħed"
+  },
+  {
+    "input": "€1,5 miljun",
+    "expected": "wieħed virgola ħamsa miljun ewro"
+  },
+  {
+    "input": "€3 miljuni",
+    "expected": "tliet miljuni ewro"
+  },
+  {
+    "input": "1 km",
+    "expected": "kilometru wieħed"
+  },
+  {
+    "input": "1 sec",
+    "expected": "sekonda waħda"
+  },
+  {
+    "input": "€1",
+    "expected": "ewro wieħed"
+  },
+  {
+    "input": "€100",
+    "expected": "mitt ewro"
+  },
+  {
+    "input": "11.000.000",
+    "expected": "ħdax il miljun"
+  },
+  {
+    "input": "12.000.000",
+    "expected": "tnax il miljun"
+  },
+  {
+    "input": "13.000.000",
+    "expected": "tlettax il miljun"
+  },
+  {
+    "input": "14.000.000",
+    "expected": "erbatax il miljun"
+  },
+  {
+    "input": "15.000.000",
+    "expected": "ħmistax il miljun"
+  },
+  {
+    "input": "16.000.000",
+    "expected": "sittax il miljun"
+  },
+  {
+    "input": "17.000.000",
+    "expected": "sbatax il miljun"
+  },
+  {
+    "input": "18.000.000",
+    "expected": "tmintax il miljun"
+  },
+  {
+    "input": "19.000.000",
+    "expected": "dsatax il miljun"
+  },
+  {
+    "input": "10.000.000",
+    "expected": "għaxar miljuni"
+  },
+  {
+    "input": "20.000.000",
+    "expected": "għoxrin miljun"
+  },
+  {
+    "input": "100.000.000",
+    "expected": "mitt miljun"
+  },
+  {
+    "input": "300.000.000",
+    "expected": "tliet mitt miljun"
+  },
+  {
+    "input": "111.000.000",
+    "expected": "mija u ħdax il miljun"
+  },
+  {
+    "input": "11.500.000",
+    "expected": "ħdax il miljun u ħames mitt elf"
+  },
+  {
+    "input": "300.000",
+    "expected": "tliet mitt elf"
+  },
+  {
+    "input": "1.000.000.000",
+    "expected": "biljun"
+  },
+  {
+    "input": "11.000.000.000",
+    "expected": "ħdax il biljun"
+  },
+  {
+    "input": "€11 miljuni",
+    "expected": "ħdax il miljun ewro"
+  },
+  {
+    "input": "€19 miljuni",
+    "expected": "dsatax il miljun ewro"
+  },
+  {
+    "input": "€300 miljun",
+    "expected": "tliet mitt miljun ewro"
+  },
+  {
+    "input": "€11.000.000",
+    "expected": "ħdax il miljun ewro"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus ħamsa gradi Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus tnejn virgola ħamsa kilometri"
+  },
+  {
+    "input": "-1.234,56 EUR",
+    "expected": "minus elf u mitejn u erbgħa u tletin ewro u sitta u ħamsin ċenteżmi"
+  },
+  {
+    "input": "Ir-riżultat kien 3-1 u 5 - 3 jagħmel tnejn.",
+    "expected": "Ir riżultat kien tlieta wieħed u ħamsa tlieta jagħmel tnejn."
   }
 ]

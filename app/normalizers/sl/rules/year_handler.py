@@ -4,10 +4,27 @@ from num2words import num2words
 
 from .base_handler import SlovenianBaseHandler
 
+# A digit run that is part of a space-grouped thousand ("35 000", "806 341",
+# "1 000 000") is never a year: Slovenian groups thousands that way (see
+# ``space_grouped_thousands``), and this handler runs BEFORE the number handler
+# that reads the whole group. Without the guard the group was split — "35 000"
+# came out as "petintrideset nič" and "1 000 000" as "ena nič nič".
+# Both ends must be refused, or the surviving one still splits the group: a
+# 3-digit TAIL after "<digit><space>", and a 3-digit HEAD before "<space><3
+# digits>". A 4-digit head ("1999 2000", "555 1234") is not a grouping shape,
+# so real years and phone numbers keep their reading.
+# Only the BARE rules need this: a year is never written with a thousands
+# separator, so the rules anchored on "leta"/a month name keep matching
+# whatever precedes them.
+_NOT_GROUPED_THOUSANDS = (
+    r"(?!(?<=\d[ \u00A0])\d{3}(?!\d))"
+    r"(?!\d{3}[ \u00A0]\d{3}(?!\d))"
+)
+
 
 class SlovenianYearHandler(SlovenianBaseHandler):
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         # "2023. leta" -> ordinal genitive
         text = re.sub(
             r"\b(\d{3,4})\.\s*leta\b",
@@ -43,24 +60,25 @@ class SlovenianYearHandler(SlovenianBaseHandler):
         )
         # "YYYY." mid-sentence -> ordinal without period
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*let)(?!\d)(?=\s)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*let)(?!\d)(?=\s)",
             lambda m: self._replace_ordinal_bare(m.group(1)),
             text
         )
         # "YYYY." end -> ordinal with period
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*let)(?!\d)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*let)(?!\d)",
             lambda m: self._replace_ordinal_bare(m.group(1)) + ".",
             text
         )
         # Bare "YYYY" -> cardinal
         text = re.sub(
-            r"(?<![\d.])(\d{3,4})(?!\.)(?!\d)(?![°%])\b",
+            r"(?<![\d.])" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})(?!\.)(?!\d)(?![°%])(?![.,]\d)\b",
             lambda m: self._replace_cardinal(m.group(1)),
             text
         )
-        if self._next_handler:
-            return self._next_handler.handle(text)
         return text
 
     def _replace_genitive(self, year_str: str) -> str:

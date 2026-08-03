@@ -1,6 +1,8 @@
 {
     "EUR": ["euro", "euros", "cèntim", "cèntims", "m", "m"],
     "USD": ["dòlar", "dòlars", "centau", "centaus", "m", "m"],
+    "CAD": ["dòlar canadenc", "dòlars canadencs", "centau", "centaus", "m", "m"],
+    "AUD": ["dòlar australià", "dòlars australians", "centau", "centaus", "m", "m"],
     "GBP": ["lliura esterlina", "lliures esterlines", "penic", "penics", "f", "m"],
     "RSD": ["dinar serbi", "dinars serbis", "para", "paras", "m", "m"],
     "HRK": ["kuna", "kunes", "lipa", "lipes", "f", "f"],

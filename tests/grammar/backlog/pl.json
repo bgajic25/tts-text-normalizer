@@ -1,4 +1,7 @@
 {
+  "notes": [
+    "space-grouped-thousands trade-off (no canonical corpus ID; recorded here because CANONICAL_IDS is frozen): Polish groups thousands with a space (\"35 000\", PWN orthography), so PolishBaseHandler sets space_grouped_thousands = True and the number/measurement patterns read a group as ONE number. A Polish national phone number is written in exactly the same shape (\"500 123 456\"), so an UNCUED phone number fuses into one amount: \"Zadzwoń pod 500 123 456.\" -> \"Zadzwoń pod pięćset milionów sto dwadzieścia trzy tysiące czterysta pięćdziesiąt sześć.\" (verified against the real pipeline). This is inherent, not a bug to patch: the two forms are the SAME string, and any digit-shape heuristic that split them would break real grouped amounts (\"1 234 567 zł\", \"12 000 000 zł\"). Only context OUTSIDE the digits can decide, so PolishPhoneHandler suppresses the fusion only behind an explicit cue -- a phone-marker word (\"tel.\", \"telefon\", \"kom.\", \"faks\", \"infolinia\") or the international prefix \"+\" with a country code and a full nine-digit national number. Cued numbers now read group by group (\"tel. 500 123 456\" -> \"tel. pięćset sto dwadzieścia trzy czterysta pięćdziesiąt sześć\"), matching what the dash-written form \"tel. 500-123-456\" already produced. Residual, accepted limitation: a bare national number with no cue (\"Zadzwoń pod 500 123 456\") still reads as an amount."
+  ],
   "cases": [
     {
       "id": "02-date-text",
@@ -10,9 +13,9 @@
     {
       "id": "23-range-dash",
       "input": "Przyspiesza 0-100 km/h w 2,6 sekundy.",
-      "current": "Przyspiesza zero sto kilometrów na godzinę w dwa przecinek sześć sekundy.",
+      "current": "Przyspiesza od zero do sto kilometrów na godzinę w dwa przecinek sześć sekundy.",
       "correct": "Przyspiesza od zera do stu kilometrów na godzinę w dwa przecinek sześć sekundy.",
-      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('zero sto' reads as 'zero one hundred', not 'from zero to one hundred'). Needs a range handler that reads 'N-M' as a genitive range ('od zera do stu') before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
+      "note": "PolishRangeHandler now inserts 'od ... do ...' before the dash cleanup, so the range meaning is preserved, but the bounds stay digits and the later handlers verbalize them as nominative cardinals ('od zero do sto') while 'od'/'do' govern the genitive ('od zera do stu'). Needs a Polish genitive cardinal converter for the bounds (num2words has no genitive cardinals for pl); nontrivial because the second bound must stay digits for the measurement handler to still match '100 km/h'. The same case gap affects the 'between'-class opener: 'między 10-20%' now correctly reads 'między dziesięć a dwadzieścia procent' (structure right: 'między X a Y', no doubled opener) instead of the previous 'między od dziesięć do dwadzieścia procent', but 'między' governs the INSTRUMENTAL ('między dziesięcioma a dwudziestoma procentami'), which the word-level between_words/between_to_word hook cannot express. Fixing both needs the same case-inflected cardinal converter."
     },
     {
       "id": "25-score",

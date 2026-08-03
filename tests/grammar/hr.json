@@ -43,7 +43,7 @@
     {
       "id": "09-unit-spaced",
       "input": "Motor ima snagu 670 kW.",
-      "expected": "Motor ima snagu šesto sedamdeset kilovata."
+      "expected": "Motor ima snagu šeststo sedamdeset kilovata."
     },
     {
       "id": "10-unit-single-attached",
@@ -111,9 +111,19 @@
       "expected": "Pogledaj novi model jer je sjajan danas."
     },
     {
+      "id": "23-range-dash",
+      "input": "Ubrzava 0-100 km/h za 2,6 sekundi.",
+      "expected": "Ubrzava od nula do sto kilometara na sat za dva zarez šest sekundi."
+    },
+    {
       "id": "24-covid",
       "input": "COVID-19 pandemija je obilježila 2020. godinu.",
       "expected": "COVID devetnaest pandemija je obilježila dvije tisuće dvadesetu godinu."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Tvrtka je prodana za 2,5 milijuna €.",
+      "expected": "Tvrtka je prodana za dva zarez pet milijuna eura."
     }
   ]
 }

@@ -20,11 +20,6 @@
             "singular": "grad Fahrenheit",
             "gender": "m"
         },
-        "4K": {
-            "text": "4K",
-            "singular": "4K",
-            "gender": "m"
-        },
         "kW": {
             "text": "kilowatts",
             "singular": "kilowatt",
@@ -133,31 +128,31 @@
         "km/h": {
             "text": "kilometri fis-siegħa",
             "singular": "kilometru fis-siegħa",
-            "gender": "m"
-        },
-        "km/č": {
-            "text": "kilometri fis-siegħa",
-            "singular": "kilometru fis-siegħa",
+            "one": "kilometru wieħed fis-siegħa",
             "gender": "m"
         },
         "l/100km": {
             "text": "litri għal kull mitt kilometru",
             "singular": "litru għal kull mitt kilometru",
+            "one": "litru wieħed għal kull mitt kilometru",
             "gender": "m"
         },
         "L/100km": {
             "text": "litri għal kull mitt kilometru",
             "singular": "litru għal kull mitt kilometru",
+            "one": "litru wieħed għal kull mitt kilometru",
             "gender": "m"
         },
         "m/s": {
             "text": "metri fis-sekonda",
             "singular": "metru fis-sekonda",
+            "one": "metru wieħed fis-sekonda",
             "gender": "m"
         },
         "mph": {
             "text": "mili fis-siegħa",
             "singular": "mil fis-siegħa",
+            "one": "mil wieħed fis-siegħa",
             "gender": "m"
         },
         "bar": {
@@ -173,11 +168,13 @@
         "rpm": {
             "text": "dawriet fil-minuta",
             "singular": "dawra fil-minuta",
+            "one": "dawra waħda fil-minuta",
             "gender": "f"
         },
         "RPM": {
             "text": "dawriet fil-minuta",
             "singular": "dawra fil-minuta",
+            "one": "dawra waħda fil-minuta",
             "gender": "f"
         },
         "sec": {
@@ -193,11 +190,13 @@
         "HP": {
             "text": "bhejjem tal-qawwa",
             "singular": "bhima tal-qawwa",
+            "one": "bhima waħda tal-qawwa",
             "gender": "f"
         },
         "PS": {
             "text": "bhejjem tal-qawwa",
             "singular": "bhima tal-qawwa",
+            "one": "bhima waħda tal-qawwa",
             "gender": "f"
         },
         "cc": {

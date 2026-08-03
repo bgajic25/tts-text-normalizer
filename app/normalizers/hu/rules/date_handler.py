@@ -36,11 +36,11 @@ class HungarianDateHandler(HungarianBaseHandler):
         self._months = self._load_json_data("months.json")
         self._ordinals = self._load_json_data("ordinals.json")
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         text = self.pattern_ymd.sub(self._replace_ymd, text)
         text = self.pattern_y_month_d.sub(self._replace_y_month_d, text)
-        # super().handle applies the numeric D.M.YYYY `pattern` and passes on.
-        return super().handle(text)
+        # super()._apply runs the numeric D.M.YYYY `pattern`.
+        return super()._apply(text)
 
     @safe_replacement
     def _replace(self, day_str: str, month_str: str, year_str: str) -> str:

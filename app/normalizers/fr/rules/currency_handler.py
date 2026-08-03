@@ -1,9 +1,12 @@
+import logging
 import re
 from collections.abc import Sequence
 
 from app.normalizers.common.currency_handler import BaseCurrencyHandler
 
 from .base_handler import FrenchBaseHandler
+
+logger = logging.getLogger(__name__)
 
 
 class FrenchCurrencyHandler(FrenchBaseHandler, BaseCurrencyHandler):
@@ -17,6 +20,10 @@ class FrenchCurrencyHandler(FrenchBaseHandler, BaseCurrencyHandler):
 
     conjunction = "et"
 
+    #: "million(s)"/"milliard(s)" between amount and currency marker:
+    #: "1,5 million €" -> "un virgule cinq million d'euros".
+    scale_words = ("million", "millions", "milliard", "milliards")
+
     # Extended over the common default with the HRK/HUF/INR suffix codes and
     # the "Ft" suffix, all of which the French currency data supports.
     # Thousands groups may also be separated by a space or NBSP — the French
@@ -26,6 +33,7 @@ class FrenchCurrencyHandler(FrenchBaseHandler, BaseCurrencyHandler):
         r"(?P<prefix_amount>\d{1,3}(?:[\u00A0 .,]\d{3})*(?:[.,]\d{1,2})?"
         r"|\d+(?:[.,]\d{1,2})?)\b"
         "|"
+        r"(?<!\d)(?<!\d[.,])(?<!\d[ \u00A0])"
         r"(?P<suffix_amount>\d{1,3}(?:[\u00A0 .,]\d{3})*(?:[.,]\d{1,2})?"
         r"|\d+(?:[.,]\d{1,2})?)"
         "[ \\s]*"
@@ -40,6 +48,24 @@ class FrenchCurrencyHandler(FrenchBaseHandler, BaseCurrencyHandler):
         "Ft": "HUF",
     }
 
+    def _replace_scale(self, match: re.Match[str]) -> str:
+        """Like the shared version, but "million"/"milliard" are French
+        nouns and take "de" before the currency name: "1,5 million €" ->
+        "un virgule cinq million d'euros", not "... million euros"."""
+        try:
+            symbol = match.group("sym") or match.group("sym2")
+            amount_str = match.group("amt") or match.group("amt2")
+            scale = match.group("scale") or match.group("scale2")
+            names = self._currency_names[self._symbol_map[symbol]]
+            number_text = self._format_decimal(*self._parse_amount(amount_str))
+            return f"{number_text} {scale} {self._elide_de(names[1])}"
+        except Exception as e:  # non-blocking contract: never crash
+            logger.warning(
+                f"Failed to normalize scaled currency '{match.group(0)}' "
+                f"using {self.__class__.__name__}. Error: {e}."
+            )
+            return match.group(0)
+
     def _format_major(self, value: int, names: Sequence[str]) -> str:
         gender = names[4] if len(names) > 4 else "m"
         amount_text = self._adjust_gender(self._to_cardinal(value), gender)
@@ -47,9 +73,7 @@ class FrenchCurrencyHandler(FrenchBaseHandler, BaseCurrencyHandler):
         if re.search(r"(?:millions?|milliards?)$", amount_text):
             # "million"/"milliard" are nouns and take "de":
             # "trois millions d'euros", "deux milliards de dollars".
-            if name[:1].lower() in "aeiouyàâéèêëïîôùûüœ":
-                return f"{amount_text} d'{name}"
-            return f"{amount_text} de {name}"
+            return f"{amount_text} {self._elide_de(name)}"
         return f"{amount_text} {name}"
 
     def _format_minor(self, value: int, names: Sequence[str]) -> str:

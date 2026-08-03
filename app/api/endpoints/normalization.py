@@ -44,9 +44,11 @@ def normalize_text(
     """
     Normalizes the provided text according to the rules for the specified language.
 
-    This endpoint never fails: on any error (unsupported language, handler
-    crash, bad data files) it logs the problem and returns the original
-    text unchanged, so callers' pipelines are never blocked.
+    This endpoint never fails on well-formed input: on any error
+    (unsupported language, handler crash, bad data files) it logs the
+    problem and returns the original text unchanged, so callers' pipelines
+    are never blocked. Degraded responses are marked with
+    ``applied: false`` plus a ``detail`` so callers can detect them.
     """
     try:
         strategy = normalizer_factory.get_strategy(lang.lower())
@@ -56,7 +58,15 @@ def normalize_text(
         logger.warning(
             "Unsupported language '%s' requested; returning text unchanged.", lang
         )
-        return NormalizationResponse(normalized_text=request.text)
+        return NormalizationResponse(
+            normalized_text=request.text,
+            applied=False,
+            detail=f"Language '{lang}' is not supported; text returned unchanged.",
+        )
     except Exception as e:
         logger.error("Normalization failed for lang=%s: %s", lang, e, exc_info=True)
-        return NormalizationResponse(normalized_text=request.text)
+        return NormalizationResponse(
+            normalized_text=request.text,
+            applied=False,
+            detail="Normalization failed internally; text returned unchanged.",
+        )

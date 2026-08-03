@@ -1,6 +1,8 @@
 {
     "EUR": ["euro", "euro", "euro", "cent", "centy", "centów"],
     "USD": ["dolar", "dolary", "dolarów", "cent", "centy", "centów"],
+    "CAD": ["dolar kanadyjski", "dolary kanadyjskie", "dolarów kanadyjskich", "cent", "centy", "centów"],
+    "AUD": ["dolar australijski", "dolary australijskie", "dolarów australijskich", "cent", "centy", "centów"],
     "GBP": ["funt szterling", "funty szterlingi", "funtów szterlingów", "pens", "pensy", "pensów"],
     "PLN": ["złoty", "złote", "złotych", "grosz", "grosze", "groszy"],
     "RSD": ["dinar", "dinary", "dinarów", "para", "pary", "par"],

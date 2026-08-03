@@ -82,5 +82,81 @@
   {
     "input": "2023-ban volt",
     "expected": "kétezer huszonháromban volt"
+  },
+  {
+    "input": "1941-1945",
+    "expected": "ezerkilencszáznegyvenegytől ezerkilencszáznegyvenötig"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "nullától száz kilométer per óráig"
+  },
+  {
+    "input": "2 millió USD",
+    "expected": "két millió dollár"
+  },
+  {
+    "input": "1 km",
+    "expected": "egy kilométer"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "mínusz öt Celsius fok"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "mínusz kettő egész öt kilométer"
+  },
+  {
+    "input": "-1500 Ft",
+    "expected": "mínusz ezerötszáz forint"
+  },
+  {
+    "input": "3-1",
+    "expected": "három egy"
+  },
+  {
+    "input": "5 - 3",
+    "expected": "öt három"
+  },
+  {
+    "input": "35 000",
+    "expected": "harmincötezer"
+  },
+  {
+    "input": "1 000 km",
+    "expected": "ezer kilométer"
+  },
+  {
+    "input": "35 000 Ft",
+    "expected": "harmincötezer forint"
+  },
+  {
+    "input": "10-20% között",
+    "expected": "tíz és húsz százalék között"
+  },
+  {
+    "input": "1941-1945 között",
+    "expected": "ezerkilencszáznegyvenegy és ezerkilencszáznegyvenöt között"
+  },
+  {
+    "input": "A hőmérséklet 10-20 fok között lesz.",
+    "expected": "A hőmérséklet tíz és húsz fok között lesz."
+  },
+  {
+    "input": "A tartomány 10-20 közötti.",
+    "expected": "A tartomány tíz és húsz közötti."
+  },
+  {
+    "input": "10-20 közé esik",
+    "expected": "tíz és húsz közé esik"
+  },
+  {
+    "input": "0-100 km/h a mérések között",
+    "expected": "nullától száz kilométer per óráig a mérések között"
+  },
+  {
+    "input": "A pontszám 3-1 lett a két csapat között.",
+    "expected": "A pontszám három egy lett a két csapat között."
   }
 ]

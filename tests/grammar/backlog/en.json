@@ -1,13 +1,6 @@
 {
   "cases": [
     {
-      "id": "23-range-dash",
-      "input": "It accelerates 0-100 km/h in 2.6 seconds.",
-      "current": "It accelerates zero one hundred kilometers per hour in two point six seconds.",
-      "correct": "It accelerates from zero to one hundred kilometers per hour in two point six seconds.",
-      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('zero one hundred'). Needs a range handler that reads 'N-M' as 'N to M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round (same gap documented in sr's backlog)."
-    },
-    {
       "id": "25-score",
       "input": "The final score of the match was 3:0.",
       "current": "The final score of the match was three:zero.",

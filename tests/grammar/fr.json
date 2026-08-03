@@ -113,12 +113,17 @@
     {
       "id": "23-range-dash",
       "input": "Elle accélère de 0-100 km/h en 2,6 secondes.",
-      "expected": "Elle accélère de zéro cent kilomètres par heure en deux virgule six secondes."
+      "expected": "Elle accélère de zéro à cent kilomètres par heure en deux virgule six secondes."
     },
     {
       "id": "24-covid",
       "input": "La pandémie de COVID-19 a marqué l'année 2020.",
       "expected": "La pandémie de COVID dix neuf a marqué l'année deux mille vingt."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "L'entreprise a été vendue pour 2,3 millions €.",
+      "expected": "L'entreprise a été vendue pour deux virgule trois millions d'euros."
     }
   ]
 }

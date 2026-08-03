@@ -111,10 +111,14 @@ def test_spaces_and_nbsp_stripped(handler, raw, expected):
     assert handler._parse_amount(raw) == expected
 
 
-# --- unparseable: (0, ""), never raises ------------------------------------
+# --- unparseable: raises ValueError ----------------------------------------
+# Callers are always inside @safe_replacement, which catches the error and
+# keeps the original token verbatim. (Previously this returned (0, ""),
+# which made the pipeline replace unparseable tokens with the word "zero".)
 
 @pytest.mark.parametrize("raw", [
     "", None, "abc", "1.2.3,4x", "12x34", "--", ".",
 ])
-def test_unparseable_returns_zero_and_never_raises(handler, raw):
-    assert handler._parse_amount(raw) == (0, "")
+def test_unparseable_raises_value_error(handler, raw):
+    with pytest.raises(ValueError):
+        handler._parse_amount(raw)

@@ -66,5 +66,69 @@
   {
     "input": "The box weighs 10 kg.",
     "expected": "The box weighs ten kilograms."
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "from zero to one hundred kilometers per hour"
+  },
+  {
+    "input": "$1.5 million",
+    "expected": "one point five million dollars"
+  },
+  {
+    "input": "1 km",
+    "expected": "one kilometer"
+  },
+  {
+    "input": "500 CHF",
+    "expected": "five hundred Swiss francs"
+  },
+  {
+    "input": "500 CAD",
+    "expected": "five hundred Canadian dollars"
+  },
+  {
+    "input": "500 AUD",
+    "expected": "five hundred Australian dollars"
+  },
+  {
+    "input": "December 25, 2023",
+    "expected": "the twenty fifth of December two thousand and twenty three"
+  },
+  {
+    "input": "December 25th",
+    "expected": "the twenty fifth of December"
+  },
+  {
+    "input": "32.13.2023",
+    "expected": "thirty two million, one hundred and thirty two thousand and twenty three"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus five degrees Celsius"
+  },
+  {
+    "input": "-0.5",
+    "expected": "minus zero point five"
+  },
+  {
+    "input": "-250 EUR",
+    "expected": "minus two hundred and fifty euros"
+  },
+  {
+    "input": "The final score was 3-1.",
+    "expected": "The final score was three one."
+  },
+  {
+    "input": "Between 10-20% of users upgraded.",
+    "expected": "Between ten and twenty percent of users upgraded."
+  },
+  {
+    "input": "It takes between 5-10 minutes.",
+    "expected": "It takes between five and ten minutes."
+  },
+  {
+    "input": "from 0-100 km/h in 4.2 seconds",
+    "expected": "from zero to one hundred kilometers per hour in four point two seconds"
   }
 ]

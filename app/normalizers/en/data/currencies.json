@@ -5,6 +5,7 @@
     "RSD": ["dinar", "dinars", "para", "para"],
     "JPY": ["yen", "yen", "sen", "sen"],
     "INR": ["rupee", "rupees", "paisa", "paise"],
+    "CHF": ["Swiss franc", "Swiss francs", "centime", "centimes"],
     "CAD": ["Canadian dollar", "Canadian dollars", "cent", "cents"],
     "AUD": ["Australian dollar", "Australian dollars", "cent", "cents"],
     "BTC": ["bitcoin", "bitcoins", "satoshi", "satoshis"]

@@ -21,3 +21,10 @@ class SlovenianBaseHandler(LanguageBaseHandler):
     _lang = "sl"
     _data_path = Path(__file__).parent.parent / "data"
     decimal_word = "vejica"
+
+    #: Slovenian groups thousands with a space/NBSP ("35 000", "1 000 000") —
+    #: it is the standard orthography, so the number/measurement patterns
+    #: must read the group as ONE number instead of "petintrideset nič".
+    #: Accepted cost: two space-separated 3-digit numbers ("Sobi 101 202")
+    #: now read as one grouped number.
+    space_grouped_thousands = True

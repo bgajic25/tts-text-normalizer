@@ -1,13 +1,6 @@
 {
   "cases": [
     {
-      "id": "23-range-dash",
-      "input": "Ubrzava 0-100 km/h za 2,6 sekundi.",
-      "current": "Ubrzava nula sto kilometara na sat za dva zarez šest sekundi.",
-      "correct": "Ubrzava od nula do sto kilometara na sat za dva zarez šest sekundi.",
-      "note": "TTSCleanupHandler turns every dash into a space, so the range meaning is lost ('nula sto'). Needs a range handler that reads 'N-M' as 'N do M' before the shared dash cleanup runs; shared-handler change, deliberately not done in this per-language round."
-    },
-    {
       "id": "25-score",
       "input": "Rezultat utakmice je 3:0.",
       "current": "Rezultat utakmice je tri:nula.",

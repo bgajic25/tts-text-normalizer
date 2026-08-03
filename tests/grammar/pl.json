@@ -109,6 +109,11 @@
       "id": "24-covid",
       "input": "Pandemia COVID-19 miała miejsce w 2020 roku.",
       "expected": "Pandemia COVID dziewiętnaście miała miejsce w dwa tysiące dwudziestym roku."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "Firma zainwestowała 2 miliony USD w nową fabrykę.",
+      "expected": "Firma zainwestowała dwa miliony dolarów w nową fabrykę."
     }
   ]
 }

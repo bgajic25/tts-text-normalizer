@@ -42,6 +42,10 @@ _HUNDREDS_STEMS = {
 }
 _HUNDREDS_SUFFIX = {"m": "ιοι", "f": "ιες", "n": "ια"}
 
+# "One thousand" is an adjective in Greek and agrees with the counted noun:
+# 1300 λίρες (f) -> "χίλιες τριακόσιες", 1300 ίπποι (m) -> "χίλιοι τριακόσιοι".
+_THOUSAND = {"m": "χίλιοι", "f": "χίλιες", "n": "χίλια"}
+
 
 def _greek_cardinal(n: int, gender: str = "n") -> str:
     """Convert integer to Greek cardinal words with gender agreement."""
@@ -66,7 +70,7 @@ def _greek_cardinal(n: int, gender: str = "n") -> str:
         thousands = n // 1000
         n %= 1000
         if thousands == 1:
-            parts.append("χίλια")
+            parts.append(_THOUSAND[gender])
         else:
             # χιλιάδες is feminine, so preceding number takes feminine gender
             parts.append(f"{_greek_cardinal(thousands, 'f')} χιλιάδες")

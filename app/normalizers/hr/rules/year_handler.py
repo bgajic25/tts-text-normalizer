@@ -1,11 +1,52 @@
 import re
-
-from num2words import num2words
+from collections.abc import Mapping
 
 from .base_handler import CroatianBaseHandler
 
+# Round hundreds/thousands carry the ordinal ending themselves — the tail of
+# the year is the only ordinal component (see _compose_year_ordinal). The
+# genitive counterparts live in base_handler.py, shared with the date handler.
+_HUNDREDS_FEMININE: Mapping[int, str] = {
+    1: "stota", 2: "dvjestota", 3: "tristota", 4: "četiristota",
+    5: "petstota", 6: "šeststota", 7: "sedamstota", 8: "osamstota",
+    9: "devetstota",
+}
+_THOUSANDS_FEMININE: Mapping[int, str] = {
+    1: "tisućita", 2: "dvijetisućita", 3: "tritisućita", 4: "četiritisućita",
+    5: "pettisućita", 6: "šesttisućita", 7: "sedamtisućita",
+    8: "osamtisućita", 9: "devettisućita",
+}
+_HUNDREDS_NEUTER: Mapping[int, str] = {
+    1: "stoto", 2: "dvjestoto", 3: "tristoto", 4: "četiristoto",
+    5: "petstoto", 6: "šeststoto", 7: "sedamstoto", 8: "osamstoto",
+    9: "devetstoto",
+}
+_THOUSANDS_NEUTER: Mapping[int, str] = {
+    1: "tisućito", 2: "dvijetisućito", 3: "tritisućito", 4: "četiritisućito",
+    5: "pettisućito", 6: "šesttisućito", 7: "sedamtisućito",
+    8: "osamtisućito", 9: "devettisućito",
+}
 
-class YearHandler(CroatianBaseHandler):
+# A digit run that is part of a space-grouped thousand ("35 000", "806 341",
+# "1 000 000") is never a year: Croatian groups thousands that way (see
+# ``space_grouped_thousands``), and this handler runs BEFORE the number handler
+# that reads the whole group. Without the guard the group was split — "35 000"
+# came out as "trideset pet nula", "35 000." as "trideset pet stota" and
+# "806 341" as "osamsto šest tristo četrdeset jedan".
+# Both ends must be refused, or the surviving one still splits the group: a
+# 3-digit TAIL after "<digit><space>", and a 3-digit HEAD before "<space><3
+# digits>". A 4-digit head ("1999 2000", "555 1234") is not a grouping shape,
+# so real years and phone numbers keep their reading.
+# Only the BARE rules need this: a year is never written with a thousands
+# separator, so the rules anchored on "godine"/"godini"/"godište"/"godinu"
+# keep matching whatever precedes them.
+_NOT_GROUPED_THOUSANDS = (
+    r"(?!(?<=\d[ \u00A0])\d{3}(?!\d))"
+    r"(?!\d{3}[ \u00A0]\d{3}(?!\d))"
+)
+
+
+class CroatianYearHandler(CroatianBaseHandler):
     """
     Normalizes years for Croatian. It handles multiple cases:
     1. "2023. godine" -> "dvije tisuće dvadeset treće godine"
@@ -22,7 +63,7 @@ class YearHandler(CroatianBaseHandler):
             "ordinals_feminine.json"
         )
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         text = re.sub(
             r"\b(\d{3,4})\.\s*godine\b",
             lambda m: self._replace_genitive(m.group(1)),
@@ -64,23 +105,25 @@ class YearHandler(CroatianBaseHandler):
         )
         # Mid-sentence: "YYYY." followed by space → no period in output
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*(godine|godini|godinu|godište|izdanje|kolo))(?!\d)(?=\s)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*(godine|godini|godinu|godište|izdanje|kolo))"
+            r"(?!\d)(?=\s)",
             lambda m: self._replace_feminine_bare(m.group(1)),
             text
         )
         # End-of-sentence: "YYYY." not followed by space → period kept
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*(godine|godini|godinu|godište|izdanje|kolo))(?!\d)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*(godine|godini|godinu|godište|izdanje|kolo))(?!\d)",
             lambda m: self._replace_feminine(m.group(1)),
             text
         )
         text = re.sub(
-            r"(?<![\d.])(\d{3,4})(?!\.)(?!\d)(?![°%])\b",
+            r"(?<![\d.])" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})(?!\.)(?!\d)(?![°%])(?![.,]\d)\b",
             lambda m: self._replace_nominative(m.group(1)),
             text
         )
-        if self._next_handler:
-            return self._next_handler.handle(text)
         return text
 
     def _replace_genitive(self, year_str: str) -> str:
@@ -102,6 +145,8 @@ class YearHandler(CroatianBaseHandler):
     def _replace_feminine(self, year_str: str) -> str:
         try:
             year = int(year_str)
+            if self._reads_as_cardinal(year):
+                return f"{self._to_cardinal(year)}."
             year_text = self._to_year_feminine(year)
             return f"{year_text}."
         except Exception:
@@ -111,6 +156,11 @@ class YearHandler(CroatianBaseHandler):
         """Like _replace_feminine but without trailing period (mid-sentence use)."""
         try:
             year = int(year_str)
+            if self._reads_as_cardinal(year):
+                # Read as a quantity, so the period is sentence punctuation
+                # and not the ordinal marker — it has to survive:
+                # "Prodali smo 1500. Bilo je dobro." keeps the sentence break.
+                return f"{self._to_cardinal(year)}."
             return self._to_year_feminine(year)
         except Exception:
             return year_str
@@ -153,114 +203,33 @@ class YearHandler(CroatianBaseHandler):
         except Exception:
             return year_str
 
-    def _to_year_feminine(self, y: int) -> str:
-        if y >= 2000:
-            result = "dvije tisuće"
-            remainder = y % 1000
-            if remainder > 0:
-                result += f" {self._get_ordinal_feminine_suffix(remainder)}"
-            else:
-                result = "dvijetisućita"
-        elif y >= 1900:
-            result = "tisuću devetsto"
-            remainder = y % 100
-            if remainder == 0:
-                result += "ta"
-            else:
-                result += f" {self._get_ordinal_feminine_suffix(remainder)}"
-        else:
-            hundreds = (y % 1000) // 100
-            remainder = y % 100
-            thousands = y // 1000
-            thousands_text = self._to_cardinal(thousands * 1000)
-            hundreds_map = {
-                1: "sto", 2: "dvjesto", 3: "tristo", 4: "četiristo",
-                5: "petsto", 6: "šesto", 7: "sedamsto", 8: "osamsto", 9: "devetsto"
-            }
-            hundreds_text = hundreds_map.get(hundreds, "")
-            if remainder == 0:
-                suffix = ""
-            else:
-                suffix = " " + self._get_ordinal_feminine_suffix(remainder)
-            parts = [thousands_text]
-            if hundreds_text:
-                parts.append(hundreds_text)
-            return " ".join(parts) + suffix
+    @staticmethod
+    def _reads_as_cardinal(y: int) -> bool:
+        """Whether a bare "NNNN." with NO year cue (no "godine"/"godini"/
+        "godinu"/"godište", no preposition, no month name) is a quantity
+        rather than a year, and must be read as a plain cardinal:
 
-        return result
+        - a round thousand — "Ukupno 4000." is a count, so "četiri tisuće",
+          not the year "četiritisućita";
+        - anything below 1900, which is virtually never a bare year in
+          running text ("Ima 500." -> "petsto", not "petstota").
+
+        Years WITH a cue keep the full ordinal reading in every case form,
+        so "4000. godine" is still "četiritisućite godine".
+        """
+        return y < 1900 or y % 1000 == 0
+
+    def _to_year_feminine(self, y: int) -> str:
+        return self._compose_year_ordinal(
+            y, _THOUSANDS_FEMININE, _HUNDREDS_FEMININE,
+            self._get_ordinal_feminine_suffix,
+        )
 
     def _to_year_neuter(self, y: int) -> str:
-        if y >= 2000:
-            result = "dvije tisuće"
-            remainder = y % 1000
-            if remainder > 0:
-                result += f" {self._get_ordinal_neuter_suffix(remainder)}"
-            else:
-                result = "dvijetisućito"
-        elif y >= 1900:
-            result = "tisuću devetsto"
-            remainder = y % 100
-            if remainder == 0:
-                result += "to"
-            else:
-                result += f" {self._get_ordinal_neuter_suffix(remainder)}"
-        else:
-            hundreds = (y % 1000) // 100
-            remainder = y % 100
-            thousands = y // 1000
-            thousands_text = self._to_cardinal(thousands * 1000)
-            hundreds_map = {
-                1: "sto", 2: "dvjesto", 3: "tristo", 4: "četiristo",
-                5: "petsto", 6: "šesto", 7: "sedamsto", 8: "osamsto", 9: "devetsto"
-            }
-            hundreds_text = hundreds_map.get(hundreds, "")
-            if remainder == 0:
-                suffix = ""
-            else:
-                suffix = " " + self._get_ordinal_neuter_suffix(remainder)
-            parts = [thousands_text]
-            if hundreds_text:
-                parts.append(hundreds_text)
-            return " ".join(parts) + suffix
-
-        return result
-
-    def _to_year_genitive(self, y: int) -> str:
-        if y >= 2000:
-            if y == 2000:
-                return "dvijetisućite"
-
-            result = "dvije tisuće"
-            remainder = y % 1000
-            if remainder > 0:
-                result += f" {self._get_ordinal_genitive_suffix(remainder)}"
-            return result
-        elif y >= 1900:
-            result = "tisuću devetsto"
-            remainder = y % 100
-            if remainder == 0:
-                return result + "te"
-            else:
-                result += f" {self._get_ordinal_genitive_suffix(remainder)}"
-            return result
-
-        hundreds = (y % 1000) // 100
-        remainder = y % 100
-        thousands = y // 1000
-        thousands_text = self._to_cardinal(thousands * 1000)
-        hundreds_map = {
-            1: "sto", 2: "dvjesto", 3: "tristo", 4: "četiristo",
-            5: "petsto", 6: "šesto", 7: "sedamsto", 8: "osamsto", 9: "devetsto"
-        }
-        hundreds_text = hundreds_map.get(hundreds, "")
-        if remainder == 0:
-            suffix = ""
-        else:
-            suffix = " " + self._get_ordinal_genitive_suffix(remainder)
-        parts = [thousands_text]
-        if hundreds_text:
-            parts.append(hundreds_text)
-        return " ".join(parts) + suffix
+        return self._compose_year_ordinal(
+            y, _THOUSANDS_NEUTER, _HUNDREDS_NEUTER,
+            self._get_ordinal_neuter_suffix,
+        )
 
     def _get_ordinal_feminine_suffix(self, n: int) -> str:
         if 1 <= n <= 31 and str(n) in self._ordinals_feminine:
@@ -313,41 +282,3 @@ class YearHandler(CroatianBaseHandler):
             return tens_neuter.get(tens, "")
         else:
             return f"{tens_names.get(tens, '')} {ones_neuter.get(ones, '')}".strip()
-
-    def _get_ordinal_genitive_suffix(self, n: int) -> str:
-        tens = n // 10
-        ones = n % 10
-
-        ones_genitive = {
-            1: "prve", 2: "druge", 3: "treće", 4: "četvrte",
-            5: "pete", 6: "šeste", 7: "sedme", 8: "osme", 9: "devete"
-        }
-        teens_genitive = {
-            11: "jedanaeste", 12: "dvanaeste", 13: "trinaeste",
-            14: "četrnaeste", 15: "petnaeste", 16: "šesnaeste",
-            17: "sedamnaeste", 18: "osamnaeste", 19: "devetnaeste"
-        }
-        tens_names = {
-            2: "dvadeset", 3: "trideset", 4: "četrdeset", 5: "pedeset",
-            6: "šezdeset", 7: "sedamdeset", 8: "osamdeset", 9: "devedeset"
-        }
-        tens_genitive = {
-            1: "desete", 2: "dvadesete", 3: "tridesete", 4: "četrdesete",
-            5: "pedesete", 6: "šezdesete", 7: "sedamdesete",
-            8: "osamdesete", 9: "devedesete"
-        }
-
-        if 1 <= n <= 9:
-            return ones_genitive.get(n, "")
-        if n == 10:
-            return tens_genitive.get(1, "")
-        if 11 <= n <= 19:
-            return teens_genitive.get(n, "")
-        if 20 <= n <= 99:
-            if ones == 0:
-                return tens_genitive.get(tens, "")
-            else:
-                combined = f"{tens_names.get(tens, '')} {ones_genitive.get(ones, '')}"
-                return combined.strip()
-
-        return str(num2words(n, lang='hr', to='ordinal'))

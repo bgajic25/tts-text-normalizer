@@ -24,10 +24,10 @@ class GermanDateHandler(GermanBaseHandler):
         self._months = self._load_json_data("months.json")
         self._ordinals = self._load_json_data("ordinals.json")
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         text = self.pattern_text_month.sub(self._replace_text_month, text)
-        # super().handle applies the numeric `pattern` and passes the text on.
-        return super().handle(text)
+        # super()._apply runs the numeric `pattern`.
+        return super()._apply(text)
 
     @safe_replacement
     def _replace(

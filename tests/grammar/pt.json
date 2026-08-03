@@ -111,9 +111,19 @@
       "expected": "Olha o novo modelo porque está incrível hoje."
     },
     {
+      "id": "23-range-dash",
+      "input": "Acelera de 0-100 km/h em 2,6 segundos.",
+      "expected": "Acelera de zero a cem quilómetros por hora em dois vírgula seis segundos."
+    },
+    {
       "id": "24-covid",
       "input": "A pandemia de COVID-19 marcou o ano de 2020.",
       "expected": "A pandemia de COVID dezanove marcou o ano de dois mil e vinte."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "A empresa foi avaliada em €1,5 milhões.",
+      "expected": "A empresa foi avaliada em um vírgula cinco milhões de euros."
     }
   ]
 }

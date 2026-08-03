@@ -22,13 +22,20 @@ class NepaliCurrencyHandler(NepaliBaseHandler, BaseCurrencyHandler):
     # No conjunction word between major and minor parts (see _replace).
     conjunction = ""
 
+    #: South Asian scale words between amount and currency marker:
+    #: "$1,5 अर्ब" -> "एक दशमलव पाँच अर्ब डलर". The shared
+    #: "number scale major-name" shape is grammatical Nepali as-is
+    #: (the currency noun does not inflect), so ``_replace_scale``
+    #: needs no override.
+    scale_words = ("लाख", "करोड", "अर्ब")
+
     # Superset of the common pattern: also accepts NPR, HRK, HUF, INR and
     # Ft suffix codes (kept from the pre-migration Nepali handler).
     pattern = re.compile(
         r"(?P<prefix_symbol>€|\$|£|¥|₹|₿)[\u00A0\s]*"
         r"(?P<prefix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\b"
         r"|"
-        r"(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
+        r"(?<!\d)(?<!\d[.,])(?P<suffix_amount>\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)"
         r"[\u00A0\s]*"
         r"(?P<suffix_code>RSD\b|HRK\b|HUF\b|INR\b|USD\b|EUR\b|GBP\b|JPY\b|CHF\b"
         r"|BTC\b|NPR\b|Ft\b|[€$£¥₹₿])"

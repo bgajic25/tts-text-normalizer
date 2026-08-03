@@ -4,6 +4,23 @@ from num2words import num2words
 
 from .base_handler import PolishBaseHandler
 
+# A digit run that is part of a space-grouped thousand ("35 000", "806 341",
+# "1 000 000") is never a year: Polish groups thousands that way (see
+# ``space_grouped_thousands``), and this handler runs BEFORE the number handler
+# that reads the whole group. Without the guard the group was split — "35 000"
+# came out as "trzydzieści pięć zero" and "1 000 000" as "jeden zero zero".
+# Both ends must be refused, or the surviving one still splits the group: a
+# 3-digit TAIL after "<digit><space>", and a 3-digit HEAD before "<space><3
+# digits>". A 4-digit head ("1999 2000", "555 1234") is not a grouping shape,
+# so real years and phone numbers keep their reading.
+# Only the BARE rules need this: a year is never written with a thousands
+# separator, so the rules anchored on "roku"/"r." keep matching whatever
+# precedes them.
+_NOT_GROUPED_THOUSANDS = (
+    r"(?!(?<=\d[ \u00A0])\d{3}(?!\d))"
+    r"(?!\d{3}[ \u00A0]\d{3}(?!\d))"
+)
+
 
 class PolishYearHandler(PolishBaseHandler):
     """
@@ -17,7 +34,7 @@ class PolishYearHandler(PolishBaseHandler):
     ``_ordinal_to_locative`` helpers on PolishBaseHandler.
     """
 
-    def handle(self, text: str) -> str:
+    def _apply(self, text: str) -> str:
         # "w 2023 roku" / "W 2023 roku" -> ordinal locative + "roku"
         text = re.sub(
             r"\b([wW])\s+(\d{3,4})\s+roku\b",
@@ -38,24 +55,25 @@ class PolishYearHandler(PolishBaseHandler):
         )
         # "YYYY." mid-sentence -> ordinal genitive without period
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*rok)(?!\d)(?=\s)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*rok)(?!\d)(?=\s)",
             lambda m: self._replace_genitive_bare(m.group(1)),
             text,
         )
         # "YYYY." end -> ordinal genitive with period
         text = re.sub(
-            r"\b(\d{3,4})\.(?!\s*rok)(?!\d)",
+            r"\b" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})\.(?!\s*rok)(?!\d)",
             lambda m: self._replace_genitive_bare(m.group(1)) + ".",
             text,
         )
         # Bare "YYYY" -> cardinal
         text = re.sub(
-            r"(?<![\d.])(\d{3,4})(?!\.)(?!\d)(?![°%])\b",
+            r"(?<![\d.])" + _NOT_GROUPED_THOUSANDS +
+            r"(\d{3,4})(?!\.)(?!\d)(?![°%])(?![.,]\d)\b",
             lambda m: self._replace_cardinal(m.group(1)),
             text,
         )
-        if self._next_handler:
-            return self._next_handler.handle(text)
         return text
 
     def _replace_genitive(self, year_str: str) -> str:

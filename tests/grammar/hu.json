@@ -113,12 +113,17 @@
     {
       "id": "23-range-dash",
       "input": "0-100 km/h-ra 2,6 másodperc alatt gyorsul.",
-      "expected": "nulla száz kilométer per órára kettő egész hat másodperc alatt gyorsul."
+      "expected": "nulláról száz kilométer per órára kettő egész hat másodperc alatt gyorsul."
     },
     {
       "id": "24-covid",
       "input": "A COVID-19-járvány 2020-ban söpört végig a világon.",
       "expected": "A COVID tizenkilenc járvány kétezer húszban söpört végig a világon."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "A stadion felújítása 2 milliárd Ft-ba került.",
+      "expected": "A stadion felújítása két milliárd forintba került."
     }
   ]
 }

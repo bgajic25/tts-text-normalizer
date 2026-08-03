@@ -111,9 +111,19 @@
       "expected": "Check out the new model because it is amazing today."
     },
     {
+      "id": "23-range-dash",
+      "input": "It accelerates 0-100 km/h in 2.6 seconds.",
+      "expected": "It accelerates from zero to one hundred kilometers per hour in two point six seconds."
+    },
+    {
       "id": "24-covid",
       "input": "COVID-19 marked the year 2020.",
       "expected": "COVID nineteen marked the year two thousand and twenty."
+    },
+    {
+      "id": "28-currency-scale",
+      "input": "The company raised $1.5 million last year.",
+      "expected": "The company raised one point five million dollars last year."
     }
   ]
 }

@@ -24,6 +24,30 @@
     "expected": "cinc quilòmetres"
   },
   {
+    "input": "1 km",
+    "expected": "un quilòmetre"
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "de zero a cent quilòmetres per hora"
+  },
+  {
+    "input": "de 0-100 km/h",
+    "expected": "de zero a cent quilòmetres per hora"
+  },
+  {
+    "input": "Entre 10-20%",
+    "expected": "Entre deu i vint per cent"
+  },
+  {
+    "input": "La temperatura serà entre 15-20 °C.",
+    "expected": "La temperatura serà entre quinze i vint graus Celsius."
+  },
+  {
+    "input": "€1,5 milions",
+    "expected": "un coma cinc milions d'euros"
+  },
+  {
     "input": "10 kg",
     "expected": "deu quilograms"
   },
@@ -66,6 +90,22 @@
   {
     "input": "3,14159",
     "expected": "tres coma un quatre un cinc nou"
+  },
+  {
+    "input": "-5 °C",
+    "expected": "menys cinc graus Celsius"
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "menys dos coma cinc quilòmetres"
+  },
+  {
+    "input": "-50 EUR",
+    "expected": "menys cinquanta euros"
+  },
+  {
+    "input": "El resultat del partit és 3-1.",
+    "expected": "El resultat del partit és tres un."
   },
   {
     "input": "🚀 Mira el **catàleg** a https://botiga.example.cat ara",

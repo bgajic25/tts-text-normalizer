@@ -86,5 +86,249 @@
   {
     "input": "Cijena je **500 EUR** 🚀 https://example.com/x?a=1 danas.",
     "expected": "Cijena je petsto eura danas."
+  },
+  {
+    "input": "0-100 km/h",
+    "expected": "od nula do sto kilometara na sat"
+  },
+  {
+    "input": "od 0-100 km/h",
+    "expected": "od nula do sto kilometara na sat"
+  },
+  {
+    "input": "Između 10-20%",
+    "expected": "Između deset i dvadeset posto"
+  },
+  {
+    "input": "između 5-10 EUR",
+    "expected": "između pet i deset eura"
+  },
+  {
+    "input": "2,5 milijuna €",
+    "expected": "dva zarez pet milijuna eura"
+  },
+  {
+    "input": "1 km",
+    "expected": "jedan kilometar"
+  },
+  {
+    "input": "2 km",
+    "expected": "dva kilometra"
+  },
+  {
+    "input": "2000. godine",
+    "expected": "dvijetisućite godine"
+  },
+  {
+    "input": "1905. godine",
+    "expected": "tisuću devetsto pete godine"
+  },
+  {
+    "input": "925. godine",
+    "expected": "devetsto dvadeset pete godine"
+  },
+  {
+    "input": "600. godine",
+    "expected": "šeststote godine"
+  },
+  {
+    "input": "1600. godine",
+    "expected": "tisuću šeststote godine"
+  },
+  {
+    "input": "12.05.2000.",
+    "expected": "dvanaestog svibnja dvijetisućite."
+  },
+  {
+    "input": "2100. godine",
+    "expected": "dvije tisuće stote godine"
+  },
+  {
+    "input": "2500. godine",
+    "expected": "dvije tisuće petstote godine"
+  },
+  {
+    "input": "2999. godine",
+    "expected": "dvije tisuće devetsto devedeset devete godine"
+  },
+  {
+    "input": "3000. godine",
+    "expected": "tritisućite godine"
+  },
+  {
+    "input": "9999. godine",
+    "expected": "devet tisuća devetsto devedeset devete godine"
+  },
+  {
+    "input": "2500. godini",
+    "expected": "dvije tisuće petstotoj godini"
+  },
+  {
+    "input": "4000. godini",
+    "expected": "četiritisućitoj godini"
+  },
+  {
+    "input": "2100. godište",
+    "expected": "dvije tisuće stoto godište"
+  },
+  {
+    "input": "3000. godište",
+    "expected": "tritisućito godište"
+  },
+  {
+    "input": "2500. godinu",
+    "expected": "dvije tisuće petstotu godinu"
+  },
+  {
+    "input": "4000. godinu",
+    "expected": "četiritisućitu godinu"
+  },
+  {
+    "input": "iz 2100. je",
+    "expected": "iz dvije tisuće stote je"
+  },
+  {
+    "input": "lipnja 9999. je",
+    "expected": "lipnja devet tisuća devetsto devedeset devete je"
+  },
+  {
+    "input": "Godina 2500. je bila",
+    "expected": "Godina dvije tisuće petstota je bila"
+  },
+  {
+    "input": "Ukupno 2100.",
+    "expected": "Ukupno dvije tisuće stota."
+  },
+  {
+    "input": "Ukupno 4000.",
+    "expected": "Ukupno četiri tisuće."
+  },
+  {
+    "input": "Cijena je 5000.",
+    "expected": "Cijena je pet tisuća."
+  },
+  {
+    "input": "Prodali smo 1500. Bilo je dobro.",
+    "expected": "Prodali smo tisuću petsto. Bilo je dobro."
+  },
+  {
+    "input": "4000. godine",
+    "expected": "četiritisućite godine"
+  },
+  {
+    "input": "Ukupno 9999.",
+    "expected": "Ukupno devet tisuća devetsto devedeset deveta."
+  },
+  {
+    "input": "1.1.2500.",
+    "expected": "prvog siječnja dvije tisuće petstote."
+  },
+  {
+    "input": "1.1.3000.",
+    "expected": "prvog siječnja tritisućite."
+  },
+  {
+    "input": "1.1.1900.",
+    "expected": "prvog siječnja tisuću devetstote."
+  },
+  {
+    "input": "600",
+    "expected": "šeststo"
+  },
+  {
+    "input": "601",
+    "expected": "šeststo jedan"
+  },
+  {
+    "input": "605",
+    "expected": "šeststo pet"
+  },
+  {
+    "input": "1600",
+    "expected": "tisuću šeststo"
+  },
+  {
+    "input": "605. godine",
+    "expected": "šeststo pete godine"
+  },
+  {
+    "input": "Ukupno 601.",
+    "expected": "Ukupno šeststo jedan."
+  },
+  {
+    "input": "1.1.1600.",
+    "expected": "prvog siječnja tisuću šeststote."
+  },
+  {
+    "input": "-5 °C",
+    "expected": "minus pet stupnjeva Celzijusa"
+  },
+  {
+    "input": "Temperatura je -5 °C danas.",
+    "expected": "Temperatura je minus pet stupnjeva Celzijusa danas."
+  },
+  {
+    "input": "-2,5 km",
+    "expected": "minus dva zarez pet kilometara"
+  },
+  {
+    "input": "Rezultat je 3-1.",
+    "expected": "Rezultat je tri jedan."
+  },
+  {
+    "input": "5 - 3",
+    "expected": "pet tri"
+  },
+  {
+    "input": "35 000",
+    "expected": "trideset pet tisuća"
+  },
+  {
+    "input": "35\u00a0000",
+    "expected": "trideset pet tisuća"
+  },
+  {
+    "input": "1 000 km",
+    "expected": "tisuću kilometara"
+  },
+  {
+    "input": "1\u00a0000 km",
+    "expected": "tisuću kilometara"
+  },
+  {
+    "input": "1 000 000",
+    "expected": "jedan milijun"
+  },
+  {
+    "input": "Zagreb ima 806 341 stanovnika.",
+    "expected": "Zagreb ima osamsto šest tisuća tristo četrdeset jedan stanovnika."
+  },
+  {
+    "input": "35 000 EUR",
+    "expected": "trideset pet tisuća eura"
+  },
+  {
+    "input": "35\u00a0000 EUR",
+    "expected": "trideset pet tisuća eura"
+  },
+  {
+    "input": "1 000 000 $",
+    "expected": "jedan milijun dolara"
+  },
+  {
+    "input": "1\u00a0000\u00a0000 $",
+    "expected": "jedan milijun dolara"
+  },
+  {
+    "input": "1 000,50 EUR",
+    "expected": "tisuću eura i pedeset centi"
+  },
+  {
+    "input": "€1 234,56",
+    "expected": "tisuću dvjesto trideset četiri eura i pedeset šest centi"
+  },
+  {
+    "input": "12 345 HRK",
+    "expected": "dvanaest tisuća tristo četrdeset pet kuna"
   }
 ]
