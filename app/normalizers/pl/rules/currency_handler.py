@@ -41,7 +41,7 @@ class PolishCurrencyHandler(PolishBaseHandler, BaseCurrencyHandler):
         r"(?P<suffix_amount>\d{1,3}(?:[\s .,]\d{3})*(?:[.,]\d{1,2})?"
         r"|\d+(?:[.,]\d{1,2})?)[ \s]*"
         r"(?P<suffix_code>RSD\b|HRK\b|HUF\b|INR\b|USD\b|EUR\b|GBP\b|JPY\b|CHF\b"
-        r"|BTC\b|PLN\b|CAD\b|AUD\b|Ft\b|[€$£¥₹₿])"
+        r"|BTC\b|PLN\b|CAD\b|AUD\b|Ft\b|zł\b|[€$£¥₹₿])"
     )
 
     symbol_map = {
@@ -50,6 +50,10 @@ class PolishCurrencyHandler(PolishBaseHandler, BaseCurrencyHandler):
         "HUF": "HUF",
         "PLN": "PLN",
         "Ft": "HUF",
+        # "zł" is how Polish text actually writes its own currency; the \b
+        # in the pattern keeps it out of the spelled-out "złoty"/"złotych"
+        # and the unrelated word "zła".
+        "zł": "PLN",
     }
 
     def _replace_scale(self, match: re.Match[str]) -> str:

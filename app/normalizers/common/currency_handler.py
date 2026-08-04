@@ -76,7 +76,13 @@ class BaseCurrencyHandler(LanguageBaseHandler):
         if self.scale_words:
             markers = sorted(self._symbol_map, key=len, reverse=True)
             marker_alt = "|".join(re.escape(m) for m in markers)
-            scale_alt = "|".join(re.escape(w) for w in self.scale_words)
+            # Longest-first so a dot-carrying abbreviation ("Mrd.") wins over
+            # its dotless prefix ("Mrd") — otherwise the shorter branch
+            # matches, its trailing (?!\w) passes on the ".", and the dot
+            # leaks into the output as a false sentence break.
+            scale_alt = "|".join(
+                re.escape(w) for w in sorted(self.scale_words, key=len, reverse=True)
+            )
             space = r"[ \u00A0]"
             # Same token as the plain amount, so a space-grouped amount is
             # not misread here ("35 000 milijuna \u20AC" -> "trideset pet NULA
@@ -84,9 +90,11 @@ class BaseCurrencyHandler(LanguageBaseHandler):
             # narrower token would reintroduce the very bug the grouping
             # work fixed, in every space-grouping language.
             amount = self._number_token()
+            # (?!\w), not \b: identical for letter-final scale words, but \b
+            # can never match after an abbreviation's trailing dot ("Mrd.").
             self._scale_pattern = re.compile(
                 rf"(?P<sym>{marker_alt}){space}*(?P<amt>{amount})"
-                rf"{space}+(?P<scale>{scale_alt})\b"
+                rf"{space}+(?P<scale>{scale_alt})(?!\w)"
                 rf"|"
                 rf"(?<!\d)(?<!\d[.,])(?<!\d{space})(?P<amt2>{amount})"
                 rf"{space}+(?P<scale2>{scale_alt})"

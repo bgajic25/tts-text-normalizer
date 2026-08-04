@@ -21,6 +21,7 @@ import pytest
 from app.normalizers.de.strategy import GermanNormalizerStrategy
 from app.normalizers.en.strategy import EnglishNormalizerStrategy
 from app.normalizers.fr.strategy import FrenchNormalizerStrategy
+from app.normalizers.pl.strategy import PolishNormalizerStrategy
 
 
 @pytest.fixture(scope="module")
@@ -36,6 +37,11 @@ def de():
 @pytest.fixture(scope="module")
 def fr():
     return FrenchNormalizerStrategy()
+
+
+@pytest.fixture(scope="module")
+def pl():
+    return PolishNormalizerStrategy()
 
 
 class TestEnglishDecimals:
@@ -632,3 +638,95 @@ class TestGroupedAmountWithScaleWord:
 
         out = normalizer_factory.get_strategy(lang).normalize(text)
         assert must_not_contain not in out, out
+
+
+class TestGermanScaleAbbreviations:
+    """"Mio."/"Mrd." are the dominant spelling of scale words in German
+    financial text but were not in scale_words, so "€2,5 Mrd." fell to the
+    cents reading — "zwei Euro und fünfzig Cent Mrd.", two euros fifty in
+    place of two and a half billion."""
+
+    def test_abbreviated_billion_prefix_symbol(self, de):
+        assert (
+            de.normalize("Das Unternehmen ist €2,5 Mrd. wert.")
+            == "Das Unternehmen ist zwei Komma fünf Milliarden Euro wert."
+        )
+
+    def test_suffix_symbol_keeps_the_sentence_period(self, de):
+        # The abbreviation dot is consumed; a separate sentence period stays.
+        assert (
+            de.normalize("Der Umsatz betrug 2,5 Mrd. €.")
+            == "Der Umsatz betrug zwei Komma fünf Milliarden Euro."
+        )
+
+    def test_abbreviation_expands_to_singular_after_one(self, de):
+        assert de.normalize("€1 Mio.") == "eine Million Euro"
+
+    def test_abbreviation_expands_to_plural(self, de):
+        assert de.normalize("€2 Mio. fehlen.") == "zwei Millionen Euro fehlen."
+
+    def test_dotless_headline_variant(self, de):
+        assert de.normalize("Umsatz: 3 Mrd €") == "Umsatz: drei Milliarden Euro"
+
+    def test_no_dot_leaks_from_the_abbreviation(self, de):
+        # Longest-first alternation: the dotless "Mrd" branch must not win
+        # over "Mrd." and leave the dot behind as a false sentence break.
+        assert (
+            de.normalize("Mit €2 Mrd. bewertet")
+            == "Mit zwei Milliarden Euro bewertet"
+        )
+
+    def test_spelled_out_forms_unchanged(self, de):
+        assert (
+            de.normalize("Das kostet €1,5 Millionen.")
+            == "Das kostet eins Komma fünf Millionen Euro."
+        )
+
+    def test_spelled_out_trillion(self, de):
+        # "Billion"/"Billionen" had the same gap as the abbreviations.
+        # ("Bio." stays unsupported: "Bio" is a common free-standing word.)
+        assert (
+            de.normalize("€1,5 Billionen Schulden")
+            == "eins Komma fünf Billionen Euro Schulden"
+        )
+
+
+class TestPolishZlotySymbol:
+    """"zł" — how Polish text actually writes its own currency — was in
+    neither the currency pattern nor symbol_map, so "15 zł" reached the
+    engine with the number read but the currency as raw letters."""
+
+    def test_genitive_plural_form(self, pl):
+        assert (
+            pl.normalize("Bilet kosztuje 15 zł.")
+            == "Bilet kosztuje piętnaście złotych."
+        )
+
+    def test_paucal_form(self, pl):
+        assert pl.normalize("To kosztuje 2 zł.") == "To kosztuje dwa złote."
+
+    def test_singular_form(self, pl):
+        assert pl.normalize("Cena: 1 zł") == "Cena: jeden złoty"
+
+    def test_decimal_reads_grosze(self, pl):
+        assert (
+            pl.normalize("Zapłaciłem 19,99 zł za bilet.")
+            == "Zapłaciłem dziewiętnaście złotych"
+               " i dziewięćdziesiąt dziewięć groszy za bilet."
+        )
+
+    def test_space_grouped_amount(self, pl):
+        assert (
+            pl.normalize("Nagroda to 1 500 zł.")
+            == "Nagroda to tysiąc pięćset złotych."
+        )
+
+    def test_scale_word_before_zl(self, pl):
+        assert (
+            pl.normalize("Firma zainwestowała 2 miliony zł.")
+            == "Firma zainwestowała dwa miliony złotych."
+        )
+
+    def test_zl_prefix_of_a_word_is_not_a_currency(self, pl):
+        # \b keeps "zł" out of "złamane", "złoty" spelled out, "zła", ...
+        assert pl.normalize("2 złamane nogi") == "dwa złamane nogi"

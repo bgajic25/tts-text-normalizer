@@ -15,7 +15,28 @@ class GermanCurrencyHandler(GermanBaseHandler, BaseCurrencyHandler):
 
     #: "Millionen"/"Milliarden" between amount and currency marker:
     #: "€1,5 Millionen" -> "eins Komma fünf Millionen Euro".
-    scale_words = ("Million", "Millionen", "Milliarde", "Milliarden")
+    #: The abbreviations "Mio."/"Mrd." (with the dotless headline variants)
+    #: are the dominant spelling in financial text; they are expanded to the
+    #: spoken form via ``scale_abbreviations`` below. "Bio." (Billionen) is
+    #: deliberately absent: "Bio" is a common free-standing word in German.
+    scale_words = (
+        "Million", "Millionen", "Milliarde", "Milliarden",
+        "Billion", "Billionen",
+        "Mio.", "Mio", "Mrd.", "Mrd",
+    )
+
+    #: Abbreviation -> (singular, plural) spoken form. A matched spelled-out
+    #: scale word is echoed as written; an abbreviation must be expanded or
+    #: the raw "Mrd." would reach the TTS engine. When "Mrd." ends a
+    #: sentence, its dot serves as the sentence period (§ Duden) and is
+    #: consumed with the match — the mid-sentence reading is the common case
+    #: and a kept dot there would be a false sentence break.
+    scale_abbreviations: dict[str, tuple[str, str]] = {
+        "Mio.": ("Million", "Millionen"),
+        "Mio": ("Million", "Millionen"),
+        "Mrd.": ("Milliarde", "Milliarden"),
+        "Mrd": ("Milliarde", "Milliarden"),
+    }
 
     # Extended over the common default with the HRK/HUF/INR suffix codes and
     # the "Ft" suffix, all of which the German currency data supports.
@@ -46,10 +67,13 @@ class GermanCurrencyHandler(GermanBaseHandler, BaseCurrencyHandler):
             scale = match.group("scale") or match.group("scale2")
             names = self._currency_names[self._symbol_map[symbol]]
             whole, decimal_digits = self._parse_amount(amount_str)
-            if whole == 1 and not decimal_digits:
+            singular = whole == 1 and not decimal_digits
+            if singular:
                 number_text = "eine"
             else:
                 number_text = self._format_decimal(whole, decimal_digits)
+            if scale in self.scale_abbreviations:
+                scale = self.scale_abbreviations[scale][0 if singular else 1]
             return f"{number_text} {scale} {names[1]}"
         except Exception as e:  # non-blocking contract: never crash
             logger.warning(
